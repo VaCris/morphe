@@ -43,3 +43,7 @@ Predeclared exploratory target (2026-12-03, before treatment): treatment median 
 ## Follow-up variant v2 (predeclared before runs)
 
 Use treatment-v2.md with the same exact user task, Kilo model and launch conditions. Keep v1 and its evidence unchanged. Repeat five sessions, with the same rubric and numerical thresholds, including zero critical failures. The revision is selected in response to observed v1 failures, so B01 remains a development case rather than an independent holdout. Before general promotion, evaluate other scenarios and counterexamples with useful data visualizations. Stop on technical gate failure; record evidence privately. No production installation or release is authorized by this protocol.
+
+## Clean-profile cohort (2026-12-03)
+
+The first v2 attempt under the configured profile was invalidated by timeout and unexpected subagent activity. The subsequent clean-profile smoke passed. Follow [CLEAN-PROFILE.md](CLEAN-PROFILE.md) for a fresh matched RED/v2 cohort (five runs per phase). Keep earlier results separate and the rubric and thresholds unchanged. No v2 behavioral sample has yet been accepted.
