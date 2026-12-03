@@ -19,8 +19,9 @@ Status: candidate catalog, not a validated pattern library. Seed supplied by the
 | SRC-011 | [Design Spells](https://designspells.com/) | Interaction gallery | Microinteractions, feedback, transitions and purposeful delight | Homepage inspected |
 | SRC-012 | [Refero Styles](https://styles.refero.design/) | Design system reference library | Color, typography, spacing and component-system exploration | Homepage inspected |
 | SRC-013 | [Supahero](https://supahero.io/) | Section gallery | Hero composition, information hierarchy and calls to action | Homepage inspected; now part of Screensdesign |
+| SRC-014 | [ThreeUI](https://threeui.com/) | Component and shader library | Three.js sections, shaders, motion and implementation alternatives | Homepage inspected; MCP advertised |
 
-Note: 13 unique sources after deduplication; source IDs are stable. New sources may be added after provenance review. None of the source-level observations above certifies individual examples.
+Note: 14 unique sources after deduplication; source IDs are stable. New sources may be added after provenance review. None of the source-level observations above certifies individual examples.
 
 ## Proposed retrieval policy
 
