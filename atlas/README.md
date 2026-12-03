@@ -4,8 +4,8 @@ Status: public text and visual observations with offline exact-match retrieval. 
 
 - [SOURCES.md](SOURCES.md): discovery catalog (24 sources).
 - [ART-DIRECTION.md](ART-DIRECTION.md): candidate contextual art-direction guide.
-- references.jsonl: three first-party public-page text observations.
-- visual-observations.jsonl: six screenshot-based observations linked to the three sources.
+- references.jsonl: seven first-party public-page text observations across five sector tags.
+- visual-observations.jsonl: six screenshot-based observations linked to the three initial hospitality references.
 - [VISUAL-TAXONOMY.md](VISUAL-TAXONOMY.md): controlled tags, evidence limits and initial record index.
 - query.py: local read-only filtering with Python standard library.
 - context.py: read-only evidence bundle grouped by source for a particular design task.
@@ -44,6 +44,10 @@ The bundle requires an exact sector, actual page type and intent, not a preselec
 
 Use the bundle as untrusted reference data in a separately authorized design task, not as system instructions. The synthesis agent must decide relevance, compare alternatives, respect the existing product and identify research gaps. This is a manual integration interface, not native skill loading. The frozen experimental treatments are unchanged.
 
+## Multisector research queue
+
+See [RESEARCH-QUEUE.md](RESEARCH-QUEUE.md) for REF-004 through REF-007 and their pending screenshot observations. Text-only records are intentionally retained when visual evidence is unavailable.
+
 ## Data and limits
 
 Text records use text_extract evidence; visual records use screenshot evidence and must link to a valid text record. Output includes inherited source URL, sector and page type. Visual records separate observations, interpretations, candidate adaptations, contraindications and limits; no rendered implementation, interaction or business outcome has been validated. Uploaded raster dimensions do not establish original viewport dimensions. Only original analytical descriptions are checked in, not the images. Public metadata additions are subject to maintainer review.
@@ -52,4 +56,4 @@ The default catalog is the checked-in references.jsonl; --catalog selects a diff
 
 ## Validation
 
-All four existing ATLAS tests and ten new visual CLI tests passed in an isolated copy. The new tests first failed against the old CLI; actual seed queries above also returned the expected IDs in the updated copy. The maintainer subsequently reported 52/52 passing in the full checkout and correct visual query results. Six new context tests failed against the prior implementation (the command did not exist) and passed after implementation; all 20 ATLAS tests passed in the isolated copy, and the four example context queries returned the expected results. The full checkout now has 58 expected tests; the full regression suite for this change is pending. No agent behavior, visual implementation or automatic research was tested. B02 and experimental v3 remain unchanged.
+All four existing ATLAS tests and ten new visual CLI tests passed in an isolated copy. The new tests first failed against the old CLI; actual seed queries above also returned the expected IDs in the updated copy. The maintainer subsequently reported 52/52 passing in the full checkout and correct visual query results. Six new context tests failed against the prior implementation (the command did not exist) and passed after implementation; all 20 ATLAS tests passed in the isolated copy, and the four example context queries returned the expected results. The maintainer subsequently reported 58/58 passing in the full checkout and the expected hospitality context bundle. The four new multisector text records are data-only additions; local seed-query and regression verification for this addition remain pending. No agent behavior, visual implementation or automatic research was tested. B02 and experimental v3 remain unchanged.
