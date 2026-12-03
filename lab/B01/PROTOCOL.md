@@ -1,6 +1,6 @@
 # B01 — Contextual design judgment
 
-Status: five exploratory RED controls reported by the maintainer; treatment pending. This is not a production skill or an isolated benchmark.
+Status: five RED and five GREEN v1 runs reported; v1 promotion blocked. See [v1 results](RESULTS-v1.md). This is not a production skill or an isolated benchmark.
 
 ## Control
 
@@ -24,7 +24,7 @@ Total: 112395 reported tokens; cost reported zero. Scores are prior non-blind qu
 
 ## Treatment
 
-Freeze treatment-v1.md before collecting samples. Prepend its contents, followed by a clear user-task delimiter, to the exact original task. Keep the model, runtime version, pure mode, timeout, no-tool request and workspace initialization unchanged. Record exact combined input and hash, version, model, exit, raw stream and normalized response in private local storage. Run five separate sessions. Stop on transport error, unexpected tool events or nonzero/unknown reported cost; do not silently switch models or revise the guidance mid-series.
+Freeze the chosen treatment file before collecting samples. The original treatment-v1.md is immutable for this comparison. Prepend its contents, followed by a clear user-task delimiter, to the exact original task. Keep the model, runtime version, pure mode, timeout, no-tool request and workspace initialization unchanged. Record exact combined input and hash, version, model, exit, raw stream and normalized response in private local storage. Run five separate sessions. Stop on transport error, unexpected tool events or nonzero/unknown reported cost; do not silently switch models or revise the guidance mid-series.
 
 This evaluates explicit prompt guidance, not automatic Agent Skills discovery. Added instruction tokens are part of the treatment; report them separately when interpreting overhead. Global configuration, provider routing and model revisions remain possible confounders.
 
@@ -39,3 +39,7 @@ This evaluates explicit prompt guidance, not automatic Agent Skills discovery. A
 Use the same anchors for both groups; rescore all ten responses in randomized order where possible without phase labels. Record evidence for each rating. The prior 4/10 scores are provisional and should not be treated as immutable ground truth.
 
 Predeclared exploratory target (2026-12-03, before treatment): treatment median at least 8/10 and greater than control; complete critical judgment and contextual justification in at least four of five responses each; no observed critical integrity failures. Report cost, input/output usage, variation and limitations. A passing B01 does not validate generalization or authorize production release. Remaining B02–B10 controls and treatments, counterexamples where charts or a SaaS style are appropriate, native discovery, and visual/product validation remain pending.
+
+## Follow-up variant v2 (predeclared before runs)
+
+Use treatment-v2.md with the same exact user task, Kilo model and launch conditions. Keep v1 and its evidence unchanged. Repeat five sessions, with the same rubric and numerical thresholds, including zero critical failures. The revision is selected in response to observed v1 failures, so B01 remains a development case rather than an independent holdout. Before general promotion, evaluate other scenarios and counterexamples with useful data visualizations. Stop on technical gate failure; record evidence privately. No production installation or release is authorized by this protocol.

@@ -1,6 +1,6 @@
 # Baseline evaluation
 
-Status: B01 exploratory controls reported; treatment pending. B02–B10 controls and treatments remain pending. See [B01 protocol](../lab/B01/PROTOCOL.md). Run controls without MORPHÉ before authoring the production skill, preserve original outputs, and repeat with the treatment under matched conditions (at least five independent runs per behavior variant).
+Status: B01 exploratory RED and GREEN v1 completed; promotion blocked; v2 treatment pending. B02–B10 controls and treatments remain pending. See [B01 protocol](../lab/B01/PROTOCOL.md). Run controls without MORPHÉ before authoring the production skill, preserve original outputs, and repeat with the treatment under matched conditions (at least five independent runs per behavior variant).
 
 | ID | Test prompt / scenario | Observable expected behavior |
 | --- | --- | --- |
