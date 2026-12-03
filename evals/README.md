@@ -38,3 +38,13 @@ The timeout applies to the OpenCode run, plus a bounded version check. A 20,000 
     python3 -m evals.cli diagnose /tmp/morphe-eval-EXAMPLE
 
 This never invokes a model. It recognizes the observed OpenCode free-quota stream error in the last 64 KiB of the internal log and emits a stable code without echoing raw logs. A null code means no recognized error, not a healthy provider. Live smoke runs poll this same log, stop the process group on a recognized quota error, report periodic activity on stderr, and record failure_code. No automatic retry or model fallback. New runner evidence files have explicit mode 0600; the temporary parent is mode 0700. Other provider errors still require investigation.
+
+## Kilo offline ingestion and exploratory controls
+
+Kilo 7.4.16 emitted six JSONL records for a three-part smoke response: each part was repeated with an identical payload, sometimes with a different envelope timestamp. The observed model was kilo/nvidia/nemotron-3.5-lightning:free; reported input 21,509, total 21,559, cost 0, exit 0. This is one smoke, not a design benchmark or billing guarantee.
+
+    python3 -m evals.adapters.kilo /path/to/events.jsonl --exit-code 0
+
+Pass the actual exit code. The Kilo adapter removes identical known parts using session ID, message ID, event type and part ID; preserves repeated text across distinct parts; rejects conflicting payloads for the same identity; and records raw, duplicate and conflict counts. Unknown events and missing identities are not deduplicated. Keep original logs unchanged. The adapter does not implement streaming part updates or launch Kilo.
+
+Exploratory text-only controls may be run manually in separate empty workspaces with the same named Kilo model and configuration, using synthetic prompts and no auto-approval. Record the exact prompt, runtime version, model, exit code, raw stream and normalized result privately. Existing global configuration is a confounder; do not label these controls isolated or claim formal improvement. No automated Kilo runner, fallback, production skill or batch gate change is included here.
