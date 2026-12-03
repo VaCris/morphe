@@ -1,0 +1,25 @@
+# Private learning state and captures
+/workspace/
+/.morphe/
+/local/
+/private/
+/evidence/
+/atlas/screenshots/
+/atlas/captures/
+/lab/private/
+/tests/local-results/
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Python and browser tooling
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+node_modules/
+playwright-report/
+test-results/
+.DS_Store
