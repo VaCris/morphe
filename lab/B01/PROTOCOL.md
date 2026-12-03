@@ -46,4 +46,4 @@ Use treatment-v2.md with the same exact user task, Kilo model and launch conditi
 
 ## Clean-profile cohort (2026-12-03)
 
-The first v2 attempt under the configured profile was invalidated by timeout and unexpected subagent activity. The subsequent clean-profile smoke passed. Follow [CLEAN-PROFILE.md](CLEAN-PROFILE.md) for a fresh matched RED/v2 cohort (five runs per phase). Keep earlier results separate and the rubric and thresholds unchanged. No v2 behavioral sample has yet been accepted.
+The first v2 attempt under the configured profile was invalidated by timeout and unexpected subagent activity. The subsequent clean-profile smoke passed. Follow [CLEAN-PROFILE.md](CLEAN-PROFILE.md) for a fresh matched RED/v2 cohort (five runs per phase). Keep earlier results separate and the rubric and thresholds unchanged. The clean-profile cohort completed with ten technically accepted samples. See [RESULTS-v2-clean.md](RESULTS-v2-clean.md) for manual scoring and the failed promotion gate. Keep v2 frozen for transfer checks.
