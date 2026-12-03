@@ -1,0 +1,24 @@
+{
+  "name": "morphe-alpha",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "description": "Experimental MORPHÉ Agent Skill installer",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=20" },
+  "bin": { "morphe-alpha": "scripts/morphe-alpha.mjs" },
+  "scripts": {
+    "skill:install": "node scripts/morphe-alpha.mjs install",
+    "test:alpha": "python3 -m unittest discover -s tests -p test_alpha_install.py -v"
+  },
+  "files": [
+    "scripts/morphe-alpha.mjs",
+    "experimental/morphe-alpha/SKILL.md",
+    "atlas/context.py",
+    "atlas/query.py",
+    "atlas/references.jsonl",
+    "atlas/visual-observations.jsonl",
+    "atlas/ART-DIRECTION.md",
+    "atlas/SOURCES.md",
+    "atlas/VISUAL-TAXONOMY.md"
+  ]
+}

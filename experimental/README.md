@@ -1,0 +1,36 @@
+# MORPHÉ alpha — local installation with pnpm
+
+Version 0.1.0-alpha.1. Experimental candidate only, not a production release or a registry publication. The original v1–v3 experimental treatments and promotion gates remain unchanged. Native skill discovery and behavior need local validation.
+
+Requires Node.js 20+ (installer tested with Node 22.16.0), pnpm, Python 3 for ATLAS, and a compatible OpenCode or Kilo installation. pnpm is the initial supported package-manager workflow; npm and Yarn are future compatibility targets. The Node installer has no third-party dependencies or lifecycle install hooks. The private package and explicit file allowlist prepare for eventual package distribution; no registry name availability, tarball publication or dlx execution has been verified.
+
+## First installation in a disposable project
+
+From the MORPHÉ checkout:
+
+```bash
+REPO="$(pwd -P)"
+TARGET="$(mktemp -d /tmp/morphe-alpha-demo-XXXXXX)"
+git -C "$TARGET" init -q
+pnpm --dir "$REPO" run skill:install --project "$TARGET"
+python3 "$TARGET/.agents/skills/morphe-alpha/atlas/context.py" \
+  --sector hospitality --page-type marketing-homepage --intent reserve
+cd "$TARGET"
+kilo debug skill
+```
+
+The install command copies only SKILL.md, the ATLAS scripts, two public catalogs and three guides into .agents/skills/morphe-alpha. It refuses an existing destination and symlinked skill parent directories. It does not install dependencies, configure agent permissions, invoke a model, modify target package.json or write global settings. Use a new directory for a later candidate, or explicitly review and remove the old skill before reinstalling. The installer is not a security sandbox; use trusted local checkouts and a user-controlled project directory.
+
+The expected query returns REF-001 and REF-002 with four visual observations. For discovery, check that Kilo lists the exact name and installed path; do not paste unrelated global skill contents. OpenCode documents the same project compatibility directory; use its skill tool in a new session. Do not reuse the benchmark's deny-all/disable-external-skills profile for normal skill loading. Keep permissions least-privilege and do not enable automatic approvals.
+
+Start a fresh agent session in the target project and explicitly request morphe-alpha, asking for a design proposal first, not code changes. Verify the actual skill-load and ATLAS read/command activity, not just the agent's statement. Example:
+
+> Load morphe-alpha. Propose a design direction for a premium restaurant homepage whose main action is booking. Compare relevant ATLAS references; explain the chosen opening, photo treatment, content hierarchy and mobile variant. Do not create or edit files. Label checks that have not been performed.
+
+A successful discovery or smoke does not demonstrate improved design quality. Later compare rendered artifacts with an equivalent control under the documented evaluation protocol. Never use this alpha to claim production readiness.
+
+## Validation
+
+Six installer tests and twenty ATLAS tests passed in an isolated copy using Node 22.16.0 and Python. That copy contained the original hospitality catalog and synthetic guide fixtures for byte-copy checks; the full seven-reference repository catalog and original guides are bundled by the actual checkout. The pnpm command, complete repository regression suite (64 expected tests), native OpenCode/Kilo discovery and agent behavior remain pending. The installer code and tests were verified independently of pnpm because pnpm is not installed in the review environment.
+
+Runtime documentation: https://opencode.ai/docs/skills and https://kilo.ai/docs/customize/skills. Kilo CLI debug commands: https://kilo.ai/docs/code-with-ai/platforms/cli-reference. pnpm scripts: https://pnpm.io/cli/run.

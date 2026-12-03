@@ -1,0 +1,63 @@
+#!/usr/bin/env node
+import { constants, copyFileSync, lstatSync, mkdirSync, realpathSync, rmSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const usage = 'Usage: morphe-alpha install --project <existing-directory>';
+const files = [
+  ['experimental/morphe-alpha/SKILL.md', 'SKILL.md'],
+  ...['context.py', 'query.py', 'references.jsonl', 'visual-observations.jsonl',
+    'ART-DIRECTION.md', 'SOURCES.md', 'VISUAL-TAXONOMY.md'].map(name => [`atlas/${name}`, `atlas/${name}`]),
+];
+
+function ensureDirectory(path) {
+  try {
+    mkdirSync(path);
+  } catch (error) {
+    if (error.code !== 'EEXIST') throw error;
+  }
+  const info = lstatSync(path);
+  if (!info.isDirectory() || info.isSymbolicLink()) {
+    throw new Error(`Not a regular directory: ${path}`);
+  }
+}
+
+function install(project) {
+  const directory = realpathSync(project);
+  if (!lstatSync(directory).isDirectory()) throw new Error('Project must be an existing directory');
+  for (const [source] of files) {
+    if (!lstatSync(join(root, source)).isFile()) throw new Error(`Invalid package resource: ${source}`);
+  }
+  const agents = join(directory, '.agents');
+  const skills = join(agents, 'skills');
+  ensureDirectory(agents);
+  ensureDirectory(skills);
+  const target = join(skills, 'morphe-alpha');
+  // Exclusive creation: never replace an existing skill, even if it is a symlink.
+  mkdirSync(target);
+  try {
+    mkdirSync(join(target, 'atlas'));
+    for (const [source, destination] of files) {
+      copyFileSync(join(root, source), join(target, destination), constants.COPYFILE_EXCL);
+    }
+  } catch (error) {
+    rmSync(target, { recursive: true, force: true });
+    throw error;
+  }
+  console.log(`Installed experimental skill at ${target}`);
+}
+
+const args = process.argv.slice(2);
+try {
+  if (args.length === 1 && ['--help', '-h'].includes(args[0])) {
+    console.log(usage);
+  } else if (args.length === 3 && args[0] === 'install' && args[1] === '--project' && args[2].trim()) {
+    install(args[2]);
+  } else {
+    throw new Error(usage);
+  }
+} catch (error) {
+  console.error(`MORPHÉ alpha: ${error.message}`);
+  process.exitCode = 1;
+}
