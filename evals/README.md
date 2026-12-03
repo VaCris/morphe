@@ -32,3 +32,9 @@ No agent benchmark results or production skill are included in this increment.
 The first two commands are offline. Only one SMOKE execution can be explicitly authorized; other scenarios and batches remain blocked. B01–B10 prompts are synthetic text-only pilot versions, not substitutes for full artifact-based benchmark fixtures. The smoke runner creates a private temporary directory under /tmp, uses fresh HOME and XDG directories (including data), inherits no API keys, requests all tools denied in the V1 configuration format, and avoids auto-approval. This may require separate authentication; it is not an OS sandbox and does not eliminate system-managed instructions. Keep evidence private; remove the temporary directory when no longer needed. Do not send raw credentials or private logs.
 
 The timeout applies to the OpenCode run, plus a bounded version check. A 20,000 reported input-token threshold is an exploratory warning gate after the call, not a pre-call limit. Cost is provider-reported, not a billing guarantee. A successful smoke does not prove isolation. No automated scoring, treatment, batch execution or paid-model support is implemented yet.
+
+## Offline failure diagnosis
+
+    python3 -m evals.cli diagnose /tmp/morphe-eval-EXAMPLE
+
+This never invokes a model. It recognizes the observed OpenCode free-quota stream error in the last 64 KiB of the internal log and emits a stable code without echoing raw logs. A null code means no recognized error, not a healthy provider. Live smoke runs poll this same log, stop the process group on a recognized quota error, report periodic activity on stderr, and record failure_code. No automatic retry or model fallback. New runner evidence files have explicit mode 0600; the temporary parent is mode 0700. Other provider errors still require investigation.

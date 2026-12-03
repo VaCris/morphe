@@ -1,6 +1,8 @@
 """MORPHÉ evaluation CLI: offline plans and explicitly authorized smoke runs."""
 import argparse
 import json
+from pathlib import Path
+from evals.diagnostics import provider_failure
 
 from evals.runner import MODEL, execute, plan
 from evals.scenarios import PROMPTS
@@ -10,6 +12,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("list", help="List synthetic scenarios")
+    diagnose = sub.add_parser("diagnose", help="Inspect existing private runtime log without model calls")
+    diagnose.add_argument("directory", type=Path)
     run = sub.add_parser("run", help="Plan an evaluation; no model calls by default")
     run.add_argument("--runtime", choices=["opencode"], default="opencode")
     run.add_argument("--model", default=MODEL)
@@ -23,6 +27,11 @@ def main(argv=None):
     if args.command == "list":
         print("\n".join(PROMPTS))
         return 0
+    if args.command == "diagnose":
+        if not args.directory.is_dir():
+            parser.error("Evidence directory not found")
+        print(json.dumps({"failure_code": provider_failure(args.directory), "calls": 0}, indent=2))
+        return 0
     try:
         spec = plan(args.runtime, args.model, args.scenario, args.repetitions, args.timeout)
         if not args.execute:
@@ -35,6 +44,7 @@ def main(argv=None):
         parser.error(str(exc))
     print(json.dumps({"evidence_directory": str(root), "status": result["status"],
                       "pilot_passed": result["pilot_passed"], "usage": result["usage"],
+                      "failure_code": result["failure_code"],
                       "reported_cost": result["reported_cost"], "warnings": result["pilot_warnings"],
                       "isolation_verified": False}, indent=2))
     return 0 if result["pilot_passed"] else 1

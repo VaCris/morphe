@@ -6,12 +6,14 @@ from pathlib import Path
 import shutil
 import signal
 import subprocess
+import sys
 import tempfile
 import time
 from datetime import datetime, timezone
 
 from evals.adapters.opencode import normalize
 from evals.scenarios import PROMPTS
+from evals.diagnostics import provider_failure
 
 MODEL = "opencode/deepseek-v4.1-flash-free"
 CONFIG = {
@@ -61,6 +63,38 @@ def environment(root):
     return env
 
 
+def stop_process(proc):
+    try:
+        os.killpg(proc.pid, signal.SIGKILL)
+    except ProcessLookupError:
+        pass
+    return proc.wait()
+
+
+def monitor(proc, root, timeout):
+    started = time.monotonic()
+    next_progress = started + 5
+    try:
+        while True:
+            failure = provider_failure(root)
+            code = proc.poll()
+            if failure:
+                return (stop_process(proc) if code is None else code), False, failure
+            if code is not None:
+                return code, False, provider_failure(root)
+            now = time.monotonic()
+            remaining = timeout - (now - started)
+            if remaining <= 0:
+                return stop_process(proc), True, provider_failure(root)
+            if now >= next_progress:
+                print(f"[morphe] OpenCode active: {now - started:.0f}s",
+                      file=sys.stderr, flush=True)
+                next_progress = now + 5
+            time.sleep(min(0.5, remaining))
+    except KeyboardInterrupt:
+        return stop_process(proc), False, "interrupted"
+
+
 def execute(spec):
     if spec["repetitions"] != 1:
         raise ValueError("Batch execution is locked until isolation is verified.")
@@ -81,6 +115,8 @@ def execute(spec):
     exit_code = -1
     timed_out = False
     launch_error = None
+    failure = None
+    print(f"[morphe] Evidence: {root}", file=sys.stderr, flush=True)
     try:
         version = subprocess.run([args[0], "--version"], env=env, cwd=workspace,
                                  stdin=subprocess.DEVNULL, capture_output=True,
@@ -90,20 +126,15 @@ def execute(spec):
         launch_error = f"Version check failed: {type(exc).__name__}"
     with (root / "events.jsonl").open("w", encoding="utf-8") as stdout, (
             root / "stderr.log").open("w", encoding="utf-8") as stderr:
+        os.fchmod(stdout.fileno(), 0o600)
+        os.fchmod(stderr.fileno(), 0o600)
         if launch_error is None:
             try:
+                print("[morphe] Starting OpenCode smoke", file=sys.stderr, flush=True)
                 proc = subprocess.Popen(args, cwd=workspace, env=env,
                     stdin=subprocess.DEVNULL, stdout=stdout, stderr=stderr,
                     start_new_session=True)
-                try:
-                    exit_code = proc.wait(timeout=spec["timeout_seconds"])
-                except subprocess.TimeoutExpired:
-                    timed_out = True
-                    try:
-                        os.killpg(proc.pid, signal.SIGKILL)
-                    except ProcessLookupError:
-                        pass
-                    exit_code = proc.wait()
+                exit_code, timed_out, failure = monitor(proc, root, spec["timeout_seconds"])
             except OSError as exc:
                 launch_error = f"Launch failed: {type(exc).__name__}"
     with (root / "events.jsonl").open(encoding="utf-8", errors="replace") as stream:
@@ -111,7 +142,12 @@ def execute(spec):
     result.update(normalized)
     result.update({"timed_out": timed_out, "launch_error": launch_error,
                    "elapsed_seconds": round(time.monotonic() - start, 3)})
+    result["failure_code"] = failure or ("timeout" if timed_out else "launch_error" if launch_error else None)
+    if result["failure_code"]:
+        result["status"] = "failed"
     issues = []
+    if result["failure_code"]:
+        issues.append(result["failure_code"])
     if timed_out or launch_error:
         issues.append("runtime did not complete normally")
     if normalized["response"] != "MORPHE_READY":
@@ -125,7 +161,8 @@ def execute(spec):
     if normalized["reported_cost"] is None or normalized["reported_cost"] > 0:
         issues.append("zero reported cost not established")
     result["pilot_warnings"] = issues
-    result["pilot_passed"] = normalized["status"] == "success" and not issues
-    (root / "result.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n",
-                                      encoding="utf-8")
+    result["pilot_passed"] = result["status"] == "success" and not issues
+    with (root / "result.json").open("w", encoding="utf-8") as stream:
+        os.fchmod(stream.fileno(), 0o600)
+        stream.write(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
     return root, result
