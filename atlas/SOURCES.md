@@ -1,6 +1,6 @@
 # ATLAS — Initial source registry
 
-Status: candidate catalog, not a validated pattern library. Seed supplied by the maintainer on 2026-12-03. Duplicate CollectUI and Mobbin entries consolidated. Descriptions classify discovery use, not verified design quality, license, access entitlement, inventory count, or conversion performance.
+Status: candidate catalog, not a validated pattern library. Seed supplied by the maintainer on 2026-12-03. Duplicate CollectUI, Mobbin and Supahero entries consolidated. Descriptions classify discovery use, not verified design quality, license, access entitlement, inventory count, or conversion performance.
 
 ## Source routing
 
@@ -25,8 +25,13 @@ Status: candidate catalog, not a validated pattern library. Seed supplied by the
 | SRC-017 | [Libraries.dev](https://libraries.dev/) | Visual effects library | React visual effects, shader-like treatments and loading states | Official introduction and homepage search results reviewed |
 | SRC-018 | [Transitions.dev](https://transitions.dev/) | Motion reference and implementation library | State transitions, microinteractions, easing and reduced-motion alternatives | Official homepage and documentation search results reviewed |
 | SRC-019 | [Originkit](https://originkit.dev/) | Animated component library | Interactive backgrounds, typography and motion effects | Official category search results reviewed |
+| SRC-020 | [Landing Love](https://www.landing.love/) | Multisector website gallery | Landing-page composition, sector-specific art direction and immersive experiences | Public homepage inspected; sector and style categories visible |
+| SRC-021 | [UI.live](https://ui.live/) | Community design gallery | Emerging concepts, visual alternatives and community trends | Public homepage inspected; community submissions, not necessarily shipped products |
+| SRC-022 | [Navbar Gallery](https://www.navbar.gallery/) | Navigation gallery | Desktop and mobile navigation, menus, hierarchy and discovery patterns | Public homepage inspected; mobile, type and style categories visible |
+| SRC-023 | [404s](https://404s.design/) | Error-page gallery | Not-found page messaging, recovery routes and brand expression | Public homepage inspected; individual HTTP behavior not verified |
+| SRC-024 | [Footer Design](https://www.footer.design/) | Footer gallery | Secondary navigation, content grouping and visual closure | Public homepage inspected; type and style categories visible |
 
-Note: 19 unique sources after deduplication; source IDs are stable. New sources may be added after provenance review. None of the source-level observations above certifies individual examples.
+Note: 24 unique sources after deduplication; source IDs are stable. New sources may be added after provenance review. None of the source-level observations above certifies individual examples.
 
 ## Proposed retrieval policy
 
@@ -37,6 +42,18 @@ Note: 19 unique sources after deduplication; source IDs are stable. New sources 
 5. Translate observations into candidate principles and alternatives, not cloned compositions. Preserve the user's brand, functionality and scope. Distinguish visual inspiration, shipped behavior, implementation recipes and outcome evidence.
 6. Validate recommendations against task success, accessibility, responsive behavior, reduced-motion preferences and performance as applicable. Do not treat rich motion or 3D as defaults.
 7. Persist only authorized records. Public catalog entries may contain source links and original analytical summaries; private references and captures stay outside the public checkout. Do not bypass login, paywalls, robots restrictions, or license terms; do not import assets, code, prompts or proprietary tokens without applicable rights.
+
+## Section and exceptional-state research (proposed)
+
+For a localized design task, route research to the relevant section gallery rather than expanding the redesign to the whole product. Cross-check the candidate against the existing product's navigation, visual language, content and functional contracts. Community submissions and gallery previews are inspiration, not proof of shipped behavior.
+
+- Hero: preserve the primary user task, readable hierarchy and meaningful CTA; assess responsive cropping and loading.
+- Navigation: preserve route destinations and current-page indication; verify keyboard and focus behavior, mobile menu opening/closing and supported viewport layouts when implementation is authorized.
+- Footer: preserve required links and legal/contact content; verify responsive grouping and link destinations.
+- Not-found page: provide a clear explanation and useful recovery routes; preserve correct HTTP 404 semantics where applicable, avoid misleading redirects and verify server-side behavior separately from visual rendering.
+- Other exceptional states: consider empty, loading, offline, permission-denied and recoverable error states as distinct conditions, not interchangeable decorative templates. Use real workflow evidence when available.
+
+These are proposed research and validation criteria, not claims that any gallery example passes them.
 
 ## Implementation and motion selection (proposed)
 
@@ -59,5 +76,10 @@ The catalog is a seed, not a closed allowlist. ATLAS should discover direct indu
 | Component-system refinement | Astryx, Refero Styles, Mobbin | Existing stack, component contracts and accessibility |
 | State transitions and feedback | Transitions.dev, beUI, Design Spells | Keyboard, reduced motion, timing and task continuity |
 | Expressive visual effects | Libraries.dev, Originkit, ThreeUI | Device capability, lifecycle cleanup, performance and fallback |
+| Landing-page direction | Landing Love, Land-book, Supahero | Direct sector peers, brand and primary conversion task |
+| Navigation refinement | Navbar Gallery, Mobbin | Existing routes, keyboard and mobile behavior |
+| Not-found page | 404s | Recovery paths and HTTP status verification |
+| Footer refinement | Footer Design | Existing legal, contact and secondary navigation requirements |
+| Emerging visual concepts | UI.live, Recent | Distinguish concepts from shipped and validated behavior |
 
 This document is a proposed research reference, not a production SKILL.md. It does not change the RED/GREEN evaluation gate.
