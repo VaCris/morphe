@@ -33,6 +33,8 @@ Status: candidate catalog, not a validated pattern library. Seed supplied by the
 
 Note: 24 unique sources after deduplication; source IDs are stable. New sources may be added after provenance review. None of the source-level observations above certifies individual examples.
 
+For page-type selection, hero composition, editorial relevance and the proposed visual lab, consult [ART-DIRECTION.md](ART-DIRECTION.md). The registry alone is not a visual knowledge base.
+
 ## Proposed retrieval policy
 
 1. Start with the product's sector, audience, user task, brand, existing implementation and constraints. Retrieve relevant local ATLAS knowledge first, if authorized and available.

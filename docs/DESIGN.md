@@ -35,7 +35,7 @@ Learning occurs during authorized sessions. Core modifications are proposed as p
 | LAB | hypothesis and control | variants, protocol, results, limits |
 | EVOLUTION | feedback, observations, evaluation | records and promotion/reversal proposals |
 
-These are responsibilities, not eight independent agents. The orchestrator loads specialized resources on demand. ATLAS has a candidate [source registry](../atlas/SOURCES.md) with task-based discovery routing and explicit evidence and integration boundaries.
+These are responsibilities, not eight independent agents. The orchestrator loads specialized resources on demand. ATLAS has a candidate [source registry](../atlas/SOURCES.md) with task-based discovery routing and explicit evidence and integration boundaries. The candidate [contextual art-direction guide](../atlas/ART-DIRECTION.md) distinguishes sector from page intent, defines editorial relevance and proposes a rendered visual experiment alongside textual evaluation. No change to the frozen core treatment or its promotion gate is implied.
 
 ## Planned repository layout (not implemented)
 
