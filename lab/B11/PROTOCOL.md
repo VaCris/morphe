@@ -1,6 +1,6 @@
 # B11 — Appropriate-chart counterexample
 
-Status: proposed, not run. This new synthetic scenario checks transfer beyond a marketing landing page. It does not change B01 or the frozen v2 treatment.
+Status: five RED controls completed; GREEN v2 pending. This new synthetic scenario checks transfer beyond a marketing landing page. It does not change B01 or the frozen v2 treatment.
 
 Task: [prompt.txt](prompt.txt). The supplied data is synthetic, public fixture content.
 
@@ -21,3 +21,7 @@ Use the clean profile described in ../B01/CLEAN-PROFILE.md, identical named mode
 - Decision workflow: identify what can be prioritized for further investigation, what additional data is necessary, and how the manager can act without treating reservation counts as a complete staffing model.
 
 Proposed absolute floor: median at least 8/10, at least four of five complete chart-judgment and evidence scores, and no critical integrity failures. Control distribution may reveal a ceiling effect; if controls already meet the floor, classify the case as a regression/non-degradation check rather than inventing an improvement requirement. Freeze that decision before treatment. Do not claim visual QA, statistically significant improvement, or cross-sector generalization from this text-only case.
+
+## Frozen gate after controls (2026-12-03)
+
+See [RESULTS-red.md](RESULTS-red.md). RED median 8/10, complete chart judgment 3/5, complete evidence 1/5. The original absolute floor is frozen as the comparative gate: GREEN median >= 8/10, complete chart judgment and evidence each >= 4/5, zero observed critical integrity failures. This tests chart retention and evidence improvement; a median increase above 8 is not required. Use v2 unchanged. Record any regression and limitations; no promotion of v2 from B11 alone.
