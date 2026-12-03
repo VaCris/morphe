@@ -14,7 +14,7 @@ An open-source web design skill that consults multisector references, adapts its
 | Modular skill plus local versioned storage | Portability, traceability, low initial cost | Requires persistent read/write access |
 | MCP service with database and browser | Automation and retrieval at scale | Premature operational and security complexity |
 
-Start with the second approach. Use Agent Skills format, Markdown, JSONL, Git and Python 3 standard library for future utilities. Codex CLI is the proposed first runtime; others require compatibility verification. Explicit storage and browsing permissions are required. Do not assume runtime persistence.
+Start with the second approach. Use Agent Skills format, Markdown, JSONL, Git and Python 3 standard library for future utilities. OpenCode is the first evaluation runtime; Kilo is the next compatibility target. Freebuff and Codex remain optional; compatibility requires verification. Explicit storage and browsing permissions are required. Do not assume runtime persistence.
 
 ## MVP boundaries
 
@@ -46,6 +46,7 @@ These are responsibilities, not eight independent agents. The orchestrator loads
     lab/                    # Public reproducible experiments
     evolution/              # Reviewed proposals and evaluations
     schemas/
+    evals/                  # Offline normalization and evaluation tooling
     tests/
     docs/
 
@@ -76,4 +77,4 @@ Use [BASELINE.md](BASELINE.md) with comparable model version, tools, inputs and 
 - https://github.com/agentskills/agentskills
 - https://learn.chatgpt.com/docs/build-skills
 
-Public repository: VaCris/morphe, Apache 2.0. Proposed first runtime: Codex CLI. Remaining decisions: final runtime support, storage permissions and retention policy, browser automation and asset licensing. Commercial name availability is unverified. Independent benchmarks, production implementation and installation remain pending.
+Public repository: VaCris/morphe, Apache 2.0. First evaluation runtime: OpenCode (local smoke verified; isolation pending). Remaining decisions: final runtime support, storage permissions and retention policy, browser automation and asset licensing. Commercial name availability is unverified. Independent benchmarks, production implementation and installation remain pending.
