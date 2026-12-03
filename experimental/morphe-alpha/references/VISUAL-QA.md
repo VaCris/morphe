@@ -1,0 +1,29 @@
+# Visual QA — inspect, repair, verify
+
+Use for implementation and substantial visual changes. Work within authorized scope. A source review or static checker is not a rendered review.
+
+## Execution gate
+
+Create or edit actual target files with permitted tools, then read them back or inspect the relevant diff. A code block in chat does not establish a filesystem change. If writing is unavailable, return the code as a proposal and mark implementation blocked. Do not claim the task is implemented just because a plan or code exists in the response.
+
+## Source checks
+
+For the explicitly requested static HTML entry and files, the bundled read-only checker can detect a limited set of concrete defects. Use the verified absolute skill directory and actual project paths (replace placeholders):
+
+```bash
+python3 "<skill-directory>/scripts/qa.py" --project "<project-directory>" --entry index.html --require style.css --require script.js
+```
+
+Adapt required filenames to the task. Do not run this HTML checker on unbuilt JSX, Vue or Angular templates; use the project's existing build, tests and rendered output instead. The checker does not install anything, execute JavaScript, fetch assets, validate CSS syntax or prove accessibility. It reports missing or empty required files, same-page fragment targets, duplicate IDs, common missing input-label patterns and literal local/external asset references in HTML and linked CSS. External assets are unverified warnings; they are not evidence of broken URLs. It uses a partial parser, not a standards-complete validator (no srcset, CSS imports, runtime-generated markup, inline CSS, CSS selector matching or full accessible-name computation). Root-relative paths assume the project directory is the static server root. Exit 1 means static issues; exit 0 means no errors detected within this limited scope, not approval. Inspect warnings and pending checks either way.
+
+Manually compare markup with CSS: actual container/wrapper classes, flex/grid applied to the correct element, gutters, stacking contexts, visible focus, loaded fonts, asset paths and text fallback. Inspect code for fake success states and check that demo messages accurately describe local simulation. A plausible form, alert or event handler does not establish a real transaction.
+
+## Render and interact
+
+When a browser is available and authorized, use the actual built page and capture desktop and narrow mobile views (e.g. 1440 x 900 and 390 x 844 CSS px); use additional sizes when the design warrants it. Check first viewport and full page. Compare the rendered geometry and content against the contract: alignment, hierarchy, spacing, actual image load/crop, contrast, text wrapping, horizontal overflow, CTA visibility and overlapping layers. Test navigation anchors, menu open/close, keyboard/focus, form validation and truthful success/error states without submitting real requests. Check relevant loading/error states and reduced motion. Inspect console/network failures when available. Repair in-scope defects, then rerun the affected checks and inspect the changed render. Do not use a screenshot as proof of interaction, WCAG conformance, conversion or production performance.
+
+If browser access fails, keep visual and interaction checks pending; do not disable security protections to force a capture. Ask for actual captures only when necessary to finish a visual review, not as a substitute for authorized available tools.
+
+## Handoff evidence
+
+Report the actual changed files, each material check with command or observed artifact and outcome, unresolved warnings, and checks not run. A failed check is a finding, not a reason to invent success. Do not claim ready/verified while material checks remain blocked. Keep evidence local unless the user explicitly authorizes publication; never persist private project assets or raw captures to the skill repository automatically.
