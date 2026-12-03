@@ -20,8 +20,13 @@ Status: candidate catalog, not a validated pattern library. Seed supplied by the
 | SRC-012 | [Refero Styles](https://styles.refero.design/) | Design system reference library | Color, typography, spacing and component-system exploration | Homepage inspected |
 | SRC-013 | [Supahero](https://supahero.io/) | Section gallery | Hero composition, information hierarchy and calls to action | Homepage inspected; now part of Screensdesign |
 | SRC-014 | [ThreeUI](https://threeui.com/) | Component and shader library | Three.js sections, shaders, motion and implementation alternatives | Homepage inspected; MCP advertised |
+| SRC-015 | [beUI](https://beui.dev/) | Motion component library | React/Next.js/React Native animations, springs, feedback and motion tokens | Official homepage and motion guide search results reviewed |
+| SRC-016 | [Astryx](https://astryx.atmeta.com/) | Design system | Accessible component patterns, theming and composition | Official homepage and repository search results reviewed; React 19+ required |
+| SRC-017 | [Libraries.dev](https://libraries.dev/) | Visual effects library | React visual effects, shader-like treatments and loading states | Official introduction and homepage search results reviewed |
+| SRC-018 | [Transitions.dev](https://transitions.dev/) | Motion reference and implementation library | State transitions, microinteractions, easing and reduced-motion alternatives | Official homepage and documentation search results reviewed |
+| SRC-019 | [Originkit](https://originkit.dev/) | Animated component library | Interactive backgrounds, typography and motion effects | Official category search results reviewed |
 
-Note: 14 unique sources after deduplication; source IDs are stable. New sources may be added after provenance review. None of the source-level observations above certifies individual examples.
+Note: 19 unique sources after deduplication; source IDs are stable. New sources may be added after provenance review. None of the source-level observations above certifies individual examples.
 
 ## Proposed retrieval policy
 
@@ -32,6 +37,10 @@ Note: 14 unique sources after deduplication; source IDs are stable. New sources 
 5. Translate observations into candidate principles and alternatives, not cloned compositions. Preserve the user's brand, functionality and scope. Distinguish visual inspiration, shipped behavior, implementation recipes and outcome evidence.
 6. Validate recommendations against task success, accessibility, responsive behavior, reduced-motion preferences and performance as applicable. Do not treat rich motion or 3D as defaults.
 7. Persist only authorized records. Public catalog entries may contain source links and original analytical summaries; private references and captures stay outside the public checkout. Do not bypass login, paywalls, robots restrictions, or license terms; do not import assets, code, prompts or proprietary tokens without applicable rights.
+
+## Implementation and motion selection (proposed)
+
+Treat shipped-product references and implementation recipes as distinct evidence. First identify the interaction purpose (feedback, orientation, state continuity, hierarchy, or deliberate expression), then consult a relevant library only if it solves a real need. Prefer the existing product's design system and technology stack. Compare native CSS/platform APIs and current dependencies before introducing a package. Inspect framework/version compatibility, licensing, maintenance, dependency cost, keyboard behavior, focus, reduced motion, touch alternatives, cleanup and performance as applicable. A polished animation demo does not prove usability or production readiness. Do not replace an existing component library or install external skills, code, or packages without applicable authorization. Source counts are intentionally not recorded as stable capabilities.
 
 ## Integration boundaries
 
@@ -47,5 +56,8 @@ The catalog is a seed, not a closed allowlist. ATLAS should discover direct indu
 | Admin dashboard | Mobbin, Pageflows, Refero Styles | Real operator workflows, dense-table behavior, accessibility checks |
 | Immersive brand launch | mesh3d, Recent, Design Spells | Live experience, device capabilities, loading and reduced-motion tests |
 | Typography refresh | Font In Logo, Refero Styles | Existing brand guidelines and font licensing |
+| Component-system refinement | Astryx, Refero Styles, Mobbin | Existing stack, component contracts and accessibility |
+| State transitions and feedback | Transitions.dev, beUI, Design Spells | Keyboard, reduced motion, timing and task continuity |
+| Expressive visual effects | Libraries.dev, Originkit, ThreeUI | Device capability, lifecycle cleanup, performance and fallback |
 
 This document is a proposed research reference, not a production SKILL.md. It does not change the RED/GREEN evaluation gate.
