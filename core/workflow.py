@@ -19,7 +19,7 @@ SECTIONS = ('hero', 'navigation', 'editorial', 'menu', 'gallery', 'forms', 'foot
 PLAN = ('direction', 'layout', 'media', 'typography', 'components', 'responsive', 'content')
 REVIEW = ('composition', 'content', 'assets', 'interaction')
 GUIDES = ('DESIGN-CONTRACT.md', 'DESIGN-SYSTEM.md', 'VISUAL-QA.md')
-VERSION = 2
+VERSION = 3
 
 
 def require(condition, message):
@@ -102,6 +102,7 @@ def prepare(args, directory):
     require(not directory.is_relative_to(root) and not root.is_relative_to(directory), 'Run directory must be outside project')
     require(not directory.is_relative_to(ROOT), 'Run directory must be outside tool checkout')
     require(all(text(x) for x in (args.sector, args.page_type, args.intent, args.brief)), 'Context and brief are required')
+    require(all(text(value) for value in args.require_text), 'Required text must not be empty')
     names = list(dict.fromkeys([args.entry, *args.require]))
     protected = list(dict.fromkeys(args.protect))
     # Prevent declaring a deliverable as protected or hiding it inside a protected tree.
@@ -119,6 +120,7 @@ def prepare(args, directory):
     candidates = sorted({p['id'] for group in patterns.values() for p in group['patterns']})
     state = {'version': VERSION, 'mode': 'static-implementation', 'capability_mode': args.mode, 'project': str(root),
              'entry': args.entry, 'files': names, 'protect': protected, 'brief': args.brief,
+             'required_text': list(dict.fromkeys(args.require_text)),
              'baseline': before, 'protected_baseline': guard, 'candidates': candidates,
              'packet': {'context': context, 'patterns': patterns, 'guides': guides},
              'history': [], 'plan': None, 'checked': None, 'qa': None, 'review': None, 'blockers': []}
@@ -162,9 +164,11 @@ def run_qa(state):
     for name in state['files']:
         if name != state['entry']:
             args += ['--require', name]
+    args += ['--require-text=' + value for value in state['required_text']]
     qa, code = invoke(SKILL / 'scripts/qa.py', *args, codes=(0, 1))
     require(qa.get('status') == ('no_static_errors' if code == 0 else 'issues_found')
-            and isinstance(qa.get('findings'), list) and isinstance(qa.get('pending'), list), 'Unexpected QA report')
+            and isinstance(qa.get('findings'), list) and isinstance(qa.get('pending'), list)
+            and isinstance(qa.get('critic_checks'), list), 'Unexpected QA report')
     return qa, code
 
 
@@ -209,7 +213,7 @@ def finish(state):
 def report(state):
     stage = state['state']
     return {'state': stage, 'completion_allowed': False, 'mode': state['mode'],
-            'candidate_ids': state['candidates'], 'review_evidence': 'self_reported' if state['review'] is not None else None,
+            'candidate_ids': state['candidates'], 'required_text': state['required_text'], 'review_evidence': 'self_reported' if state['review'] is not None else None,
             'blockers': state['blockers'] + (state['review']['blocking_findings'] if state['review'] else []),
             'qa': state['qa'], 'pending': [*(state['qa']['pending'] if state['qa'] else ['static_qa']), 'external_review'],
             'history': state['history'], 'limits': ['Cooperative protocol, not a runtime permission boundary.',
@@ -233,6 +237,7 @@ def main():
     start.add_argument('--entry', default='index.html')
     start.add_argument('--require', action='append', default=[])
     start.add_argument('--protect', action='append', default=[])
+    start.add_argument('--require-text', action='append', default=[], help='Maintainer-required literal source text; repeat as needed')
     for name in ('plan', 'check', 'review', 'finish', 'status'):
         commands.add_parser(name)
     packet = commands.add_parser('packet')

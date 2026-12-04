@@ -12,7 +12,7 @@ const files = [
   ['core/policy.py', 'core/policy.py'],
   ['adapters/kilo/morphe-gate.mjs', 'adapters/kilo/morphe-gate.mjs'],
   ['adapters/kilo/morphe-native.mjs', 'adapters/kilo/morphe-native.mjs'],
-  ...['references/DESIGN-CONTRACT.md', 'references/DESIGN-SYSTEM.md', 'references/CORE.md', 'references/VISUAL-QA.md', 'scripts/qa.py']
+  ...['references/DESIGN-CONTRACT.md', 'references/DESIGN-SYSTEM.md', 'references/CORE.md', 'references/VISUAL-QA.md', 'scripts/qa.py', 'scripts/critic.py']
     .map(name => [`experimental/morphe-alpha/${name}`, name]),
   ...['context.py', 'query.py', 'references.jsonl', 'visual-observations.jsonl',
     'ART-DIRECTION.md', 'SOURCES.md', 'VISUAL-TAXONOMY.md', 'patterns.py', 'patterns.jsonl'].map(name => [`atlas/${name}`, `atlas/${name}`]),

@@ -1,6 +1,6 @@
 {
   "name": "morphe-alpha",
-  "version": "0.1.0-alpha.7.1",
+  "version": "0.1.0-alpha.8",
   "private": true,
   "description": "Experimental MORPHÉ Agent Skill installer",
   "license": "Apache-2.0",
@@ -25,6 +25,7 @@
     "experimental/morphe-alpha/references/DESIGN-SYSTEM.md",
     "experimental/morphe-alpha/references/VISUAL-QA.md",
     "experimental/morphe-alpha/scripts/qa.py",
+    "experimental/morphe-alpha/scripts/critic.py",
     "atlas/context.py",
     "atlas/patterns.py",
     "atlas/patterns.jsonl",

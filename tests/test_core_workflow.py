@@ -29,11 +29,12 @@ class CoreTests(unittest.TestCase):
         self.assertEqual(result.returncode == 0, ok, result.stdout + result.stderr)
         return json.loads(result.stdout) if result.stdout else result.stderr
 
-    def prepare(self, *, page='marketing-homepage', intent='reserve', core=CORE):
+    def prepare(self, *, page='marketing-homepage', intent='reserve', core=CORE, required_text=()):
         return self.call('prepare', '--project', str(self.project), '--sector', 'hospitality',
                          '--page-type', page, '--intent', intent, '--section', 'hero',
                          '--section', 'forms', '--brief', 'Fictional test page; local demo only.',
-                         '--require', 'style.css', '--require', 'script.js', '--protect', 'assets', core=core)
+                         '--require', 'style.css', '--require', 'script.js', '--protect', 'assets',
+                         *['--require-text=' + value for value in required_text], core=core)
 
     def plan(self, *, decisions=None, ok=True, core=CORE):
         if decisions is None:
@@ -162,6 +163,23 @@ class CoreTests(unittest.TestCase):
         self.plan(core=installed)
         self.build()
         self.assertEqual(self.call('check', core=installed)['state'], 'checked')
+
+    def test_critic_blocks_review_until_syntax_and_literal_contract_repaired(self):
+        self.prepare(required_text=('Required sentence',))
+        self.plan()
+        self.build()
+        (self.project/'script.js').write_text('document.addEventListener("click", () => {')
+        report = self.call('check', ok=False)
+        self.assertEqual(report['state'], 'repair_required')
+        codes = {x['code'] for x in report['qa']['findings']}
+        self.assertTrue({'javascript_syntax_error', 'required_text_missing'} <= codes)
+        self.review(ok=False)
+        self.call('finish', ok=False)
+        (self.project/'script.js').write_text('document.addEventListener("click", () => {});')
+        (self.project/'index.html').write_text('<main>Required sentence</main>')
+        self.assertEqual(self.call('check')['state'], 'checked')
+        self.review()
+        self.assertEqual(self.call('finish')['state'], 'candidate_pending_external_review')
 
 
 if __name__ == '__main__':

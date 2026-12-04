@@ -35,7 +35,7 @@ class StaticQATests(unittest.TestCase):
                                 capture_output=True, text=True, timeout=10)
         self.assertEqual(result.returncode, 0, result.stderr)
         skill = self.root / '.agents/skills/morphe-alpha'
-        for name in ('scripts/qa.py', 'references/DESIGN-CONTRACT.md', 'references/VISUAL-QA.md'):
+        for name in ('scripts/qa.py', 'scripts/critic.py', 'references/DESIGN-CONTRACT.md', 'references/VISUAL-QA.md'):
             self.assertTrue((skill / name).is_file(), name)
             self.assertEqual((skill / name).read_bytes(), (QA.parents[1] / name).read_bytes())
         self.write('index.html', '<main>Prototype</main>')
@@ -113,6 +113,42 @@ class StaticQATests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn('unsupported_base', self.codes(report))
         self.assertNotIn('missing_asset', self.codes(report))
+
+    def test_linked_script_syntax_and_repair(self):
+        self.write('index.html', '<main><script src="app.js"></script></main>')
+        self.write('app.js', 'document.addEventListener("click", () => {')
+        code, report = self.run_qa()
+        self.assertEqual(code, 1)
+        self.assertIn('javascript_syntax_error', self.codes(report))
+        self.write('app.js', 'document.addEventListener("click", () => {});')
+        code, report = self.run_qa()
+        self.assertEqual(code, 0)
+        self.assertIn('functional_behavior', report['pending'])
+
+    def test_declared_unlinked_script_is_checked(self):
+        self.write('index.html', '<main>Demo</main>')
+        self.write('app.js', 'const value =')
+        code, report = self.run_qa('--require', 'app.js')
+        self.assertEqual(code, 1)
+        self.assertIn('javascript_syntax_error', self.codes(report))
+
+    def test_module_link_uses_module_parser(self):
+        self.write('index.html', '<script type="module" src="app.js"></script>')
+        self.write('app.js', 'export const x = 1;')
+        code, report = self.run_qa('--require', 'app.js')
+        self.assertEqual(code, 0)
+        self.assertEqual(report['critic_checks'][0]['mode'], 'module')
+
+    def test_explicit_content_contract_and_media_warning(self):
+        self.write('index.html', '<link rel="stylesheet" href="site.css"><section class="hero"><img src="photo.svg"></section>')
+        self.write('site.css', '.hero { background: url(photo.svg); }')
+        self.write('photo.svg', '<svg/>')
+        code, report = self.run_qa('--require-text', 'Required sentence')
+        self.assertEqual(code, 1)
+        self.assertTrue({'required_text_missing', 'duplicate_component_media'} <= self.codes(report))
+        code, report = self.run_qa()
+        self.assertEqual(code, 0)
+        self.assertEqual(self.codes(report), {'duplicate_component_media'})
 
 
 if __name__ == '__main__':
