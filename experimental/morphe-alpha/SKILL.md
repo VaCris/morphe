@@ -3,7 +3,7 @@ name: morphe-alpha
 description: Use when designing, redesigning, implementing or reviewing web interfaces, particularly when generic visual patterns, irrelevant copy, sector fit or preservation of existing functionality matter.
 ---
 
-# MORPHÉ — experimental 0.1.0-alpha.8.1
+# MORPHÉ — experimental 0.1.0-alpha.9
 
 This is a candidate for local experiments, not a validated production skill. Deliver the requested outcome; do not stop at research or a plan. Respect user scope and runtime permissions.
 
@@ -32,6 +32,8 @@ The example is for restaurant marketing, not a default. For available tags, insp
 When authorized browsing is available and useful, compare real sector peers and a relevant contrasting reference. Record what is visible, its source and limitations. Do not claim visual inspection from text extracts. Do not confuse product marketing screenshots with an inspected operational interface.
 
 ## Synthesis
+
+For task-first work, use the matching section (dashboard, table or catalog) instead of forcing a marketing hero. Inspect reference_kind, evidence and missing_viewports; indexed screenshot previews have unknown viewport, and documented interfaces are not live product tests. Treat their recipes as candidates, not validated layouts. Never copy a showcase image or source assets into the product. Preserve data meaning, actual controls and existing behavior.
 
 For substantial page design, read `references/DESIGN-CONTRACT.md` from this skill directory and use its applicable decisions before implementation. A design contract is working guidance, not extra visible page copy. For a substantial design decision, query section candidates with `python3 "<skill-directory>/atlas/patterns.py" --sector hospitality --page-type marketing-homepage --intent reserve --section hero` (replace the example with the actual context and verified skill path). Compare matching candidates, select or reject them for the actual content and assets, and carry the chosen wide/narrow geometry, implementation steps and checks into the design contract. Query additional sections only as needed; no match is a research gap, not permission to silently substitute another context. Choose a coherent direction specific to the page purpose, not a fixed aesthetic. Compare materially different openings when appropriate: immersive image, editorial sequence, product demonstration, compact task-first opening or no hero. Explain how the chosen composition, typography, photography, color, spacing, iconography and motion serve the product. Use authentic, authorized imagery when the brand calls for it. Plan the mobile focal point and reading/action order independently. Remove redundant eyebrows, badges, filler claims, duplicate headings and CTAs; keep information that actually supports decisions, legal requirements, accessibility or the task. Preserve useful charts and product controls when warranted. Respect the existing stack and reuse components where appropriate. For substantial implementation, read `references/DESIGN-SYSTEM.md` and resolve its identity, layout, media, hierarchy, components and adaptation decisions in the working contract. Use a single rendering mechanism for each hero media role; match actual DOM wrappers and selectors to the chosen geometry before browser QA.
 

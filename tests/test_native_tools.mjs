@@ -155,3 +155,10 @@ test('typed technical commitments and claims reach CORE without transformation',
   assert.equal(dispatch(invoke,'review',{...review,technical_claims:[{file:'style.css',feature:'unknown'}]}).ok,false);
   assert.equal(calls.length,2);
 });
+
+test('native retrieval supports multisector sections without arbitrary flags', () => {
+  for (const section of ['catalog','dashboard','table']) {
+    const invoke=(command,args)=>{assert.equal(command,'packet');assert.deepEqual(args,['--part','patterns','--section',section]);return {ok:true};};
+    assert.equal(dispatch(invoke,'retrieve',{part:'patterns',section}).ok,true);
+  }
+});

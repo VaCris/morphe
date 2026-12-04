@@ -37,3 +37,14 @@ All tags are qualitative classification aids. The observation text explains the 
 | VIS-006 | SevenRooms reporting marketing page | narrow | functional-stacked |
 
 The pairs enable comparison of visible states, not causal claims about CSS breakpoints, omitted assets or image-selection logic. The three pages illustrate alternatives within a limited domain; no cross-sector generalization or usability advantage has been validated.
+
+
+## Alpha.9 provenance and tags
+
+New reference_kind values: public-page (default for existing records) and documented-interface (the source URL documents a represented interface rather than being a live instance). For documented interfaces, page_type identifies the represented interface, not the documentation website. Always preserve reference_kind and source/capture links when presenting results. Do not imply current appearance from a historical screenshot.
+
+screenshot_preview is a separate evidence kind for inspected indexed image crops or case-study mockups. It requires a public HTTPS capture_source_url, viewport unknown and capture_dimensions null. It never fills a known viewport gap. The five new observations (VIS-007 through VIS-011) are of this type; no original image or measured layout is included. Legacy screenshot records retain their wide/narrow classification and uploaded raster dimensions.
+
+Additional controlled values: product-comparison (image_role), comparison-grid, data-panels and data-table (layout_rhythm), browse-and-compare, evaluate-work and evaluate-product (task_priority), unknown (viewport). These describe the inspected content rather than prescribed styles. A screenshot crop can show a three-column field or table without proving its viewport or responsive rules. Both wide/narrow adaptation fields of new candidates are proposals; narrow is not observed.
+
+For operational sections, none is a legitimate opening_pattern: the data or task is the opening. CTA prominence not-visible means no primary marketing action was visible in the preview, not that the actual interface lacks actions. No universal density preference or measured accessibility is inferred.

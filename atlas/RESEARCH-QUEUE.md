@@ -25,3 +25,10 @@ python3 atlas/context.py --sector software --page-type marketing-homepage --inte
 ```
 
 Expected: one matching text reference per query, zero visual observations and both viewport classes missing. These are expected results, not a record of a completed execution. No new inference or crawler is introduced. The frozen v3 treatment and existing visual records remain unchanged.
+
+
+## Alpha.9 update — 2026-12-04
+
+Five indexed previews were inspected: Muuto catalog case study (REF-008), Pentagram historical work index (REF-009), Linear historical marketing crop (REF-007), Grafana community dashboard screenshot documented by REF-010, and historical Polaris orders table illustration documented by REF-011. See visual-observations.jsonl for source links and per-image limits. The preview evidence does not satisfy the wide/narrow capture protocol above. Studioilse, Muuto homepage, Pentagram homepage and Thoughtworks (REF-012) remain text-only at their exact page types. All new contexts require known-width captures and relevant functional inspection before any stronger evidence claim. The original visual queue is historical, not a claim that no partial previews now exist.
+
+Next: run a matched synthetic task-first monitoring experiment using the new dashboard candidate, then an independent creative portfolio or catalog experiment. Do not reuse restaurant assets or manufacture visual evidence. Expand corporate and interior-design visual coverage after actual captures are available.
