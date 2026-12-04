@@ -1,0 +1,168 @@
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CORE = ROOT / 'core/workflow.py'
+
+
+class CoreTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        base = Path(self.tmp.name)
+        self.project = base / 'project'
+        self.project.mkdir()
+        self.run = base / 'run'
+        self.run.mkdir(mode=0o700)
+        (self.project / 'assets').mkdir()
+        (self.project / 'assets/photo.txt').write_text('original')
+
+    def call(self, *args, data=None, ok=True, core=CORE):
+        result = subprocess.run([sys.executable, str(core), '--run-dir', str(self.run), *args],
+                                input=json.dumps(data) if data is not None else None,
+                                capture_output=True, text=True, timeout=10)
+        self.assertEqual(result.returncode == 0, ok, result.stdout + result.stderr)
+        return json.loads(result.stdout) if result.stdout else result.stderr
+
+    def prepare(self, *, page='marketing-homepage', intent='reserve', core=CORE):
+        return self.call('prepare', '--project', str(self.project), '--sector', 'hospitality',
+                         '--page-type', page, '--intent', intent, '--section', 'hero',
+                         '--section', 'forms', '--brief', 'Fictional test page; local demo only.',
+                         '--require', 'style.css', '--require', 'script.js', '--protect', 'assets', core=core)
+
+    def plan(self, *, decisions=None, ok=True, core=CORE):
+        if decisions is None:
+            decisions = {'PAT-001': {'use': True, 'reason': 'Suitable image'},
+                         'PAT-002': {'use': False, 'reason': 'Different pacing'}}
+        return self.call('plan', data={**{k: 'Concrete proposed decision' for k in
+                         ('direction', 'layout', 'media', 'typography', 'components', 'responsive', 'content')},
+                         'pattern_decisions': decisions}, ok=ok, core=core)
+
+    def build(self, broken=False):
+        (self.project / 'index.html').write_text('<main id="reserve"><a href="#' +
+            ('missing' if broken else 'reserve') + '">Reserve</a></main>', encoding='utf-8')
+        (self.project / 'style.css').write_text('main { max-width: 100%; }')
+        (self.project / 'script.js').write_text('"use strict";')
+
+    def review(self, blockers=None, ok=True):
+        return self.call('review', data={'composition': 'Source review only', 'content': 'Compared brief',
+                         'assets': 'Compared supplied files', 'interaction': 'Browser pending',
+                         'blocking_findings': blockers or []}, ok=ok)
+
+    def test_prepare_retrieves_real_candidates_and_guides(self):
+        result = self.prepare()
+        self.assertEqual(result['state'], 'prepared')
+        self.assertEqual([p['id'] for p in result['packet']['patterns']['hero']['patterns']],
+                         ['PAT-001', 'PAT-002'])
+        self.assertEqual(result['packet']['patterns']['forms']['status'], 'no_matches')
+        self.assertEqual({s['reference_id'] for s in result['packet']['context']['sources']}, {'REF-001','REF-002'})
+        self.assertIn('DESIGN-SYSTEM.md', result['packet']['guides'])
+        self.assertFalse(result['completion_allowed'])
+        self.assertEqual((self.run/'state.json').stat().st_mode & 0o777, 0o600)
+
+    def test_no_fallback_on_dashboard(self):
+        result = self.prepare(page='operations-dashboard', intent='compare-locations')
+        self.assertEqual(result['packet']['patterns']['hero']['patterns'], [])
+        self.plan(decisions={})
+
+    def test_no_skipping_plan_or_review(self):
+        self.prepare()
+        self.call('check', ok=False)
+        self.call('finish', ok=False)
+        self.plan()
+        self.build()
+        self.call('check')
+        self.call('finish', ok=False)
+
+    def test_plan_rejects_unknown_or_missing_pattern_decisions(self):
+        self.prepare()
+        self.plan(decisions={}, ok=False)
+        self.plan(decisions={'PAT-999': {'use': True, 'reason': 'Invented'}}, ok=False)
+        self.plan()
+
+    def test_preplan_write_is_detected(self):
+        self.prepare()
+        self.build()
+        self.plan(ok=False)
+
+    def test_missing_files_and_broken_fragment_require_repair(self):
+        self.prepare(); self.plan()
+        result = self.call('check', ok=False)
+        self.assertEqual(result['state'], 'repair_required')
+        self.assertIn('missing_deliverable', {x['code'] for x in result['qa']['findings']})
+        self.build(broken=True)
+        result = self.call('check', ok=False)
+        self.assertIn('missing_fragment', {x['code'] for x in result['qa']['findings']})
+        self.build()
+        self.assertEqual(self.call('check')['state'], 'checked')
+
+    def test_protected_asset_modification_blocks(self):
+        self.prepare(); self.plan(); self.build()
+        (self.project/'assets/photo.txt').write_text('modified')
+        result = self.call('check', ok=False)
+        self.assertIn('protected_files_changed', result['blockers'])
+
+    def test_stale_review_requires_new_check(self):
+        self.prepare(); self.plan(); self.build(); self.call('check'); self.review()
+        (self.project/'style.css').write_text('main { color: red; }')
+        self.assertEqual(self.call('status', ok=False)['state'], 'stale')
+        self.call('finish', ok=False)
+        self.call('check'); self.call('finish', ok=False)
+        self.review()
+        self.assertEqual(self.call('finish')['state'], 'candidate_pending_external_review')
+
+    def test_reported_critical_findings_block_finish(self):
+        self.prepare(); self.plan(); self.build(); self.call('check')
+        self.review(['Overlay covers booking action'])
+        self.call('finish', ok=False)
+
+    def test_finish_never_claims_external_validation(self):
+        self.prepare(); self.plan(); self.build(); self.call('check'); self.review()
+        result = self.call('finish')
+        self.assertEqual(result['state'], 'candidate_pending_external_review')
+        self.assertFalse(result['completion_allowed'])
+        self.assertIn('visual_render', result['pending'])
+        self.assertIn('functional_behavior', result['pending'])
+        self.assertEqual(result['review_evidence'], 'self_reported')
+        (self.project/'assets/new.txt').write_text('unexpected')
+        self.assertEqual(self.call('status', ok=False)['state'], 'stale')
+
+    def test_run_directory_must_be_external_and_private(self):
+        self.run = self.project/'run'
+        self.run.mkdir(mode=0o700)
+        self.call('prepare', '--project', str(self.project), '--sector', 'hospitality',
+                  '--page-type', 'marketing-homepage', '--intent', 'reserve', '--section', 'hero',
+                  '--brief', 'test', ok=False)
+        self.assertFalse((self.run/'state.json').exists())
+        self.run = self.project.parent/'public'
+        self.run.mkdir(mode=0o755)
+        self.call('prepare', '--project', str(self.project), '--sector', 'hospitality',
+                  '--page-type', 'marketing-homepage', '--intent', 'reserve', '--section', 'hero',
+                  '--brief', 'test', ok=False)
+
+    def test_declared_path_cannot_escape_project(self):
+        self.call('prepare', '--project', str(self.project), '--sector', 'hospitality',
+                  '--page-type', 'marketing-homepage', '--intent', 'reserve', '--section', 'hero',
+                  '--brief', 'test', '--require', '../escape', ok=False)
+        self.assertFalse((self.run/'state.json').exists())
+
+    def test_installed_core_runs_outside_checkout(self):
+        result = subprocess.run(['node', str(ROOT/'scripts/morphe-alpha.mjs'), 'install',
+                                 '--project', str(self.project)], capture_output=True, text=True, timeout=10)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        installed = self.project/'.agents/skills/morphe-alpha/core/workflow.py'
+        self.assertTrue(installed.is_file())
+        result = self.prepare(core=installed)
+        self.assertEqual(result['state'], 'prepared')
+        self.plan(core=installed)
+        self.build()
+        self.assertEqual(self.call('check', core=installed)['state'], 'checked')
+
+
+if __name__ == '__main__':
+    unittest.main()

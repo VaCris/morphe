@@ -3,7 +3,7 @@ name: morphe-alpha
 description: Use when designing, redesigning, implementing or reviewing web interfaces, particularly when generic visual patterns, irrelevant copy, sector fit or preservation of existing functionality matter.
 ---
 
-# MORPHÉ — experimental 0.1.0-alpha.4
+# MORPHÉ — experimental 0.1.0-alpha.5
 
 This is a candidate for local experiments, not a validated production skill. Deliver the requested outcome; do not stop at research or a plan. Respect user scope and runtime permissions.
 
@@ -11,9 +11,13 @@ This is a candidate for local experiments, not a validated production skill. Del
 
 Identify the actual page type, sector, audience, main task, brand, assets, preferences and constraints. For an existing product, inspect the relevant components, styles, routes and functional contracts before editing. Keep unrelated pages and working flows intact. If the request is text-only, do not explore the workspace or use tools.
 
+## CORE protocol for authorized static implementation sessions
+
+When the user supplies a prepared CORE run directory for substantial static HTML/CSS/JS implementation, use the installed `core/workflow.py` and read `references/CORE.md` first. Read the prepared packet in the authorized private state.json: it contains the actual ATLAS matches, section candidates and three guides. Record the concrete plan using the plan command before editing declared files. After writing, execute check, compare the actual files with the brief and plan, submit the review and run finish. Repair issues and repeat check and review after edits. Do not edit run state directly or claim completion when the protocol blocks. A successful finish is only a candidate pending external review. If no run is supplied, use the ordinary workflow below and report that CORE was not used; do not create private persistent state without permission. No tools or state for text-only tasks. Existing framework projects and minor changes remain outside this pilot.
+
 ## Evidence before direction
 
-For substantial visual direction, use ATLAS when local read and execution are permitted. Resolve the absolute directory of this loaded SKILL.md from the runtime skill metadata; its bundled resources are relative to that directory, not the target project's working directory. Run the following with the actual sector, page type and intent, substituting the verified directory (never execute the placeholder literally):
+For substantial visual direction, use ATLAS when local read and execution are permitted. In a prepared CORE run use the packet rather than duplicating its queries and guide reads. Resolve the absolute directory of this loaded SKILL.md from the runtime skill metadata; its bundled resources are relative to that directory, not the target project's working directory. Run the following with the actual sector, page type and intent, substituting the verified directory (never execute the placeholder literally):
 
 ```bash
 python3 "<skill-directory>/atlas/context.py" --sector hospitality --page-type marketing-homepage --intent reserve

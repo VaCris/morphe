@@ -1,0 +1,269 @@
+"""Explicit, cooperative workflow for static web implementation experiments."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+from datetime import datetime, timezone
+
+ROOT = Path(__file__).resolve().parents[1]
+SKILL = ROOT if (ROOT / 'SKILL.md').is_file() else ROOT / 'experimental/morphe-alpha'
+ATLAS = ROOT / 'atlas'
+SECTIONS = ('hero', 'navigation', 'editorial', 'menu', 'gallery', 'forms', 'footer', 'typography', 'motion')
+PLAN = ('direction', 'layout', 'media', 'typography', 'components', 'responsive', 'content')
+REVIEW = ('composition', 'content', 'assets', 'interaction')
+GUIDES = ('DESIGN-CONTRACT.md', 'DESIGN-SYSTEM.md', 'VISUAL-QA.md')
+VERSION = 1
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def text(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def relative(root, name):
+    path = Path(name)
+    require(not path.is_absolute() and path.parts and all(p not in ('.', '..') and not p.startswith('.') for p in path.parts),
+            'Expected a visible project-relative path')
+    current = root
+    for part in path.parts:
+        current = current / part
+        require(not current.is_symlink(), 'Symlink in declared path: ' + name)
+    return current
+
+
+def digest(path):
+    with path.open('rb') as handle:
+        h = hashlib.sha256()
+        for block in iter(lambda: handle.read(1024 * 1024), b''):
+            h.update(block)
+        return h.hexdigest()
+
+
+def snapshot(root, names, tree=False):
+    result = {}
+    for name in names:
+        path = relative(root, name)
+        entries = [path]
+        if tree and path.is_dir():
+            entries += sorted(path.rglob('*'))
+        for entry in entries:
+            key = entry.relative_to(root).as_posix()
+            require(not entry.is_symlink(), 'Symlink in declared path: ' + key)
+            if not entry.exists():
+                result[key] = None
+            elif tree and entry.is_dir():
+                result[key] = 'directory'
+            else:
+                require(entry.is_file(), 'Expected a regular file: ' + key)
+                result[key] = digest(entry)
+    return result
+
+
+def invoke(script, *args, codes=(0,)):
+    result = subprocess.run([sys.executable, '-B', str(script), *args],
+                            capture_output=True, text=True, timeout=30)
+    require(result.returncode in codes, 'Bundled command failed: ' + script.name)
+    data = json.loads(result.stdout)
+    require(isinstance(data, dict), 'Invalid bundled command output')
+    return data, result.returncode
+
+
+def save(directory, state):
+    fd, name = tempfile.mkstemp(prefix='.state-', dir=directory)
+    try:
+        with os.fdopen(fd, 'w', encoding='utf-8') as handle:
+            json.dump(state, handle, indent=2, ensure_ascii=True)
+            handle.write('\n')
+        os.replace(name, directory / 'state.json')
+    finally:
+        if os.path.exists(name):
+            os.unlink(name)
+
+
+def transition(state, stage):
+    state['state'] = stage
+    state['history'].append({'state': stage, 'at': datetime.now(timezone.utc).isoformat()})
+
+
+def prepare(args, directory):
+    root = args.project.resolve()
+    require(root.is_dir(), 'Project must exist')
+    require(not directory.is_relative_to(root) and not root.is_relative_to(directory), 'Run directory must be outside project')
+    require(not directory.is_relative_to(ROOT), 'Run directory must be outside tool checkout')
+    require(all(text(x) for x in (args.sector, args.page_type, args.intent, args.brief)), 'Context and brief are required')
+    names = list(dict.fromkeys([args.entry, *args.require]))
+    protected = list(dict.fromkeys(args.protect))
+    # Prevent declaring a deliverable as protected or hiding it inside a protected tree.
+    paths = [relative(root, name) for name in names]
+    guards = [relative(root, name) for name in protected]
+    require(not any(p.is_relative_to(g) or g.is_relative_to(p) for p in paths for g in guards), 'Deliverables and protected paths overlap')
+    before = snapshot(root, names)
+    guard = snapshot(root, protected, tree=True)
+    require(all(value is not None for value in guard.values()), 'Protected path does not exist')
+    query = ('--sector', args.sector, '--page-type', args.page_type, '--intent', args.intent)
+    context, _ = invoke(ATLAS / 'context.py', *query)
+    patterns = {section: invoke(ATLAS / 'patterns.py', *query, '--section', section)[0]
+                for section in dict.fromkeys(args.section)}
+    guides = {name: (SKILL / 'references' / name).read_text(encoding='utf-8') for name in GUIDES}
+    candidates = sorted({p['id'] for group in patterns.values() for p in group['patterns']})
+    state = {'version': VERSION, 'mode': 'static-implementation', 'project': str(root),
+             'entry': args.entry, 'files': names, 'protect': protected, 'brief': args.brief,
+             'baseline': before, 'protected_baseline': guard, 'candidates': candidates,
+             'packet': {'context': context, 'patterns': patterns, 'guides': guides},
+             'history': [], 'plan': None, 'checked': None, 'qa': None, 'review': None, 'blockers': []}
+    transition(state, 'prepared')
+    save(directory, state)
+    return {**report(state), 'packet': state['packet'], 'brief': args.brief, 'candidate_ids': candidates}
+
+
+def current(state):
+    root = Path(state['project'])
+    require(root.is_dir() and root.resolve() == root, 'Project moved or no longer exists')
+    return {'files': snapshot(root, state['files']), 'protected': snapshot(root, state['protect'], tree=True)}
+
+
+def read_object(keys):
+    data = json.load(sys.stdin)
+    require(isinstance(data, dict) and set(data) == set(keys), 'Unexpected or missing decision fields')
+    return data
+
+
+def plan(state):
+    require(state['state'] == 'prepared', 'Plan requires prepared state')
+    now = current(state)
+    require(now['files'] == state['baseline'] and now['protected'] == state['protected_baseline'],
+            'Declared files changed before plan; preserve evidence and restart only with user approval')
+    data = read_object((*PLAN, 'pattern_decisions'))
+    require(all(text(data[k]) for k in PLAN), 'Concrete plan fields required')
+    decisions = data['pattern_decisions']
+    require(isinstance(decisions, dict) and set(decisions) == set(state['candidates']), 'Decide every retrieved candidate, no invented IDs')
+    for value in decisions.values():
+        require(isinstance(value, dict) and set(value) == {'use', 'reason'} and type(value['use']) is bool and text(value['reason']),
+                'Each pattern decision requires boolean use and a reason')
+    state['plan'] = data
+    transition(state, 'planned')
+
+
+def run_qa(state):
+    args = ['--project', state['project'], '--entry', state['entry']]
+    for name in state['files']:
+        if name != state['entry']:
+            args += ['--require', name]
+    qa, code = invoke(SKILL / 'scripts/qa.py', *args, codes=(0, 1))
+    require(qa.get('status') == ('no_static_errors' if code == 0 else 'issues_found')
+            and isinstance(qa.get('findings'), list) and isinstance(qa.get('pending'), list), 'Unexpected QA report')
+    return qa, code
+
+
+def check(state):
+    require(state['plan'] is not None, 'Check requires plan')
+    before = current(state)
+    qa, code = run_qa(state)
+    after = current(state)
+    blockers = []
+    if before != after:
+        blockers.append('files_changed_during_check')
+    if after['files'] == state['baseline']:
+        blockers.append('no_declared_changes')
+    if after['protected'] != state['protected_baseline']:
+        blockers.append('protected_files_changed')
+    if code != 0:
+        blockers.append('static_qa_failed')
+    state.update(checked=after, qa=qa, review=None, blockers=blockers)
+    transition(state, 'repair_required' if blockers else 'checked')
+    return not blockers
+
+
+def review(state):
+    require(state['state'] == 'checked' and current(state) == state['checked'], 'Review requires fresh successful check')
+    data = read_object((*REVIEW, 'blocking_findings'))
+    require(all(text(data[k]) for k in REVIEW), 'Concrete review fields required')
+    findings = data['blocking_findings']
+    require(isinstance(findings, list) and all(text(f) for f in findings), 'Blocking findings must be a list of descriptions')
+    state['review'] = data
+    transition(state, 'reviewed')
+
+
+def finish(state):
+    require(state['state'] == 'reviewed' and current(state) == state['checked'], 'Finish requires fresh review and unchanged declared files')
+    require(not state['review']['blocking_findings'], 'Resolve reported blocking findings before finish')
+    qa, code = run_qa(state)
+    require(code == 0 and current(state) == state['checked'], 'Final QA failed or declared files changed; run check again')
+    state['qa'] = qa
+    transition(state, 'candidate_pending_external_review')
+
+
+def report(state):
+    stage = state['state']
+    return {'state': stage, 'completion_allowed': False, 'mode': state['mode'],
+            'candidate_ids': state['candidates'], 'review_evidence': 'self_reported' if state['review'] is not None else None,
+            'blockers': state['blockers'] + (state['review']['blocking_findings'] if state['review'] else []),
+            'qa': state['qa'], 'pending': [*(state['qa']['pending'] if state['qa'] else ['static_qa']), 'external_review'],
+            'history': state['history'], 'limits': ['Cooperative protocol, not a runtime permission boundary.',
+                'Plan and critique are self-reported; retrieved guides are not proof of model comprehension.',
+                'Only declared deliverables and protected paths are fingerprinted.',
+                'Browser, independent review and functional validation remain outside this protocol.']}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--run-dir', type=Path, required=True)
+    commands = parser.add_subparsers(dest='command', required=True)
+    start = commands.add_parser('prepare')
+    start.add_argument('--project', type=Path, required=True)
+    for name in ('sector', 'page-type', 'intent', 'brief'):
+        start.add_argument('--' + name, required=True)
+    start.add_argument('--section', action='append', choices=SECTIONS, required=True)
+    start.add_argument('--entry', default='index.html')
+    start.add_argument('--require', action='append', default=[])
+    start.add_argument('--protect', action='append', default=[])
+    for name in ('plan', 'check', 'review', 'finish', 'status'):
+        commands.add_parser(name)
+    args = parser.parse_args()
+    try:
+        directory = args.run_dir.resolve()
+        require(not args.run_dir.is_symlink() and directory.is_dir() and directory.stat().st_mode & 0o077 == 0,
+                'Use an existing private run directory (mode 0700)')
+        require(not directory.is_relative_to(ROOT), 'Run directory must be outside tool checkout')
+        lock = directory / '.lock'
+        lock.mkdir()
+        try:
+            path = directory / 'state.json'
+            if args.command == 'prepare':
+                require(set(directory.iterdir()) == {lock}, 'Use a new empty run directory')
+                result, ok = prepare(args, directory), True
+            else:
+                require(path.is_file() and not path.is_symlink() and path.stat().st_mode & 0o077 == 0, 'Private run state is missing')
+                state = json.loads(path.read_text(encoding='utf-8'))
+                require(state['version'] == VERSION, 'Unsupported protocol version')
+                ok = True
+                if args.command == 'status':
+                    result = report(state)
+                    if state['state'] in ('checked', 'reviewed', 'candidate_pending_external_review') and current(state) != state['checked']:
+                        result.update(state='stale', blockers=['declared_files_changed'])
+                        ok = False
+                else:
+                    if args.command == 'check':
+                        ok = check(state)
+                    else:
+                        {'plan': plan, 'review': review, 'finish': finish}[args.command](state)
+                    save(directory, state)
+                    result = report(state)
+            print(json.dumps(result, indent=2, ensure_ascii=True))
+            return 0 if ok else 1
+        finally:
+            lock.rmdir()
+    except (OSError, ValueError, KeyError, TypeError, RuntimeError, subprocess.TimeoutExpired) as exc:
+        parser.exit(1, f'MORPHE_GATE_BLOCKED: {exc}\n')
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
