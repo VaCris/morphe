@@ -150,6 +150,15 @@ class StaticQATests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(self.codes(report), {'duplicate_component_media'})
 
+    def test_source_inventory_and_contrast_are_not_rendered_validation(self):
+        self.write('index.html', '<link rel="stylesheet" href="site.css"><main class="hero"><form class="form"><label for="x">Date</label><input id="x"></form></main>')
+        self.write('site.css', '.hero {display:grid; color:#fff;} .form {background:#fff;}')
+        code, report = self.run_qa()
+        self.assertEqual(code, 0)
+        self.assertIn('inherited_label_contrast_candidate', self.codes(report))
+        self.assertEqual(report['source_features'][0]['feature'], 'css-grid')
+        self.assertIn('contrast', report['pending'])
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -1,6 +1,7 @@
 """Read-only smoke checks for a static HTML entry, not a browser or WCAG audit."""
 import argparse
 import critic
+import source_evidence
 import json
 import re
 from html.parser import HTMLParser
@@ -139,9 +140,12 @@ def audit(root, entry, required, required_text=()):
     evidence = critic.inspect(root, entry, html or '', script_modes, critic_styles, required_text)
     findings.extend(evidence['findings'])
     pending.extend(evidence['pending'])
+    script_sources = [read(path) for path in sorted(script_modes)]
+    source = source_evidence.inspect(root, entry, html or '', [s for s in script_sources if s is not None], critic_styles)
+    findings.extend(source['findings'])
     failed = any(item['severity'] == 'error' for item in findings)
     return dict(status='issues_found' if failed else 'no_static_errors', findings=findings,
-                pending=pending, critic_checks=evidence['checks'], scope='Static HTML, literal linked CSS/JS, declared JavaScript syntax and explicit source-text contracts; no browser')
+                pending=pending, critic_checks=evidence['checks'], source_features=source['source_features'], scope='Static HTML, literal linked CSS/JS, declared JavaScript syntax and explicit source-text contracts; no browser')
 
 
 def main():

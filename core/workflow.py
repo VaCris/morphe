@@ -2,6 +2,7 @@
 import argparse
 import binding
 import policy
+import source_contract
 import hashlib
 import json
 import os
@@ -19,7 +20,7 @@ SECTIONS = ('hero', 'navigation', 'editorial', 'menu', 'gallery', 'forms', 'foot
 PLAN = ('direction', 'layout', 'media', 'typography', 'components', 'responsive', 'content')
 REVIEW = ('composition', 'content', 'assets', 'interaction')
 GUIDES = ('DESIGN-CONTRACT.md', 'DESIGN-SYSTEM.md', 'VISUAL-QA.md')
-VERSION = 3
+VERSION = 4
 
 
 def require(condition, message):
@@ -135,10 +136,12 @@ def current(state):
     return {'files': snapshot(root, state['files']), 'protected': snapshot(root, state['protect'], tree=True)}
 
 
-def read_object(keys):
+def read_object(keys, optional=()):
     data = json.load(sys.stdin)
     require(isinstance(data, dict), 'Expected a JSON object')
-    require(set(data) == set(keys), 'Decision fields: ' + binding.difference(keys, data))
+    require(set(keys) <= set(data) <= set(keys) | set(optional), 'Decision fields: ' + binding.difference(keys, data))
+    for key in optional:
+        data.setdefault(key, [])
     return data
 
 
@@ -147,14 +150,15 @@ def plan(state):
     now = current(state)
     require(now['files'] == state['baseline'] and now['protected'] == state['protected_baseline'],
             'Declared files changed before plan; preserve evidence and restart only with user approval')
-    data = read_object((*PLAN, 'pattern_decisions'))
+    data = read_object((*PLAN, 'pattern_decisions'), ('technical_commitments',))
     require(all(text(data[k]) for k in PLAN), 'Concrete plan fields required')
     decisions = data['pattern_decisions']
     require(isinstance(decisions, dict), 'pattern_decisions must be an object')
-    require(set(decisions) == set(state['candidates']), 'Pattern decisions: ' + binding.difference(state['candidates'], decisions))
+    require(set(decisions) == set(state['candidates']), 'Pattern decisions: ' + binding.difference(state['candidates'], decisions) + '; exact candidate_ids=' + json.dumps(state['candidates']) + '; use morphe_plan_template before submitting')
     for value in decisions.values():
         require(isinstance(value, dict) and set(value) == {'use', 'reason'} and type(value['use']) is bool and text(value['reason']),
                 'Each pattern decision requires boolean use and a reason')
+    source_contract.validate(data['technical_commitments'], state['files'])
     state['plan'] = data
     transition(state, 'planned')
 
@@ -168,7 +172,17 @@ def run_qa(state):
     qa, code = invoke(SKILL / 'scripts/qa.py', *args, codes=(0, 1))
     require(qa.get('status') == ('no_static_errors' if code == 0 else 'issues_found')
             and isinstance(qa.get('findings'), list) and isinstance(qa.get('pending'), list)
-            and isinstance(qa.get('critic_checks'), list), 'Unexpected QA report')
+            and isinstance(qa.get('critic_checks'), list) and isinstance(qa.get('source_features'), list), 'Unexpected QA report')
+    qa['plan_source_evidence'] = source_contract.evaluate(state['plan']['technical_commitments'], qa['source_features'])
+    for item in qa['plan_source_evidence']:
+        if item['status'] == 'not_observed':
+            qa['findings'].append(dict(rule='CR-003', code='technical_commitment_not_observed', file=item['file'], line=None,
+                detail='Declared technical commitment not observed: ' + item['feature'], severity='error',
+                source='literal linked CSS feature inventory', evidence_status='not_observed',
+                action='Implement the declared feature in the linked file or ask the maintainer to revise the commitment.'))
+            code = 1
+    if code:
+        qa['status'] = 'issues_found'
     return qa, code
 
 
@@ -193,10 +207,14 @@ def check(state):
 
 def review(state):
     require(state['state'] == 'checked' and current(state) == state['checked'], 'Review requires fresh successful check')
-    data = read_object((*REVIEW, 'blocking_findings'))
+    data = read_object((*REVIEW, 'blocking_findings'), ('technical_claims',))
     require(all(text(data[k]) for k in REVIEW), 'Concrete review fields required')
     findings = data['blocking_findings']
     require(isinstance(findings, list) and all(text(f) for f in findings), 'Blocking findings must be a list of descriptions')
+    source_contract.validate(data['technical_claims'], state['files'])
+    evidence = source_contract.review_evidence(data, state['qa']['source_features'])
+    missing = [item for item in evidence['technical_claims'] if item['status'] != 'source_observed']
+    require(not missing, 'CR-004: structured review claims not observed: ' + json.dumps(missing) + '; inspect actual source or report as unverified prose')
     state['review'] = data
     transition(state, 'reviewed')
 
@@ -206,6 +224,8 @@ def finish(state):
     require(not state['review']['blocking_findings'], 'Resolve reported blocking findings before finish')
     qa, code = run_qa(state)
     require(code == 0 and current(state) == state['checked'], 'Final QA failed or declared files changed; run check again')
+    claims = source_contract.review_evidence(state['review'], qa['source_features'])['technical_claims']
+    require(all(item['status'] == 'source_observed' for item in claims), 'CR-004: review source evidence changed; run check again')
     state['qa'] = qa
     transition(state, 'candidate_pending_external_review')
 
@@ -215,7 +235,10 @@ def report(state):
     return {'state': stage, 'completion_allowed': False, 'mode': state['mode'],
             'candidate_ids': state['candidates'], 'required_text': state['required_text'], 'review_evidence': 'self_reported' if state['review'] is not None else None,
             'blockers': state['blockers'] + (state['review']['blocking_findings'] if state['review'] else []),
-            'qa': state['qa'], 'pending': [*(state['qa']['pending'] if state['qa'] else ['static_qa']), 'external_review'],
+            'qa': state['qa'],
+            'technical_commitments': state['plan']['technical_commitments'] if state['plan'] else [],
+            'review_source_evidence': source_contract.review_evidence(state['review'], state['qa']['source_features']) if state['review'] is not None else None,
+            'pending': [*(state['qa']['pending'] if state['qa'] else ['static_qa']), 'external_review'],
             'history': state['history'], 'limits': ['Cooperative protocol, not a runtime permission boundary.',
                 'Plan and critique are self-reported; retrieved guides are not proof of model comprehension.',
                 'Only declared deliverables and protected paths are fingerprinted.',

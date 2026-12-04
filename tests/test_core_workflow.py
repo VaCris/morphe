@@ -36,13 +36,13 @@ class CoreTests(unittest.TestCase):
                          '--require', 'style.css', '--require', 'script.js', '--protect', 'assets',
                          *['--require-text=' + value for value in required_text], core=core)
 
-    def plan(self, *, decisions=None, ok=True, core=CORE):
+    def plan(self, *, decisions=None, ok=True, core=CORE, commitments=()):
         if decisions is None:
             decisions = {'PAT-001': {'use': True, 'reason': 'Suitable image'},
                          'PAT-002': {'use': False, 'reason': 'Different pacing'}}
         return self.call('plan', data={**{k: 'Concrete proposed decision' for k in
                          ('direction', 'layout', 'media', 'typography', 'components', 'responsive', 'content')},
-                         'pattern_decisions': decisions}, ok=ok, core=core)
+                         'pattern_decisions': decisions, 'technical_commitments': list(commitments)}, ok=ok, core=core)
 
     def build(self, broken=False):
         (self.project / 'index.html').write_text('<main id="reserve"><a href="#' +
@@ -50,10 +50,10 @@ class CoreTests(unittest.TestCase):
         (self.project / 'style.css').write_text('main { max-width: 100%; }')
         (self.project / 'script.js').write_text('"use strict";')
 
-    def review(self, blockers=None, ok=True):
-        return self.call('review', data={'composition': 'Source review only', 'content': 'Compared brief',
+    def review(self, blockers=None, ok=True, claims=(), composition='Source review only'):
+        return self.call('review', data={'composition': composition, 'content': 'Compared brief',
                          'assets': 'Compared supplied files', 'interaction': 'Browser pending',
-                         'blocking_findings': blockers or []}, ok=ok)
+                         'blocking_findings': blockers or [], 'technical_claims': list(claims)}, ok=ok)
 
     def test_prepare_retrieves_real_candidates_and_guides(self):
         result = self.prepare()
@@ -180,6 +180,37 @@ class CoreTests(unittest.TestCase):
         self.assertEqual(self.call('check')['state'], 'checked')
         self.review()
         self.assertEqual(self.call('finish')['state'], 'candidate_pending_external_review')
+
+    def test_source_commitment_and_review_claim_use_real_linked_css(self):
+        grid = {'file':'style.css','feature':'css-grid'}
+        container = {'file':'style.css','feature':'container-query'}
+        self.prepare()
+        self.plan(commitments=[grid])
+        self.build()
+        (self.project/'index.html').write_text('<link rel="stylesheet" href="style.css"><main>Demo</main>')
+        (self.project/'style.css').write_text('main {display:flex;}')
+        failed = self.call('check', ok=False)
+        self.assertEqual(failed['state'], 'repair_required')
+        self.assertIn('technical_commitment_not_observed', {x['code'] for x in failed['qa']['findings']})
+        (self.project/'style.css').write_text('main {display:grid;}')
+        checked = self.call('check')
+        self.assertEqual(checked['qa']['plan_source_evidence'][0]['status'], 'source_observed')
+        self.assertIn('CR-004', self.review(claims=[container], ok=False))
+        self.assertEqual(self.call('status')['state'], 'checked')
+        reviewed = self.review(claims=[grid])
+        self.assertEqual(reviewed['review_source_evidence']['technical_claims'][0]['status'], 'source_observed')
+        self.assertEqual(self.call('finish')['state'], 'candidate_pending_external_review')
+
+    def test_undeclared_commitment_rejected_and_prose_not_promoted(self):
+        self.prepare()
+        self.plan(commitments=[{'file':'unknown.css','feature':'css-grid'}], ok=False)
+        self.plan()
+        self.build()
+        self.call('check')
+        result = self.review(composition='Container queries not verified.')
+        self.assertEqual(result['review_source_evidence']['unstructured_feature_mentions'], ['container-query'])
+        self.assertEqual(result['review_evidence'], 'self_reported')
+        self.assertIn('review_evidence_validation', result['pending'])
 
 
 if __name__ == '__main__':

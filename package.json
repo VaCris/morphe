@@ -1,6 +1,6 @@
 {
   "name": "morphe-alpha",
-  "version": "0.1.0-alpha.8",
+  "version": "0.1.0-alpha.8.1",
   "private": true,
   "description": "Experimental MORPHÉ Agent Skill installer",
   "license": "Apache-2.0",
@@ -18,6 +18,7 @@
     "core/workflow.py",
     "core/binding.py",
     "core/policy.py",
+    "core/source_contract.py",
     "adapters/kilo/morphe-gate.mjs",
     "adapters/kilo/morphe-native.mjs",
     "experimental/morphe-alpha/references/DESIGN-CONTRACT.md",
@@ -26,6 +27,7 @@
     "experimental/morphe-alpha/references/VISUAL-QA.md",
     "experimental/morphe-alpha/scripts/qa.py",
     "experimental/morphe-alpha/scripts/critic.py",
+    "experimental/morphe-alpha/scripts/source_evidence.py",
     "atlas/context.py",
     "atlas/patterns.py",
     "atlas/patterns.jsonl",

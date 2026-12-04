@@ -142,3 +142,16 @@ test('restricted mode cannot satisfy implementation completion verifier', () => 
   const status={ok:true,data:{bound:true,capability_mode:'guard-test',run_dir:'/synthetic/run',state:'candidate_pending_external_review',blockers:[],qa:{status:'no_static_errors'},review_evidence:'self_reported',completion_allowed:false}};
   assert.equal(verifyProtocol(status,'/synthetic/run').protocol_complete,false);
 });
+
+test('typed technical commitments and claims reach CORE without transformation', () => {
+  const evidence=[{file:'style.css',feature:'css-grid'}];
+  const calls=[];
+  const invoke=(command,args,data)=>{calls.push({command,data});return {ok:true};};
+  assert.equal(dispatch(invoke,'plan',{...plan,technical_commitments:evidence}).ok,true);
+  assert.deepEqual(calls[0].data.technical_commitments,evidence);
+  const review={composition:'Grid',content:'Supplied',assets:'Intact',interaction:'Pending',blocking_findings:[],technical_claims:evidence};
+  assert.equal(dispatch(invoke,'review',review).ok,true);
+  assert.deepEqual(calls[1].data.technical_claims,evidence);
+  assert.equal(dispatch(invoke,'review',{...review,technical_claims:[{file:'style.css',feature:'unknown'}]}).ok,false);
+  assert.equal(calls.length,2);
+});
