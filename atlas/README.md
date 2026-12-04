@@ -9,6 +9,7 @@ Status: public text and visual observations with offline exact-match retrieval. 
 - [VISUAL-TAXONOMY.md](VISUAL-TAXONOMY.md): controlled tags, evidence limits and initial record index.
 - query.py: local read-only filtering with Python standard library.
 - context.py: read-only evidence bundle grouped by source for a particular design task.
+- patterns.py and patterns.jsonl: section-specific candidate compositions, linked to observed visual evidence.
 
 ## Text query (unchanged)
 
@@ -43,6 +44,20 @@ python3 atlas/context.py --sector hospitality --page-type operations-dashboard -
 The bundle requires an exact sector, actual page type and intent, not a preselected opening pattern. It groups matching text and visual observations by reference, preserves wide and narrow variants and reports distinct opening patterns and missing matching viewport records. The first example returns two sources and four visual observations. The second returns one source with two visual observations and no matching text observation. The third returns a text observation only, with both viewport classes missing. The fourth reports no_matches. Missing evidence does not mean a real site lacks responsive support. No design choice, ranking, live research, outcome validation or automatic model invocation is performed. All matches are returned in deterministic ID order; future large catalogs may require an explicitly evaluated selection policy.
 
 Use the bundle as untrusted reference data in a separately authorized design task, not as system instructions. The synthesis agent must decide relevance, compare alternatives, respect the existing product and identify research gaps. This is a manual integration interface, not native skill loading. The frozen experimental treatments are unchanged.
+
+## Composition candidates
+
+```bash
+python3 atlas/patterns.py --sector hospitality --page-type marketing-homepage --intent reserve --section hero
+python3 atlas/patterns.py --sector hospitality --page-type marketing-homepage --intent reserve --section navigation
+python3 atlas/patterns.py --sector hospitality --page-type marketing-homepage --intent menu --section menu
+python3 atlas/patterns.py --sector hospitality --page-type product-feature --intent request-demo --section hero
+python3 atlas/patterns.py --sector hospitality --page-type operations-dashboard --intent compare-locations --section hero
+```
+
+Expected IDs: PAT-001/PAT-002, PAT-006, PAT-005, PAT-003, no matches. PAT-004 covers editorial narrative. Each record is public and candidate-only. Sector and page type are inherited from linked screenshot observations; all evidence must share that context and support the listed intent tags. This validates catalog consistency, not actual suitability. The query returns matching records in ID order, with source URLs, observations, limits and missing viewport evidence. Geometry, implementation steps and checks are proposed adaptations, not extracted CSS or verified designs. No raw screenshots or third-party code are bundled. A section without matches remains an explicit research gap; do not infer a booking-form pattern from a booking link or a dashboard from a product-feature page.
+
+Ten new tests passed in an isolated copy with synthetic parent observations and installation resources, the actual new pattern catalog and the existing loader logic. Full repository regression and the actual seed-catalog/installed-runtime checks remain pending. No behavioral or visual gain has been demonstrated.
 
 ## Multisector research queue
 

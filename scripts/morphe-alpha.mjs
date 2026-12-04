@@ -10,7 +10,7 @@ const files = [
   ...['references/DESIGN-CONTRACT.md', 'references/VISUAL-QA.md', 'scripts/qa.py']
     .map(name => [`experimental/morphe-alpha/${name}`, name]),
   ...['context.py', 'query.py', 'references.jsonl', 'visual-observations.jsonl',
-    'ART-DIRECTION.md', 'SOURCES.md', 'VISUAL-TAXONOMY.md'].map(name => [`atlas/${name}`, `atlas/${name}`]),
+    'ART-DIRECTION.md', 'SOURCES.md', 'VISUAL-TAXONOMY.md', 'patterns.py', 'patterns.jsonl'].map(name => [`atlas/${name}`, `atlas/${name}`]),
 ];
 
 function ensureDirectory(path) {
