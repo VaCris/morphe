@@ -10,6 +10,7 @@ const files = [
   ['core/workflow.py', 'core/workflow.py'],
   ['core/binding.py', 'core/binding.py'],
   ['adapters/kilo/morphe-gate.mjs', 'adapters/kilo/morphe-gate.mjs'],
+  ['adapters/kilo/morphe-native.mjs', 'adapters/kilo/morphe-native.mjs'],
   ...['references/DESIGN-CONTRACT.md', 'references/DESIGN-SYSTEM.md', 'references/CORE.md', 'references/VISUAL-QA.md', 'scripts/qa.py']
     .map(name => [`experimental/morphe-alpha/${name}`, name]),
   ...['context.py', 'query.py', 'references.jsonl', 'visual-observations.jsonl',

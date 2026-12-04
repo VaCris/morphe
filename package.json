@@ -1,6 +1,6 @@
 {
   "name": "morphe-alpha",
-  "version": "0.1.0-alpha.6",
+  "version": "0.1.0-alpha.7",
   "private": true,
   "description": "Experimental MORPHÉ Agent Skill installer",
   "license": "Apache-2.0",
@@ -9,7 +9,8 @@
   "scripts": {
     "skill:install": "node scripts/morphe-alpha.mjs install",
     "test:alpha": "python3 -m unittest discover -s tests -p test_alpha_install.py -v",
-    "test:kilo-gate": "node --test tests/test_kilo_gate.mjs"
+    "test:kilo-gate": "node --test tests/test_kilo_gate.mjs",
+    "test:kilo-native": "node --test tests/test_native_tools.mjs tests/test_native_integration.mjs"
   },
   "files": [
     "scripts/morphe-alpha.mjs",
@@ -17,6 +18,7 @@
     "core/workflow.py",
     "core/binding.py",
     "adapters/kilo/morphe-gate.mjs",
+    "adapters/kilo/morphe-native.mjs",
     "experimental/morphe-alpha/references/DESIGN-CONTRACT.md",
     "experimental/morphe-alpha/references/CORE.md",
     "experimental/morphe-alpha/references/DESIGN-SYSTEM.md",

@@ -1,0 +1,111 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { dispatch, runCore, verifyProtocol, afterWrite } from '../adapters/kilo/morphe-native.mjs';
+
+// A real Python subprocess with synthetic responses; not a CORE or Kilo integration test.
+function fixture(t) {
+  const root = mkdtempSync(join(tmpdir(), 'morphe-native-'));
+  t.after(() => rmSync(root, {recursive: true, force: true}));
+  const directory = join(root, 'project');
+  const coreDir = join(directory, '.agents/skills/morphe-alpha/core');
+  mkdirSync(coreDir, {recursive: true});
+  const script = join(coreDir, 'workflow.py');
+  writeFileSync(script, `import sys, json
+command = sys.argv[1]
+if command == 'status':
+    print(json.dumps({'state': 'planned' if __import__('os').path.exists('planned') else 'prepared','bound':True,'run_dir':'/synthetic/run','candidate_ids':['PAT-001','PAT-005'],'declared_files':['index.html','style.css'],'blockers':[], 'completion_allowed':False}))
+elif command == 'plan':
+    data = json.load(sys.stdin)
+    assert sorted(data['pattern_decisions']) == ['PAT-001','PAT-005']
+    assert data['pattern_decisions']['PAT-001']['use'] is True
+    print(json.dumps({'state':'planned','bound':True,'run_dir':'/synthetic/run','blockers':[]}))
+elif command == 'packet':
+    assert sys.argv[2:] == ['--part','patterns','--section','hero']
+    print(json.dumps({'part':'patterns','data':{'status':'matches_found'},'bound':True,'run_dir':'/synthetic/run'}))
+elif command == 'check':
+    print(json.dumps({'state':'repair_required','blockers':['static_qa_failed'],'bound':True,'run_dir':'/synthetic/run'})); sys.exit(1)
+elif command == 'finish':
+    print('MORPHE_GATE_BLOCKED: Finish requires fresh review',file=sys.stderr); sys.exit(1)
+else:
+    print('unexpected command',file=sys.stderr); sys.exit(2)
+`);
+  return { directory, invoke: (command, args, data) => runCore(directory, command, args, data) };
+}
+
+const plan = {
+  direction:'Editorial',layout:'Bounded',media:'One image',typography:'System serif',components:'Labeled controls',responsive:'Stack',content:'Supplied text',
+  pattern_decisions:[{id:'PAT-001',use:true,reason:'Context fit'},{id:'PAT-005',use:false,reason:'Different composition'}],
+};
+
+test('status points to actual native plan and exact candidates', t => {
+  const {invoke} = fixture(t);
+  const result = dispatch(invoke, 'status', {});
+  assert.equal(result.ok,true);
+  assert.equal(result.next_action,'morphe_plan_template');
+  assert.deepEqual(result.data.candidate_ids,['PAT-001','PAT-005']);
+});
+test('template leaves creative choices empty and includes only retrieved IDs', t => {
+  const {invoke} = fixture(t);
+  const result = dispatch(invoke,'plan_template',{});
+  assert.equal(result.ok,true);
+  assert.deepEqual(result.template.pattern_decisions,[{id:'PAT-001',use:null,reason:''},{id:'PAT-005',use:null,reason:''}]);
+  assert.equal(result.template.direction,'');
+});
+test('native plan maps typed decisions into actual JSON stdin', t => {
+  const {invoke} = fixture(t);
+  assert.equal(dispatch(invoke,'plan',plan).data.state,'planned');
+});
+test('duplicate decisions are rejected before invocation', t => {
+  const {invoke} = fixture(t);
+  const result = dispatch(invoke,'plan',{...plan,pattern_decisions:[plan.pattern_decisions[0],plan.pattern_decisions[0]]});
+  assert.equal(result.ok,false);
+  assert.match(result.error,/duplicate/i);
+});
+test('retrieval uses fixed command and section flags', t => {
+  const {invoke} = fixture(t);
+  assert.equal(dispatch(invoke,'retrieve',{part:'patterns',section:'hero'}).data.data.status,'matches_found');
+});
+test('failed QA preserves structured findings and cannot look successful', t => {
+  const {invoke} = fixture(t);
+  const result = dispatch(invoke,'check',{});
+  assert.equal(result.ok,false);
+  assert.equal(result.exit_code,1);
+  assert.deepEqual(result.data.blockers,['static_qa_failed']);
+  assert.equal(result.next_action,'repair_then_morphe_check');
+});
+test('failed finish carries exact gate error', t => {
+  const {invoke} = fixture(t);
+  const result = dispatch(invoke,'finish',{});
+  assert.equal(result.ok,false);
+  assert.match(result.error,/Finish requires fresh review/);
+});
+test('completion verifier rejects unfinished, stale and wrong-run results', () => {
+  const status = {ok:true,data:{bound:true,run_dir:'/synthetic/run',state:'planned',blockers:[],completion_allowed:false}};
+  assert.equal(verifyProtocol(status,'/synthetic/run').protocol_complete,false);
+  status.data.state='candidate_pending_external_review';
+  assert.equal(verifyProtocol(status,'/synthetic/other').protocol_complete,false);
+  assert.equal(verifyProtocol({...status,ok:false},'/synthetic/run').protocol_complete,false);
+  status.data.qa={status:'no_static_errors'};
+  status.data.review_evidence='self_reported';
+  const verdict=verifyProtocol(status,'/synthetic/run');
+  assert.equal(verdict.protocol_complete,true);
+  assert.equal(verdict.completion_allowed,false);
+});
+test('unknown operations and unexpected arguments cannot dispatch arbitrary commands', t => {
+  const {invoke} = fixture(t);
+  assert.equal(dispatch(invoke,'prepare',{}).ok,false);
+  assert.equal(dispatch(invoke,'status',{run_dir:'/tmp/other'}).ok,false);
+  assert.equal(dispatch(invoke,'retrieve',{part:'patterns',section:'--run-dir'}).ok,false);
+});
+
+test('automatic check waits until planned deliverables exist', t => {
+  const {directory,invoke} = fixture(t);
+  writeFileSync(join(directory,'planned'),'');
+  writeFileSync(join(directory,'index.html'),'<main>Demo</main>');
+  assert.equal(afterWrite(directory,invoke),null);
+  writeFileSync(join(directory,'style.css'),'main {}');
+  assert.equal(afterWrite(directory,invoke).data.state,'repair_required');
+});

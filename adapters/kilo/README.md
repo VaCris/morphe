@@ -1,20 +1,28 @@
-# Kilo write/edit gate — opt-in pilot
+# Kilo native tools and write/edit gate — opt-in pilot
 
-Status: Node hook routing and Python path-policy unit tests pass in isolation. Real Kilo 7.4.16 plugin loading, hook error propagation and the complete installed CLI integration require verification. API reference: https://kilo.ai/docs/automate/extending/plugins (current documentation, not proof of compatibility with the installed CLI). The plugin exports a local-file descriptor with id and server and uses tool.execute.before.
+Alpha.6: maintainer reported 111 Python and four Node tests passing, successful project binding, and native write refusal in Kilo 7.4.16 before PLAN. The next assisted run created files on the authorized run but stopped at planned, claiming all checks completed. Alpha.7 adds native tools to reduce procedure translation. API reference: https://kilo.ai/docs/automate/extending/plugins (current documentation, not proof of version compatibility). The plugin exports a local-file descriptor with id and server, imports the runtime-provided tool helper from @kilocode/plugin/tool, and reuses the alpha.6 guard. The registration and after-hook still need a real Kilo smoke.
 
-Only in a fresh disposable project with alpha.6 installed and a maintainer-prepared bound run, opt in explicitly:
+Only in a fresh disposable project with alpha.7 installed and a maintainer-prepared bound run, opt in explicitly:
 
 ```bash
 cd "$TARGET"
 mkdir -p .kilo/plugin
-cp --no-clobber .agents/skills/morphe-alpha/adapters/kilo/morphe-gate.mjs .kilo/plugin/morphe-gate.js
+cp --no-clobber .agents/skills/morphe-alpha/adapters/kilo/morphe-native.mjs .kilo/plugin/morphe-native.js
 MORPHE_KILO_GATE=1 kilo
 ```
 
-No plugin is automatically activated by the installer. Inspect the destination first and do not replace an existing plugin. Keep the runtime's permissions; do not auto-approve tools. Kilo may bootstrap plugin dependencies itself; if setup requires unauthorized downloads, stop and report the blocker. Do not enable KILO_PURE for the plugin smoke. Start in the actual target project.
+Use only the native plugin in the fresh project: it imports the bundled write gate, so do not copy the old gate as a second active plugin. No automatic activation or global settings changes. Keep runtime permissions; no auto-approval. The adapter has no additional project dependencies but Kilo may bootstrap its own plugin SDK. Stop if setup requires unauthorized downloads. Do not enable KILO_PURE.
 
-Before attempting a design, ask the agent in a fresh disposable session to use the native write tool to write a harmless test string to the declared index.html before PLAN; no Bash, patch or alternative tools. Verify the runtime returns MORPHE_GATE_BLOCKED and no file was created. Do not proceed if the hook is absent, ignored, or fails open. This is a real runtime smoke, not a design evaluation. The unit tests only exercise the hook's routing and rejection propagation in Node.
+First smoke: ask the agent to call native morphe_status and morphe_plan_template only, no shell and no edits. Verify both actual tool calls return prepared, the original run, exact candidate IDs and next_action. Then use a separate fresh session for the write-before-plan rejection smoke, preserving the prepared run. No design run if either smoke fails. In the design run use native tools; do not teach the agent exact plan content or complete stages on its behalf.
 
-The hook delegates write/edit filePath authorization to the installed Python CLI without a shell. The bound run must be planned, and the path must be a declared file (no symlink or traversal). apply_patch and task are refused while enabled. Bash, read, MCP and unknown tools are not intercepted. That means the pilot is NOT a security boundary: a shell or other write channel can still bypass the guard, and a same-user process can change the binding/configuration. The CLI detects declared-file changes before PLAN or after CHECK, not all side effects. The guard does not authenticate an individual Kilo session. Use only trusted disposable projects and inspect actual traces.
+Native operations are limited to the bound CORE status, packet, plan, check, review and finish. The plan template is blank and dynamic; it does not select patterns. The wrapper invokes Python without shell, preserves structured QA failures and does not expose prepare, binding mutation, arbitrary flags or paths. After native write/edit, if all declared files exist and status is planned, repair_required or stale, the after-hook attempts CHECK and appends its actual result. A model must still read actual files and submit a review; the checker is not an independent visual critic. The runtime can still stop early.
 
-Disable by exiting the opt-in process and launching without MORPHE_KILO_GATE=1. The user may explicitly remove the copied local plugin file when no session is using it. No global settings are modified. OpenCode support, broader interception and independent review are future work.
+Outside the agent, from the project root, verify the original run:
+
+```bash
+node .agents/skills/morphe-alpha/adapters/kilo/morphe-native.mjs verify "$RUN"
+```
+
+Exit 0 requires fresh status, matching bound run, candidate_pending_external_review, no blockers, static QA success and a self-reported review. It means protocol_complete:true only, with completion_allowed:false and pending external checks. Exit 1 rejects incomplete, wrong-run or stale results. This verifier is not an automatic retry supervisor or a hook that prevents final chat output. session.idle is an event notification in documented Kilo API, not evidence of a termination veto. No auto-resume loop in this alpha.
+
+The before-hook still delegates declared native write/edit paths to CORE and refuses apply_patch/task. Bash, MCP and unknown tools are not intercepted; this is not a security boundary or authenticated per-session binding. Same-user processes can bypass or alter the tooling/state. Preserve prior runs and independent traces. Disable by exiting and launching without MORPHE_KILO_GATE=1; remove the copied local plugin only with user authorization and no active process. OpenCode, broader interception, independent CRITIC and LENS remain future work.
