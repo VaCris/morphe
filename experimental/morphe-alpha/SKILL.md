@@ -3,7 +3,7 @@ name: morphe-alpha
 description: Use when designing, redesigning, implementing or reviewing web interfaces, particularly when generic visual patterns, irrelevant copy, sector fit or preservation of existing functionality matter.
 ---
 
-# MORPHÉ — experimental 0.1.0-alpha.7
+# MORPHÉ — experimental 0.1.0-alpha.7.1
 
 This is a candidate for local experiments, not a validated production skill. Deliver the requested outcome; do not stop at research or a plan. Respect user scope and runtime permissions.
 
@@ -12,6 +12,8 @@ This is a candidate for local experiments, not a validated production skill. Del
 Identify the actual page type, sector, audience, main task, brand, assets, preferences and constraints. For an existing product, inspect the relevant components, styles, routes and functional contracts before editing. Keep unrelated pages and working flows intact. If the request is text-only, do not explore the workspace or use tools.
 
 ## CORE protocol for authorized static implementation sessions
+
+For any authorized bound run, inspect its capability_mode and allowed_operations first. In read-only or guard-test, use only permitted read operations; the template is for inspection, not permission to submit a plan. A capability refusal is terminal for that operation: report it and stop, without switching modes, retrying through another channel or creating a new run. Even in implementation mode, a technically permitted operation must still be authorized by the user's task. A state prerequisite is not permission to override a user restriction.
 
 For an authorized bound static implementation run with native tools enabled, call `morphe_status`, retrieve context, relevant patterns and all three implementation guides using `morphe_retrieve`, get `morphe_plan_template`, then submit actual decisions through `morphe_plan`. Use native write/edit only after planned; automatic CHECK is triggered after declared files exist, or call `morphe_check`. Read back actual files, compare them to the brief and plan, repair real defects, then call `morphe_review` and `morphe_finish`. Follow returned next_action and blockers, not Kilo's internal todo or Plan mode. A native tool result with ok:false is not success; no alternate run, shell workaround, simulated tool or claimed finish. If native tools were requested but unavailable, report the blocker. The external verifier determines whether the authorized protocol ended; browser and independent visual review remain pending.
 

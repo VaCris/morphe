@@ -1,6 +1,6 @@
 # MORPHÉ alpha — local installation with pnpm
 
-Version 0.1.0-alpha.7. Experimental candidate only, not a production release or a registry publication. The original v1–v3 experimental treatments and promotion gates remain unchanged. Alpha.1 was installed with pnpm and discovered by Kilo in the maintainer's environment; alpha.2 installation and limited static QA were subsequently reported locally. Alpha.3 installation and 83 passing tests were reported locally; the next exploratory implementation had a severe visual regression. Alpha.4 produced a wide and narrow prototype without the previous obvious media overflow, but its trace skipped ATLAS, the design-system guide and QA; visual and content defects remained. Alpha.5 completed the cooperative protocol on an unintended alternate run. Alpha.6 adds opt-in project binding, compact packet retrieval, exact decision diagnostics and an optional Kilo write/edit hook pilot. The maintainer subsequently verified 111 Python tests, four Node tests, installed binding and one real write-before-plan rejection in Kilo 7.4.16. The assisted alpha.6 design run stopped at planned despite a completion claim. Alpha.7 adds an optional native-tool bridge, automatic static CHECK after declared writes and a separate completion verifier.
+Version 0.1.0-alpha.7.1. Experimental candidate only, not a production release or a registry publication. The original v1–v3 experimental treatments and promotion gates remain unchanged. Alpha.1 was installed with pnpm and discovered by Kilo in the maintainer's environment; alpha.2 installation and limited static QA were subsequently reported locally. Alpha.3 installation and 83 passing tests were reported locally; the next exploratory implementation had a severe visual regression. Alpha.4 produced a wide and narrow prototype without the previous obvious media overflow, but its trace skipped ATLAS, the design-system guide and QA; visual and content defects remained. Alpha.5 completed the cooperative protocol on an unintended alternate run. Alpha.6 adds opt-in project binding, compact packet retrieval, exact decision diagnostics and an optional Kilo write/edit hook pilot. The maintainer subsequently verified 111 Python tests, four Node tests, installed binding and one real write-before-plan rejection in Kilo 7.4.16. The assisted alpha.6 design run stopped at planned despite a completion claim. Alpha.7 adds an optional native-tool bridge, automatic static CHECK after declared writes and a separate completion verifier.
 
 Requires Node.js 20+ (installer tested with Node 22.16.0), pnpm, Python 3 for ATLAS, and a compatible OpenCode or Kilo installation. pnpm is the initial supported package-manager workflow; npm and Yarn are future compatibility targets. The Node installer has no third-party dependencies or lifecycle install hooks. The private package and explicit file allowlist prepare for eventual package distribution; no registry name availability, tarball publication or dlx execution has been verified.
 
@@ -36,7 +36,7 @@ python3 "$TARGET/.agents/skills/morphe-alpha/atlas/patterns.py" \
   --sector hospitality --page-type marketing-homepage --intent reserve --section hero
 ```
 
-Expected PAT-001 and PAT-002. These are candidate alternatives backed by existing visual observations, not validated designs. Select for the current brief, specify actual geometry, and verify the rendered result. No matching evidence means a research gap. See the repository atlas/README.md for details. Preserve older installations for comparison; alpha.7 does not overwrite them.
+Expected PAT-001 and PAT-002. These are candidate alternatives backed by existing visual observations, not validated designs. Select for the current brief, specify actual geometry, and verify the rendered result. No matching evidence means a research gap. See the repository atlas/README.md for details. Preserve older installations for comparison; alpha.7.1 does not overwrite them.
 
 ## Design system implementation contract
 
@@ -61,9 +61,16 @@ python3 "$TARGET/.agents/skills/morphe-alpha/scripts/qa.py" \
   --project "$TARGET" --entry index.html --require style.css --require script.js
 ```
 
-Run after creating the actual files. The checker reports a limited set of static defects and pending checks; it does not render, validate interaction or score visual quality. See the installed references/VISUAL-QA.md for scope. Use an existing installation of alpha.1 or alpha.2 for comparison or a fresh target for alpha.7; the installer still refuses overwrites.
+Run after creating the actual files. The checker reports a limited set of static defects and pending checks; it does not render, validate interaction or score visual quality. See the installed references/VISUAL-QA.md for scope. Use an existing installation of alpha.1 or alpha.2 for comparison or a fresh target for alpha.7.1; the installer still refuses overwrites.
+
+## Capability policy
+
+Alpha.7.1 separates authorization from workflow state. Prepare a dedicated bound guard-test or read-only project for inspection and refusal tests, and a different implementation project for actual work. The trusted CLI refuses mutation operations in restricted modes before reading plan/review input. Status detects declared/protected baseline changes. Existing version-1 state files are not migrated; preserve old runs and installations. See references/CORE.md for the new --mode option and limitations. This is not OS-level isolation.
 
 ## Validation
+
+Alpha.7.1: five isolated Python policy tests and fourteen Node bridge tests against a synthetic Python subprocess passed locally. Four new installed-CORE regression tests are included but not executed against the full checkout in the review environment (GitHub DNS failure). Expected suites: 120 Python tests, four gate tests and fifteen native tests (including real CORE integration). The real Kilo guard-test and implementation run remain pending. No semantic plan validation or independent CRITIC is claimed.
+
 
 Alpha.7: ten bridge tests passed locally against a synthetic Python subprocess (Node 22.16.0, Python 3.13.5). An installed-CORE integration test is included but not executed in the review environment; direct GitHub clone failed DNS. Expected suite remains 111 Python tests plus four old Node gate tests and eleven native tests. Real SDK registration, automatic hook behavior and model compliance remain pending. No production promotion.
 
