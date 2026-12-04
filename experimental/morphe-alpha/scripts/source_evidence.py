@@ -30,6 +30,26 @@ def inventory(root, styles):
     return result
 
 
+def flat_rules(css):
+    """Only unconditional flat rules; skip nested/conditional blocks."""
+    masked = mask_strings(css)
+    start = depth = opening = 0
+    for i, char in enumerate(masked):
+        if char == '{':
+            if depth == 0:
+                opening = i
+            depth += 1
+        elif char == '}' and depth:
+            depth -= 1
+            if depth == 0:
+                raw = css[start:opening]
+                if '{' not in masked[opening+1:i]:
+                    yield raw.strip(), css[opening+1:i], css.count('\n', 0, start + len(raw)-len(raw.lstrip())) + 1
+                start = i+1
+        elif char == ';' and depth == 0:
+            start = i+1
+
+
 def declarations(body):
     return {m[1].lower(): m[2].strip() for m in re.finditer(r'(?:^|;)\s*([\w-]+)\s*:\s*([^;]+)', body)}
 
@@ -94,9 +114,8 @@ def inspect(root, entry, html, scripts, styles):
 
     for path, css in sorted(styles.items()):
         css = clean(css)
-        for m in re.finditer(r'([^{}]+)\{([^{}]*)\}', css):
-            selector, body = m[1].strip(), declarations(m[2])
-            line = css.count('\n', 0, m.start(1) + len(m[1])-len(m[1].lstrip())) + 1
+        for selector, raw, line in flat_rules(css):
+            body = declarations(raw)
             file = str(path.relative_to(root))
             if selector == ':root':
                 variables.update({k:v for k,v in body.items() if k.startswith('--')})
@@ -127,7 +146,8 @@ def inspect(root, entry, html, scripts, styles):
         options = [r for r in matching(node) if key in r[1]]
         # Refuse conflicting declarations rather than pretend to resolve specificity.
         values = {r[1][key] for r in options}
-        return options[-1] if len(values) == 1 else None
+        same_selector = len({(r[0], r[2]) for r in options}) == 1
+        return options[-1] if options and (len(values) == 1 or (same_selector and not any('!important' in v.lower() for v in values))) else None
 
     seen = set()
     for node, parents in page.nodes:

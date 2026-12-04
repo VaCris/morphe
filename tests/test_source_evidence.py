@@ -35,6 +35,11 @@ class EvidenceTests(unittest.TestCase):
         r = self.inspect('<section class="hero"><form class="form"><label>Time</label></form></section>', '.hero {color:#fff;} .form {background:#fff; color:#222;}')
         self.assertNotIn('inherited_label_contrast_candidate', self.codes(r))
 
+    def test_repeated_unconditional_selector_and_conditional_override(self):
+        html = '<section class="hero"><form class="form"><label>Time</label></form></section>'
+        css = '.hero {color:#fff;} .form {background-color:rgba(255,255,255,.9);} .form {background-color:#fff;} @media (max-width:600px) {.form {color:#222;}}'
+        self.assertIn('inherited_label_contrast_candidate', self.codes(self.inspect(html, css)))
+
     def test_unknown_gradient_is_not_color_pair(self):
         r = self.inspect('', '.hero {color:#fff; background:linear-gradient(white,black);}')
         self.assertNotIn('low_contrast_candidate', self.codes(r))
