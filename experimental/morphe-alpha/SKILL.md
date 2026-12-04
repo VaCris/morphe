@@ -3,7 +3,7 @@ name: morphe-alpha
 description: Use when designing, redesigning, implementing or reviewing web interfaces, particularly when generic visual patterns, irrelevant copy, sector fit or preservation of existing functionality matter.
 ---
 
-# MORPHÉ — experimental 0.1.0-alpha.5
+# MORPHÉ — experimental 0.1.0-alpha.6
 
 This is a candidate for local experiments, not a validated production skill. Deliver the requested outcome; do not stop at research or a plan. Respect user scope and runtime permissions.
 
@@ -13,7 +13,7 @@ Identify the actual page type, sector, audience, main task, brand, assets, prefe
 
 ## CORE protocol for authorized static implementation sessions
 
-When the user supplies a prepared CORE run directory for substantial static HTML/CSS/JS implementation, use the installed `core/workflow.py` and read `references/CORE.md` first. Read the prepared packet in the authorized private state.json: it contains the actual ATLAS matches, section candidates and three guides. Record the concrete plan using the plan command before editing declared files. After writing, execute check, compare the actual files with the brief and plan, submit the review and run finish. Repair issues and repeat check and review after edits. Do not edit run state directly or claim completion when the protocol blocks. A successful finish is only a candidate pending external review. If no run is supplied, use the ordinary workflow below and report that CORE was not used; do not create private persistent state without permission. No tools or state for text-only tasks. Existing framework projects and minor changes remain outside this pilot.
+For an authorized bound static implementation run, execute the installed `core/workflow.py status` first (using the actual absolute installed script path). Do not create, replace, reset or bind a run; preparation and binding belong to the maintainer. If the supplied or bound run cannot be accessed, report the blocker instead of preparing another run. Read `references/CORE.md` and retrieve the packet through the CLI: `packet --part context`, `packet --part patterns --section <actual-section>`, and `packet --part guides --guide <actual-guide>`. Use the exact candidate IDs in status. Record the concrete plan using `plan` before editing declared files, then implement, `check`, review actual source against the brief and plan, submit `review` and `finish`. Repeat check and review after repairs. Do not edit private state or claim completion when blocked; a successful finish is only a candidate pending external review. A legacy unbound run requires the explicitly supplied --run-dir on every command; never substitute a run. If no CORE run is requested, use the ordinary workflow below and report that CORE was not used. Do not create private persistent state without permission. No tools or state for text-only tasks. Existing framework projects and minor changes remain outside this pilot.
 
 ## Evidence before direction
 

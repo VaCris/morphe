@@ -1,5 +1,6 @@
 """Explicit, cooperative workflow for static web implementation experiments."""
 import argparse
+import binding
 import hashlib
 import json
 import os
@@ -12,6 +13,7 @@ from datetime import datetime, timezone
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT if (ROOT / 'SKILL.md').is_file() else ROOT / 'experimental/morphe-alpha'
 ATLAS = ROOT / 'atlas'
+INSTALLED_PROJECT = ROOT.parents[2] if (ROOT.parent.name == 'skills' and ROOT.parent.parent.name == '.agents') else None
 SECTIONS = ('hero', 'navigation', 'editorial', 'menu', 'gallery', 'forms', 'footer', 'typography', 'motion')
 PLAN = ('direction', 'layout', 'media', 'typography', 'components', 'responsive', 'content')
 REVIEW = ('composition', 'content', 'assets', 'interaction')
@@ -132,7 +134,8 @@ def current(state):
 
 def read_object(keys):
     data = json.load(sys.stdin)
-    require(isinstance(data, dict) and set(data) == set(keys), 'Unexpected or missing decision fields')
+    require(isinstance(data, dict), 'Expected a JSON object')
+    require(set(data) == set(keys), 'Decision fields: ' + binding.difference(keys, data))
     return data
 
 
@@ -144,7 +147,8 @@ def plan(state):
     data = read_object((*PLAN, 'pattern_decisions'))
     require(all(text(data[k]) for k in PLAN), 'Concrete plan fields required')
     decisions = data['pattern_decisions']
-    require(isinstance(decisions, dict) and set(decisions) == set(state['candidates']), 'Decide every retrieved candidate, no invented IDs')
+    require(isinstance(decisions, dict), 'pattern_decisions must be an object')
+    require(set(decisions) == set(state['candidates']), 'Pattern decisions: ' + binding.difference(state['candidates'], decisions))
     for value in decisions.values():
         require(isinstance(value, dict) and set(value) == {'use', 'reason'} and type(value['use']) is bool and text(value['reason']),
                 'Each pattern decision requires boolean use and a reason')
@@ -215,10 +219,12 @@ def report(state):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--run-dir', type=Path, required=True)
+    parser.add_argument('--run-dir', type=Path, help='Required for prepare or legacy unbound runs')
     commands = parser.add_subparsers(dest='command', required=True)
     start = commands.add_parser('prepare')
     start.add_argument('--project', type=Path, required=True)
+    start.add_argument('--bind', action='store_true', help='Maintainer: bind this project to the prepared run')
+    start.add_argument('--compact', action='store_true', help='Return summary, not the entire packet')
     for name in ('sector', 'page-type', 'intent', 'brief'):
         start.add_argument('--' + name, required=True)
     start.add_argument('--section', action='append', choices=SECTIONS, required=True)
@@ -227,10 +233,28 @@ def main():
     start.add_argument('--protect', action='append', default=[])
     for name in ('plan', 'check', 'review', 'finish', 'status'):
         commands.add_parser(name)
+    packet = commands.add_parser('packet')
+    packet.add_argument('--part', required=True, choices=('context', 'patterns', 'guides'))
+    packet.add_argument('--section', choices=SECTIONS)
+    packet.add_argument('--guide', choices=GUIDES)
+    authorize = commands.add_parser('authorize-write')
+    authorize.add_argument('--path', required=True)
     args = parser.parse_args()
     try:
-        directory = args.run_dir.resolve()
-        require(not args.run_dir.is_symlink() and directory.is_dir() and directory.stat().st_mode & 0o077 == 0,
+        require(args.run_dir is None or not args.run_dir.is_symlink(), 'Run directory cannot be a symlink')
+        if args.command == 'prepare':
+            project = args.project.resolve()
+            require(INSTALLED_PROJECT is None or project == INSTALLED_PROJECT, 'Installed CORE belongs to another project')
+            require(binding.lookup(project) is None, 'Project is already bound; use its authorized run')
+            require(args.run_dir is not None, 'prepare requires --run-dir')
+            if args.bind:
+                require(not binding.path_for(project).resolve().is_relative_to(ROOT), 'Binding storage must be outside tool checkout')
+            directory = args.run_dir.resolve()
+        elif INSTALLED_PROJECT is not None or args.run_dir is None:
+            directory = binding.resolve(INSTALLED_PROJECT or Path.cwd().resolve(), args.run_dir)
+        else:
+            directory = args.run_dir.resolve()
+        require(directory.is_dir() and directory.stat().st_mode & 0o077 == 0,
                 'Use an existing private run directory (mode 0700)')
         require(not directory.is_relative_to(ROOT), 'Run directory must be outside tool checkout')
         lock = directory / '.lock'
@@ -240,12 +264,34 @@ def main():
             if args.command == 'prepare':
                 require(set(directory.iterdir()) == {lock}, 'Use a new empty run directory')
                 result, ok = prepare(args, directory), True
+                if args.bind:
+                    binding.bind(args.project, directory)
+                if args.compact:
+                    result.pop('packet', None)
+                    result.pop('brief', None)
             else:
                 require(path.is_file() and not path.is_symlink() and path.stat().st_mode & 0o077 == 0, 'Private run state is missing')
                 state = json.loads(path.read_text(encoding='utf-8'))
                 require(state['version'] == VERSION, 'Unsupported protocol version')
+                project = Path(state['project'])
+                require(project.is_dir() and project.resolve() == project, 'Project moved or no longer exists')
+                require(INSTALLED_PROJECT is None or INSTALLED_PROJECT == project, 'Installed CORE belongs to another project')
+                require(binding.resolve(project, directory) == directory, 'Use authorized run')
                 ok = True
-                if args.command == 'status':
+                if args.command == 'packet':
+                    require(args.section is None or args.part == 'patterns', '--section requires patterns')
+                    require(args.guide is None or args.part == 'guides', '--guide requires guides')
+                    data = state['packet'][args.part]
+                    if args.section is not None:
+                        require(args.section in data, 'Section not retrieved in authorized run')
+                        data = data[args.section]
+                    if args.guide is not None:
+                        data = data[args.guide]
+                    result = {'part': args.part, 'data': data}
+                elif args.command == 'authorize-write':
+                    require(binding.lookup(project) == directory, 'Write authorization requires a bound run')
+                    result = {'authorized': True, 'path': binding.authorize_path(project, state, args.path)}
+                elif args.command == 'status':
                     result = report(state)
                     if state['state'] in ('checked', 'reviewed', 'candidate_pending_external_review') and current(state) != state['checked']:
                         result.update(state='stale', blockers=['declared_files_changed'])
@@ -257,6 +303,10 @@ def main():
                         {'plan': plan, 'review': review, 'finish': finish}[args.command](state)
                     save(directory, state)
                     result = report(state)
+            result['run_dir'] = str(directory)
+            result['bound'] = binding.lookup(project) == directory
+            if args.command not in ('prepare', 'packet', 'authorize-write'):
+                result['declared_files'] = state['files']
             print(json.dumps(result, indent=2, ensure_ascii=True))
             return 0 if ok else 1
         finally:

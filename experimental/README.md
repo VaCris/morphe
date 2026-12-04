@@ -1,6 +1,6 @@
 # MORPHÉ alpha — local installation with pnpm
 
-Version 0.1.0-alpha.5. Experimental candidate only, not a production release or a registry publication. The original v1–v3 experimental treatments and promotion gates remain unchanged. Alpha.1 was installed with pnpm and discovered by Kilo in the maintainer's environment; alpha.2 installation and limited static QA were subsequently reported locally. Alpha.3 installation and 83 passing tests were reported locally; the next exploratory implementation had a severe visual regression. Alpha.4 produced a wide and narrow prototype without the previous obvious media overflow, but its trace skipped ATLAS, the design-system guide and QA; visual and content defects remained. Alpha.5 is a cooperative CORE protocol pilot, not enforced runtime middleware.
+Version 0.1.0-alpha.6. Experimental candidate only, not a production release or a registry publication. The original v1–v3 experimental treatments and promotion gates remain unchanged. Alpha.1 was installed with pnpm and discovered by Kilo in the maintainer's environment; alpha.2 installation and limited static QA were subsequently reported locally. Alpha.3 installation and 83 passing tests were reported locally; the next exploratory implementation had a severe visual regression. Alpha.4 produced a wide and narrow prototype without the previous obvious media overflow, but its trace skipped ATLAS, the design-system guide and QA; visual and content defects remained. Alpha.5 completed the cooperative protocol on an unintended alternate run. Alpha.6 adds opt-in project binding, compact packet retrieval, exact decision diagnostics and an optional Kilo write/edit hook pilot. The full CLI integration and actual Kilo hook are not yet verified.
 
 Requires Node.js 20+ (installer tested with Node 22.16.0), pnpm, Python 3 for ATLAS, and a compatible OpenCode or Kilo installation. pnpm is the initial supported package-manager workflow; npm and Yarn are future compatibility targets. The Node installer has no third-party dependencies or lifecycle install hooks. The private package and explicit file allowlist prepare for eventual package distribution; no registry name availability, tarball publication or dlx execution has been verified.
 
@@ -36,7 +36,7 @@ python3 "$TARGET/.agents/skills/morphe-alpha/atlas/patterns.py" \
   --sector hospitality --page-type marketing-homepage --intent reserve --section hero
 ```
 
-Expected PAT-001 and PAT-002. These are candidate alternatives backed by existing visual observations, not validated designs. Select for the current brief, specify actual geometry, and verify the rendered result. No matching evidence means a research gap. See the repository atlas/README.md for details. Preserve older installations for comparison; alpha.5 does not overwrite them.
+Expected PAT-001 and PAT-002. These are candidate alternatives backed by existing visual observations, not validated designs. Select for the current brief, specify actual geometry, and verify the rendered result. No matching evidence means a research gap. See the repository atlas/README.md for details. Preserve older installations for comparison; alpha.6 does not overwrite them.
 
 ## Design system implementation contract
 
@@ -46,6 +46,10 @@ The installed `references/DESIGN-SYSTEM.md` defines concrete identity, layout, m
 
 See `references/CORE.md` in the installed skill (repository source: `experimental/morphe-alpha/references/CORE.md`). For substantial static implementation, prepare an explicitly authorized private run before agent execution. CORE automatically retrieves context, section candidates and guides, stores a baseline, validates plan structure, runs static QA, records a self-reported critique and rejects stale or blocked finalization. An external user can check status independently. Finish is only candidate_pending_external_review and completion_allowed remains false. This does not intercept runtime tools or establish that the agent read or correctly used the packet.
 
+## Bound CORE and optional Kilo pilot
+
+Use prepare --bind --compact from a maintainer-controlled shell before starting the agent. The installed CORE resolves the project binding automatically; status and packet no longer need a run path. A second prepare or a different explicit run for the same bound project is rejected. See references/CORE.md and [Kilo pilot instructions](../adapters/kilo/README.md). Binding is not a security boundary and does not authenticate a runtime session. No plugin or global configuration is automatically activated.
+
 ## Static QA for a plain HTML prototype
 
 ```bash
@@ -53,9 +57,12 @@ python3 "$TARGET/.agents/skills/morphe-alpha/scripts/qa.py" \
   --project "$TARGET" --entry index.html --require style.css --require script.js
 ```
 
-Run after creating the actual files. The checker reports a limited set of static defects and pending checks; it does not render, validate interaction or score visual quality. See the installed references/VISUAL-QA.md for scope. Use an existing installation of alpha.1 or alpha.2 for comparison or a fresh target for alpha.5; the installer still refuses overwrites.
+Run after creating the actual files. The checker reports a limited set of static defects and pending checks; it does not render, validate interaction or score visual quality. See the installed references/VISUAL-QA.md for scope. Use an existing installation of alpha.1 or alpha.2 for comparison or a fresh target for alpha.6; the installer still refuses overwrites.
 
 ## Validation
+
+Alpha.6: 11 Python binding/path-policy tests and 4 Node hook-routing tests passed in isolation. Three new installed CLI integration tests are included but have not been run against the full checkout; expected 111 Python tests plus 4 Node tests. Real Kilo plugin loading and refusal smoke, full integration, agent compliance, and visual quality remain pending. The review environment cannot clone GitHub (DNS) and has no Kilo or pnpm. No production promotion.
+
 
 The maintainer reported 84/84 tests passing for alpha.4 and its installed implementation. Alpha.5 adds thirteen CLI and installation tests, run successfully in groups in an isolated copy using the existing ATLAS and static QA logic, synthetic catalogs and guide fixtures, and Node. The complete 97-test checkout, actual-catalog preparation, pnpm installation and model compliance remain pending. No browser or adapter verification has been performed.
 

@@ -8,6 +8,8 @@ const usage = 'Usage: morphe-alpha install --project <existing-directory>';
 const files = [
   ['experimental/morphe-alpha/SKILL.md', 'SKILL.md'],
   ['core/workflow.py', 'core/workflow.py'],
+  ['core/binding.py', 'core/binding.py'],
+  ['adapters/kilo/morphe-gate.mjs', 'adapters/kilo/morphe-gate.mjs'],
   ...['references/DESIGN-CONTRACT.md', 'references/DESIGN-SYSTEM.md', 'references/CORE.md', 'references/VISUAL-QA.md', 'scripts/qa.py']
     .map(name => [`experimental/morphe-alpha/${name}`, name]),
   ...['context.py', 'query.py', 'references.jsonl', 'visual-observations.jsonl',
@@ -40,7 +42,7 @@ function install(project) {
   // Exclusive creation: never replace an existing skill, even if it is a symlink.
   mkdirSync(target);
   try {
-    for (const name of ['atlas', 'references', 'scripts', 'core']) mkdirSync(join(target, name));
+    for (const name of ['atlas', 'references', 'scripts', 'core', 'adapters', 'adapters/kilo']) mkdirSync(join(target, name));
     for (const [source, destination] of files) {
       copyFileSync(join(root, source), join(target, destination), constants.COPYFILE_EXCL);
     }
