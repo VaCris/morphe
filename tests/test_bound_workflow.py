@@ -81,6 +81,49 @@ class BoundWorkflowTests(unittest.TestCase):
         self.assertIn("unexpected=['PAT-999']", result)
         self.assertEqual(self.call('status')['state'], 'prepared')
 
+    def test_guard_test_rejects_valid_plan_and_all_mutations_without_state_change(self):
+        self.prepare(self.run, '--bind', '--compact', '--mode', 'guard-test')
+        original = (self.run/'state.json').read_bytes()
+        result = self.call('status')
+        self.assertEqual(result['capability_mode'], 'guard-test')
+        self.assertEqual(result['allowed_operations'], ['status', 'packet'])
+        self.assertTrue(result['restricted_baseline_intact'])
+        self.assertIn('MORPHE_CAPABILITY_BLOCKED', self.plan(
+            {'PAT-001': {'use': True, 'reason': 'Selected'},
+             'PAT-002': {'use': False, 'reason': 'Alternative rejected'}}, ok=False))
+        for command in ('check', 'review', 'finish'):
+            self.assertIn('MORPHE_CAPABILITY_BLOCKED', self.call(command, ok=False))
+        self.assertIn('MORPHE_CAPABILITY_BLOCKED',
+                      self.call('authorize-write', '--path', 'index.html', ok=False))
+        self.assertEqual((self.run/'state.json').read_bytes(), original)
+        self.assertFalse((self.project/'index.html').exists())
+        self.assertEqual(self.call('status')['state'], 'prepared')
+        self.assertIn('already bound', self.prepare(self.other, '--bind', '--mode', 'implementation', ok=False))
+
+    def test_read_only_retrieval_and_external_changes_detected(self):
+        self.prepare(self.run, '--bind', '--mode', 'read-only')
+        self.assertEqual(self.call('packet', '--part', 'patterns', '--section', 'hero')['capability_mode'], 'read-only')
+        self.assertIn('MORPHE_CAPABILITY_BLOCKED',
+                      self.call('authorize-write', '--path', 'index.html', ok=False))
+        (self.project/'assets/credit.txt').write_text('Unexpected external edit')
+        status = self.call('status', ok=False)
+        self.assertEqual(status['state'], 'stale')
+        self.assertFalse(status['restricted_baseline_intact'])
+        self.assertIn('restricted_run_changed', status['blockers'])
+
+    def test_restricted_prepare_cannot_be_unbound(self):
+        self.assertIn('requires --bind', self.prepare(self.run, '--mode', 'guard-test', ok=False))
+        self.assertFalse((self.run/'state.json').exists())
+
+    def test_previous_protocol_version_is_not_silently_upgraded(self):
+        self.prepare(self.run, '--bind', '--compact')
+        path = self.run/'state.json'
+        state = json.loads(path.read_text())
+        state['version'] = 1
+        state.pop('capability_mode')
+        path.write_text(json.dumps(state))
+        self.assertIn('Unsupported protocol version', self.call('status', ok=False))
+
 
 if __name__ == '__main__':
     unittest.main()

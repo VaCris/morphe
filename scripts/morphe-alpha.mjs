@@ -9,6 +9,7 @@ const files = [
   ['experimental/morphe-alpha/SKILL.md', 'SKILL.md'],
   ['core/workflow.py', 'core/workflow.py'],
   ['core/binding.py', 'core/binding.py'],
+  ['core/policy.py', 'core/policy.py'],
   ['adapters/kilo/morphe-gate.mjs', 'adapters/kilo/morphe-gate.mjs'],
   ['adapters/kilo/morphe-native.mjs', 'adapters/kilo/morphe-native.mjs'],
   ...['references/DESIGN-CONTRACT.md', 'references/DESIGN-SYSTEM.md', 'references/CORE.md', 'references/VISUAL-QA.md', 'scripts/qa.py']

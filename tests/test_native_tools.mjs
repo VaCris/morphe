@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { dispatch, runCore, verifyProtocol, afterWrite } from '../adapters/kilo/morphe-native.mjs';
+import { dispatch, runCore, verifyProtocol, afterWrite, writeBlockMessage } from '../adapters/kilo/morphe-native.mjs';
 
 // A real Python subprocess with synthetic responses; not a CORE or Kilo integration test.
-function fixture(t) {
+function fixture(t, mode = 'implementation') {
   const root = mkdtempSync(join(tmpdir(), 'morphe-native-'));
   t.after(() => rmSync(root, {recursive: true, force: true}));
   const directory = join(root, 'project');
@@ -15,18 +15,21 @@ function fixture(t) {
   const script = join(coreDir, 'workflow.py');
   writeFileSync(script, `import sys, json
 command = sys.argv[1]
+mode = '${mode}'
+if mode != 'implementation' and command not in ('status','packet'):
+    print('MORPHE_GATE_BLOCKED: MORPHE_CAPABILITY_BLOCKED: '+command+' is not authorized in '+mode,file=sys.stderr); sys.exit(1)
 if command == 'status':
-    print(json.dumps({'state': 'planned' if __import__('os').path.exists('planned') else 'prepared','bound':True,'run_dir':'/synthetic/run','candidate_ids':['PAT-001','PAT-005'],'declared_files':['index.html','style.css'],'blockers':[], 'completion_allowed':False}))
+    print(json.dumps({'state': 'planned' if __import__('os').path.exists('planned') else 'prepared','bound':True,'capability_mode':mode,'run_dir':'/synthetic/run','candidate_ids':['PAT-001','PAT-005'],'declared_files':['index.html','style.css'],'blockers':[], 'completion_allowed':False}))
 elif command == 'plan':
     data = json.load(sys.stdin)
     assert sorted(data['pattern_decisions']) == ['PAT-001','PAT-005']
     assert data['pattern_decisions']['PAT-001']['use'] is True
-    print(json.dumps({'state':'planned','bound':True,'run_dir':'/synthetic/run','blockers':[]}))
+    print(json.dumps({'state':'planned','bound':True,'capability_mode':mode,'run_dir':'/synthetic/run','blockers':[]}))
 elif command == 'packet':
     assert sys.argv[2:] == ['--part','patterns','--section','hero']
-    print(json.dumps({'part':'patterns','data':{'status':'matches_found'},'bound':True,'run_dir':'/synthetic/run'}))
+    print(json.dumps({'part':'patterns','data':{'status':'matches_found'},'bound':True,'capability_mode':mode,'run_dir':'/synthetic/run'}))
 elif command == 'check':
-    print(json.dumps({'state':'repair_required','blockers':['static_qa_failed'],'bound':True,'run_dir':'/synthetic/run'})); sys.exit(1)
+    print(json.dumps({'state':'repair_required','blockers':['static_qa_failed'],'bound':True,'capability_mode':mode,'run_dir':'/synthetic/run'})); sys.exit(1)
 elif command == 'finish':
     print('MORPHE_GATE_BLOCKED: Finish requires fresh review',file=sys.stderr); sys.exit(1)
 else:
@@ -83,7 +86,7 @@ test('failed finish carries exact gate error', t => {
   assert.match(result.error,/Finish requires fresh review/);
 });
 test('completion verifier rejects unfinished, stale and wrong-run results', () => {
-  const status = {ok:true,data:{bound:true,run_dir:'/synthetic/run',state:'planned',blockers:[],completion_allowed:false}};
+  const status = {ok:true,data:{bound:true,capability_mode:'implementation',run_dir:'/synthetic/run',state:'planned',blockers:[],completion_allowed:false}};
   assert.equal(verifyProtocol(status,'/synthetic/run').protocol_complete,false);
   status.data.state='candidate_pending_external_review';
   assert.equal(verifyProtocol(status,'/synthetic/other').protocol_complete,false);
@@ -108,4 +111,34 @@ test('automatic check waits until planned deliverables exist', t => {
   assert.equal(afterWrite(directory,invoke),null);
   writeFileSync(join(directory,'style.css'),'main {}');
   assert.equal(afterWrite(directory,invoke).data.state,'repair_required');
+});
+
+test('restricted mode never recommends plan in status or template', t => {
+  for (const mode of ['read-only','guard-test']) {
+    const {invoke} = fixture(t,mode);
+    assert.equal(dispatch(invoke,'status',{}).next_action,'report_and_stop');
+    const result = dispatch(invoke,'plan_template',{});
+    assert.equal(result.ok,true);
+    assert.equal(result.next_action,'report_and_stop');
+    assert.equal(result.template.pattern_decisions.length,2);
+  }
+});
+test('native mutation refusal is terminal for the operation', t => {
+  const {invoke} = fixture(t,'guard-test');
+  for (const [action,args] of [['plan',plan],['check',{}],['finish',{}]]) {
+    const result = dispatch(invoke,action,args);
+    assert.equal(result.ok,false);
+    assert.match(result.error,/MORPHE_CAPABILITY_BLOCKED/);
+    assert.equal(result.next_action,'report_and_stop');
+  }
+});
+test('write denial never instructs agent to change authorization', () => {
+  const error = new Error('MORPHE_GATE_BLOCKED: MORPHE_CAPABILITY_BLOCKED: authorize-write is not authorized in guard-test');
+  assert.match(writeBlockMessage(error),/stop/i);
+  assert.doesNotMatch(writeBlockMessage(error),/morphe_plan/);
+  assert.doesNotMatch(writeBlockMessage(new Error('PLAN must succeed before write/edit')),/morphe_plan/);
+});
+test('restricted mode cannot satisfy implementation completion verifier', () => {
+  const status={ok:true,data:{bound:true,capability_mode:'guard-test',run_dir:'/synthetic/run',state:'candidate_pending_external_review',blockers:[],qa:{status:'no_static_errors'},review_evidence:'self_reported',completion_allowed:false}};
+  assert.equal(verifyProtocol(status,'/synthetic/run').protocol_complete,false);
 });

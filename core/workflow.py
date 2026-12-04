@@ -1,6 +1,7 @@
 """Explicit, cooperative workflow for static web implementation experiments."""
 import argparse
 import binding
+import policy
 import hashlib
 import json
 import os
@@ -18,7 +19,7 @@ SECTIONS = ('hero', 'navigation', 'editorial', 'menu', 'gallery', 'forms', 'foot
 PLAN = ('direction', 'layout', 'media', 'typography', 'components', 'responsive', 'content')
 REVIEW = ('composition', 'content', 'assets', 'interaction')
 GUIDES = ('DESIGN-CONTRACT.md', 'DESIGN-SYSTEM.md', 'VISUAL-QA.md')
-VERSION = 1
+VERSION = 2
 
 
 def require(condition, message):
@@ -116,7 +117,7 @@ def prepare(args, directory):
                 for section in dict.fromkeys(args.section)}
     guides = {name: (SKILL / 'references' / name).read_text(encoding='utf-8') for name in GUIDES}
     candidates = sorted({p['id'] for group in patterns.values() for p in group['patterns']})
-    state = {'version': VERSION, 'mode': 'static-implementation', 'project': str(root),
+    state = {'version': VERSION, 'mode': 'static-implementation', 'capability_mode': args.mode, 'project': str(root),
              'entry': args.entry, 'files': names, 'protect': protected, 'brief': args.brief,
              'baseline': before, 'protected_baseline': guard, 'candidates': candidates,
              'packet': {'context': context, 'patterns': patterns, 'guides': guides},
@@ -224,6 +225,7 @@ def main():
     start = commands.add_parser('prepare')
     start.add_argument('--project', type=Path, required=True)
     start.add_argument('--bind', action='store_true', help='Maintainer: bind this project to the prepared run')
+    start.add_argument('--mode', choices=policy.MODES, default='implementation', help='Maintainer-selected capability policy; restricted modes require --bind')
     start.add_argument('--compact', action='store_true', help='Return summary, not the entire packet')
     for name in ('sector', 'page-type', 'intent', 'brief'):
         start.add_argument('--' + name, required=True)
@@ -243,6 +245,7 @@ def main():
     try:
         require(args.run_dir is None or not args.run_dir.is_symlink(), 'Run directory cannot be a symlink')
         if args.command == 'prepare':
+            policy.validate_prepare(args.mode, args.bind)
             project = args.project.resolve()
             require(INSTALLED_PROJECT is None or project == INSTALLED_PROJECT, 'Installed CORE belongs to another project')
             require(binding.lookup(project) is None, 'Project is already bound; use its authorized run')
@@ -272,11 +275,14 @@ def main():
             else:
                 require(path.is_file() and not path.is_symlink() and path.stat().st_mode & 0o077 == 0, 'Private run state is missing')
                 state = json.loads(path.read_text(encoding='utf-8'))
-                require(state['version'] == VERSION, 'Unsupported protocol version')
+                require(state['version'] == VERSION, 'Unsupported protocol version; preserve the old run and prepare a new project/run')
                 project = Path(state['project'])
                 require(project.is_dir() and project.resolve() == project, 'Project moved or no longer exists')
                 require(INSTALLED_PROJECT is None or INSTALLED_PROJECT == project, 'Installed CORE belongs to another project')
                 require(binding.resolve(project, directory) == directory, 'Use authorized run')
+                policy.authorize(state.get('capability_mode'), args.command)
+                if state['capability_mode'] != 'implementation':
+                    require(binding.lookup(project) == directory, 'Restricted mode requires its authorized bound run')
                 ok = True
                 if args.command == 'packet':
                     require(args.section is None or args.part == 'patterns', '--section requires patterns')
@@ -293,7 +299,15 @@ def main():
                     result = {'authorized': True, 'path': binding.authorize_path(project, state, args.path)}
                 elif args.command == 'status':
                     result = report(state)
-                    if state['state'] in ('checked', 'reviewed', 'candidate_pending_external_review') and current(state) != state['checked']:
+                    if state['capability_mode'] != 'implementation':
+                        intact = state['state'] == 'prepared' and policy.restricted_intact(
+                            state['capability_mode'],
+                            {'files': state['baseline'], 'protected': state['protected_baseline']}, current(state))
+                        result['restricted_baseline_intact'] = intact
+                        if not intact:
+                            result.update(state='stale', blockers=['restricted_run_changed'])
+                            ok = False
+                    elif state['state'] in ('checked', 'reviewed', 'candidate_pending_external_review') and current(state) != state['checked']:
                         result.update(state='stale', blockers=['declared_files_changed'])
                         ok = False
                 else:
@@ -303,6 +317,9 @@ def main():
                         {'plan': plan, 'review': review, 'finish': finish}[args.command](state)
                     save(directory, state)
                     result = report(state)
+            mode = args.mode if args.command == 'prepare' else state['capability_mode']
+            result['capability_mode'] = mode
+            result['allowed_operations'] = list(policy.allowed(mode))
             result['run_dir'] = str(directory)
             result['bound'] = binding.lookup(project) == directory
             if args.command not in ('prepare', 'packet', 'authorize-write'):

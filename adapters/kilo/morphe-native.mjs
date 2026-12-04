@@ -9,7 +9,12 @@ const SECTIONS = ['hero','navigation','editorial','menu','gallery','forms','foot
 const GUIDES = ['DESIGN-CONTRACT.md','DESIGN-SYSTEM.md','VISUAL-QA.md'];
 const COMMANDS = ['status','packet','plan','check','review','finish'];
 const next = state => ({prepared:'morphe_plan_template',planned:'implement_then_morphe_check',checked:'morphe_review',reviewed:'morphe_finish',repair_required:'repair_then_morphe_check',stale:'morphe_check',candidate_pending_external_review:'external_review'})[state] ?? 'morphe_status';
-const errorResult = error => ({ok:false,error,next_action:'morphe_status'});
+const errorResult = error => ({ok:false,error,next_action:error.includes('MORPHE_CAPABILITY_BLOCKED')?'report_and_stop':'morphe_status'});
+const MODES = ['implementation','read-only','guard-test'];
+
+export function writeBlockMessage(error) {
+  return error.message+'\nStop if the requested operation is not authorized. Report the refusal; do not change authorization or use another write channel. If implementation is explicitly authorized, inspect morphe_status before continuing.';
+}
 const nonempty = value => typeof value === 'string' && !!value.trim();
 const exact = (value, keys) => value && typeof value === 'object' && !Array.isArray(value) && Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value,key));
 
@@ -24,8 +29,8 @@ export function runCore(directory, command, args = [], data) {
   try { payload = JSON.parse(result.stdout); } catch {
     return {...errorResult(result.stderr.trim() || 'Invalid CORE response'),exit_code:result.status};
   }
-  if (!payload || typeof payload !== 'object' || payload.bound !== true || !nonempty(payload.run_dir)) return errorResult('CORE response is not bound to an authorized run');
-  return {ok:result.status === 0,exit_code:result.status,data:payload,next_action:payload.state === 'reviewed' && payload.blockers?.length ? 'repair_then_morphe_check' : next(payload.state)};
+  if (!payload || typeof payload !== 'object' || payload.bound !== true || !nonempty(payload.run_dir) || !MODES.includes(payload.capability_mode)) return errorResult('CORE response is not bound to an authorized run');
+  return {ok:result.status === 0,exit_code:result.status,data:payload,next_action:payload.capability_mode !== 'implementation' ? 'report_and_stop' : payload.state === 'reviewed' && payload.blockers?.length ? 'repair_then_morphe_check' : next(payload.state)};
 }
 
 export function dispatch(invoke, action, args) {
@@ -34,7 +39,7 @@ export function dispatch(invoke, action, args) {
     const result = invoke(action === 'plan_template' ? 'status' : action);
     if (action !== 'plan_template' || !result.ok) return result;
     if (result.data.state !== 'prepared' || !Array.isArray(result.data.candidate_ids)) return errorResult('Plan template requires prepared run');
-    return {...result,next_action:'morphe_plan',template:{...Object.fromEntries(PLAN.map(key=>[key,''])),pattern_decisions:result.data.candidate_ids.map(id=>({id,use:null,reason:''}))}};
+    return {...result,next_action:result.data.capability_mode === 'implementation' ? 'morphe_plan' : 'report_and_stop',template:{...Object.fromEntries(PLAN.map(key=>[key,''])),pattern_decisions:result.data.candidate_ids.map(id=>({id,use:null,reason:''}))}};
   }
   if (action === 'retrieve') {
     const {part,section,guide} = args ?? {};
@@ -60,7 +65,7 @@ export function dispatch(invoke, action, args) {
 
 export function afterWrite(directory, invoke) {
   const status = dispatch(invoke,'status',{});
-  if (!['planned','repair_required','stale'].includes(status.data?.state)) return null;
+  if (status.data?.capability_mode !== 'implementation' || !['planned','repair_required','stale'].includes(status.data?.state)) return null;
   const files = status.data.declared_files;
   if (!Array.isArray(files) || !files.length || !files.every(file=>{
     try {return lstatSync(join(directory,file)).isFile();} catch {return false;}
@@ -70,7 +75,7 @@ export function afterWrite(directory, invoke) {
 
 export function verifyProtocol(status, expectedRun) {
   const data = status.data;
-  const protocol_complete = Boolean(status.ok && data?.bound === true && nonempty(expectedRun) && data.run_dir === expectedRun && data.state === 'candidate_pending_external_review' && Array.isArray(data.blockers) && !data.blockers.length && data.qa?.status === 'no_static_errors' && data.review_evidence === 'self_reported' && data.completion_allowed === false);
+  const protocol_complete = Boolean(status.ok && data?.bound === true && data.capability_mode === 'implementation' && nonempty(expectedRun) && data.run_dir === expectedRun && data.state === 'candidate_pending_external_review' && Array.isArray(data.blockers) && !data.blockers.length && data.qa?.status === 'no_static_errors' && data.review_evidence === 'self_reported' && data.completion_allowed === false);
   return {protocol_complete,completion_allowed:false,state:data?.state ?? 'unknown',run_dir:data?.run_dir ?? null,expected_run:expectedRun,next_action:protocol_complete?'external_review':status.next_action ?? 'morphe_status',pending:data?.pending ?? ['external_review'],error:protocol_complete?null:status.error ?? 'Authorized protocol not complete or stale'};
 }
 
@@ -100,7 +105,7 @@ const server = async ({directory}) => {
     tool:createTools(tool,invoke),
     'tool.execute.before':async (input,output)=>{
       try {await hooks['tool.execute.before'](input,output);} catch (error) {
-        throw Error(error.message+'\nNext action: call morphe_status, then morphe_plan_template and morphe_plan if prepared. Do not use alternative write channels.');
+        throw Error(writeBlockMessage(error));
       }
     },
     'tool.execute.after':async (input,output)=>{
