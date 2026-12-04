@@ -32,3 +32,8 @@ Report the actual changed files, each material check with command or observed ar
 ## Alpha.8 source critic
 
 The bundled QA invokes CRITIC for local linked and declared JavaScript syntax, narrow literal CSS/HTML media reuse, and optional exact source-text requirements chosen by the maintainer. CR-001 errors (including unavailable parser) and CR-005 missing required text block the candidate. CR-002 is a contextual warning: intentional image reuse may be appropriate. Inspect related file and line, actual layering, responsive changes and the chosen direction before repairing. Never equate a passed Node parse with a successful interaction, or matching source text with computed visibility. The parser does not execute the code. Read the real CSS and compare with the actual plan (including wide and narrow geometry); do not merely repeat the plan in review. Semantic alignment, review claims, inline/dynamic JavaScript, browser and design quality remain unverified. Use a browser and independent reviewer when authorized. No visual score is generated from source.
+
+
+## Alpha.8.1 evidence screening
+
+Use source_features to support only bounded literal CSS claims, and inspect plan_source_evidence and review_source_evidence. A present token does not establish layout. CR-007/008/009 are inferred warning candidates: inspect actual button activation, computed text/background contrast, and loaded fonts/fallbacks before asserting a defect or success. Pay attention to inherited foregrounds in nested forms. Do not use color/typography warnings as universal design restrictions. Report a missing browser or external reviewer explicitly; source evidence cannot substitute for them.

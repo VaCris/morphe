@@ -3,7 +3,7 @@ name: morphe-alpha
 description: Use when designing, redesigning, implementing or reviewing web interfaces, particularly when generic visual patterns, irrelevant copy, sector fit or preservation of existing functionality matter.
 ---
 
-# MORPHÉ — experimental 0.1.0-alpha.8
+# MORPHÉ — experimental 0.1.0-alpha.8.1
 
 This is a candidate for local experiments, not a validated production skill. Deliver the requested outcome; do not stop at research or a plan. Respect user scope and runtime permissions.
 
@@ -37,7 +37,7 @@ For substantial page design, read `references/DESIGN-CONTRACT.md` from this skil
 
 ## Deliver and critique
 
-CHECK now includes CRITIC source findings. Inspect each finding's file, line, related location and evidence status; repair blocking errors and rerun CHECK. A duplicate-media warning is a prompt for contextual inspection, not proof of broken layout. Preserve maintainer-required literal text; do not silently change the contract. In REVIEW, compare the actual DOM and CSS with the plan, especially responsive decisions, and report real discrepancies. Syntax success is not interaction success. State which checks remain pending; no semantic or visual approval is implied.
+Use the exact candidate list from morphe_plan_template, including rejected candidates. Optional technical_commitments are pairs of declared CSS file and feature (container-query, css-grid, media-query). Choose only concrete commitments relevant to the task; do not promise a technique merely to fill the schema. CHECK returns source_features and plan_source_evidence. In REVIEW, put supported technical assertions in technical_claims using observed file/feature pairs. Never present free-form prose or source tokens as proof of rendered behavior; report unverified work as pending. Evaluate CR-007 button binding, CR-008 contrast and CR-009 font warnings in context. CHECK now includes CRITIC source findings. Inspect each finding's file, line, related location and evidence status; repair blocking errors and rerun CHECK. A duplicate-media warning is a prompt for contextual inspection, not proof of broken layout. Preserve maintainer-required literal text; do not silently change the contract. In REVIEW, compare the actual DOM and CSS with the plan, especially responsive decisions, and report real discrepancies. Syntax success is not interaction success. State which checks remain pending; no semantic or visual approval is implied.
 
 For advice, return the concrete direction and main trade-off. For implementation, read `references/VISUAL-QA.md` from this skill directory. Create or edit actual authorized target files, read them back or inspect the diff, run appropriate source checks, then inspect and repair the rendered result when a browser is available. Use the bundled `scripts/qa.py` for a static HTML entry only; for frameworks use the existing project build/tests and rendered output. Keep browser, functional and accessibility checks pending when not executed. Never imply a real reservation or transaction succeeded when it was only simulated. Use available tests and deterministic calculations for material numeric claims. Distinguish bookings, demand or other signals from unsupported conclusions. Never invent statistics, testimonials, research, completed checks or measured outcomes. If rendering or a check is unavailable, state what remains pending.
 
