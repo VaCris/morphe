@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT if (ROOT / 'SKILL.md').is_file() else ROOT / 'experimental/morphe-alpha'
 ATLAS = ROOT / 'atlas'
 INSTALLED_PROJECT = ROOT.parents[2] if (ROOT.parent.name == 'skills' and ROOT.parent.parent.name == '.agents') else None
-SECTIONS = ('hero', 'navigation', 'editorial', 'menu', 'gallery', 'forms', 'footer', 'typography', 'motion')
+SECTIONS = ('hero', 'navigation', 'editorial', 'menu', 'gallery', 'forms', 'footer', 'typography', 'motion', 'catalog', 'dashboard', 'table')
 PLAN = ('direction', 'layout', 'media', 'typography', 'components', 'responsive', 'content')
 REVIEW = ('composition', 'content', 'assets', 'interaction')
 GUIDES = ('DESIGN-CONTRACT.md', 'DESIGN-SYSTEM.md', 'VISUAL-QA.md')

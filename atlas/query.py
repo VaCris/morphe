@@ -29,6 +29,8 @@ def load_records(path):
                 raise ValueError("expected a public reference")
             if row["status"] != "observed" or row["evidence"] != "text_extract":
                 raise ValueError("unsupported status or evidence type")
+            if row.get("reference_kind", "public-page") not in ("public-page", "documented-interface"):
+                raise ValueError("invalid reference_kind")
             date.fromisoformat(row["observed_on"])
             url = urlsplit(row["source_url"])
             if url.scheme != "https" or not url.hostname or url.username or url.password:
@@ -48,13 +50,13 @@ def load_records(path):
 
 
 VISUAL_TAGS = {
-    "viewport": ("wide", "narrow"),
+    "viewport": ("wide", "narrow", "unknown"),
     "opening_pattern": ("editorial-fragmented", "immersive-overlay", "functional-split", "functional-stacked", "compact-text", "none"),
-    "image_role": ("narrative", "atmosphere", "product-evidence", "none"),
+    "image_role": ("narrative", "atmosphere", "product-evidence", "product-comparison", "none"),
     "content_density": ("sparse", "mixed", "dense"),
     "cta_prominence": ("opening", "later", "not-visible"),
-    "layout_rhythm": ("editorial-sequence", "alternating-media-text", "stacked-modules", "mixed-modules"),
-    "task_priority": ("brand-and-booking", "evaluate-and-demo", "task-first"),
+    "layout_rhythm": ("editorial-sequence", "alternating-media-text", "stacked-modules", "mixed-modules", "comparison-grid", "data-panels", "data-table"),
+    "task_priority": ("brand-and-booking", "evaluate-and-demo", "task-first", "browse-and-compare", "evaluate-work", "evaluate-product"),
     "brand_expression": ("restrained", "expressive"),
 }
 
@@ -80,17 +82,26 @@ def load_visual_records(path, references):
                     raise ValueError(f"missing or invalid {key}")
             if row["scope"] != "public" or row["type"] != "visual_observation":
                 raise ValueError("expected a public visual observation")
-            if row["status"] != "observed" or row["evidence"] != "screenshot":
+            if row["status"] != "observed" or row["evidence"] not in ("screenshot", "screenshot_preview"):
                 raise ValueError("unsupported status or evidence type")
             date.fromisoformat(row["observed_on"])
             for key, choices in VISUAL_TAGS.items():
                 if row.get(key) not in choices:
                     raise ValueError(f"missing or invalid {key}")
             dimensions = row.get("capture_dimensions")
-            if not isinstance(dimensions, list) or len(dimensions) != 2 or not all(
+            if row["evidence"] == "screenshot_preview":
+                if row["viewport"] != "unknown" or "capture_dimensions" not in row or dimensions is not None:
+                    raise ValueError("preview must not claim viewport or original dimensions")
+                source = row.get("capture_source_url")
+                if not isinstance(source, str):
+                    raise ValueError("preview requires capture_source_url")
+                url = urlsplit(source)
+                if url.scheme != "https" or not url.hostname or url.username or url.password:
+                    raise ValueError("invalid capture_source_url")
+            elif row["viewport"] == "unknown" or not isinstance(dimensions, list) or len(dimensions) != 2 or not all(
                 type(value) is int and value > 0 for value in dimensions
             ):
-                raise ValueError("invalid capture_dimensions")
+                raise ValueError("invalid capture_dimensions or screenshot viewport")
             intents = row.get("intents")
             if not isinstance(intents, list) or not intents or not all(
                 isinstance(item, str) and item.strip() for item in intents
@@ -102,7 +113,8 @@ def load_visual_records(path, references):
             if row["id"] in seen:
                 raise ValueError("duplicate id")
             seen.add(row["id"])
-            records.append({**row, **{key: parent[key] for key in ("sector", "page_type", "source_url")}})
+            records.append({**row, **{key: parent[key] for key in ("sector", "page_type", "source_url")},
+                            "reference_kind": parent.get("reference_kind", "public-page")})
         except ValueError as exc:
             raise ValueError(f"visual line {number}: {exc}") from exc
     return records

@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 const PLAN = ['direction','layout','media','typography','components','responsive','content'];
 const REVIEW = ['composition','content','assets','interaction'];
 const FEATURES = ['container-query','css-grid','media-query'];
-const SECTIONS = ['hero','navigation','editorial','menu','gallery','forms','footer','typography','motion'];
+const SECTIONS = ['hero','navigation','editorial','menu','gallery','forms','footer','typography','motion','catalog','dashboard','table'];
 const GUIDES = ['DESIGN-CONTRACT.md','DESIGN-SYSTEM.md','VISUAL-QA.md'];
 const COMMANDS = ['status','packet','plan','check','review','finish'];
 const next = state => ({prepared:'morphe_plan_template',planned:'implement_then_morphe_check',checked:'morphe_review',reviewed:'morphe_finish',repair_required:'repair_then_morphe_check',stale:'morphe_check',candidate_pending_external_review:'external_review'})[state] ?? 'morphe_status';

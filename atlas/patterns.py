@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
-SECTIONS = ('hero', 'navigation', 'editorial', 'menu', 'gallery', 'forms', 'footer', 'typography', 'motion')
+SECTIONS = ('hero', 'navigation', 'editorial', 'menu', 'gallery', 'forms', 'footer', 'typography', 'motion', 'catalog', 'dashboard', 'table')
 TEXT = ('id', 'title', 'purpose', 'wide', 'narrow', 'limits')
 LISTS = ('evidence_ids', 'intents', 'implementation', 'contraindications', 'checks')
 
@@ -46,7 +46,8 @@ def load_patterns(path, observations):
             covered = {source['viewport'] for source in sources}
             records.append({**row, 'sector': sector, 'page_type': page_type,
                 'missing_viewports': [v for v in ('wide', 'narrow') if v not in covered],
-                'evidence': [{k: source[k] for k in ('id', 'source_url', 'viewport', 'observation', 'limits')}
+                'evidence': [{**{k: source[k] for k in ('id', 'source_url', 'viewport', 'observation', 'limits')},
+                              **{k: source[k] for k in ('evidence', 'capture_source_url', 'reference_kind') if k in source}}
                              for source in sources]})
             seen.add(row['id'])
         except ValueError as exc:
