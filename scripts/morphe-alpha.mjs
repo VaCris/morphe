@@ -7,7 +7,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const usage = 'Usage: morphe-alpha install --project <existing-directory>';
 const files = [
   ['experimental/morphe-alpha/SKILL.md', 'SKILL.md'],
-  ...['references/DESIGN-CONTRACT.md', 'references/VISUAL-QA.md', 'scripts/qa.py']
+  ...['references/DESIGN-CONTRACT.md', 'references/DESIGN-SYSTEM.md', 'references/VISUAL-QA.md', 'scripts/qa.py']
     .map(name => [`experimental/morphe-alpha/${name}`, name]),
   ...['context.py', 'query.py', 'references.jsonl', 'visual-observations.jsonl',
     'ART-DIRECTION.md', 'SOURCES.md', 'VISUAL-TAXONOMY.md', 'patterns.py', 'patterns.jsonl'].map(name => [`atlas/${name}`, `atlas/${name}`]),

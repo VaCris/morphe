@@ -1,6 +1,6 @@
 {
   "name": "morphe-alpha",
-  "version": "0.1.0-alpha.3",
+  "version": "0.1.0-alpha.4",
   "private": true,
   "description": "Experimental MORPHÉ Agent Skill installer",
   "license": "Apache-2.0",
@@ -14,6 +14,7 @@
     "scripts/morphe-alpha.mjs",
     "experimental/morphe-alpha/SKILL.md",
     "experimental/morphe-alpha/references/DESIGN-CONTRACT.md",
+    "experimental/morphe-alpha/references/DESIGN-SYSTEM.md",
     "experimental/morphe-alpha/references/VISUAL-QA.md",
     "experimental/morphe-alpha/scripts/qa.py",
     "atlas/context.py",
