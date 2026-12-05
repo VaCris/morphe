@@ -29,12 +29,12 @@ class CoreTests(unittest.TestCase):
         self.assertEqual(result.returncode == 0, ok, result.stdout + result.stderr)
         return json.loads(result.stdout) if result.stdout else result.stderr
 
-    def prepare(self, *, page='marketing-homepage', intent='reserve', core=CORE, required_text=(), synthesis=False):
+    def prepare(self, *, page='marketing-homepage', intent='reserve', core=CORE, required_text=(), synthesis=False, required_links=()):
         return self.call('prepare', '--project', str(self.project), '--sector', 'hospitality',
                          '--page-type', page, '--intent', intent, '--section', 'hero',
                          '--section', 'forms', '--brief', 'Fictional test page; local demo only.',
                          '--require', 'style.css', '--require', 'script.js', '--protect', 'assets',
-                         *['--require-text=' + value for value in required_text], *(['--synthesis'] if synthesis else []), core=core)
+                         *['--require-text=' + value for value in required_text], *['--require-linked=' + name for name in required_links], *(['--synthesis'] if synthesis else []), core=core)
 
     def plan(self, *, decisions=None, ok=True, core=CORE, commitments=()):
         if decisions is None:
@@ -249,6 +249,17 @@ class CoreTests(unittest.TestCase):
         self.prepare(synthesis=True)
         self.build()
         self.assertIn('Declared files changed', self.call('synthesize', data={}, ok=False))
+
+    def test_explicit_entry_link_contract_blocks_check_and_finish(self):
+        self.prepare(required_links=('script.js','style.css'))
+        self.plan(); self.build()
+        report = self.call('check', ok=False)
+        self.assertIn('required_entry_link_missing', {x['code'] for x in report['qa']['findings']})
+        self.call('finish', ok=False)
+        (self.project/'index.html').write_text('<link rel="stylesheet" href="style.css"><main>Demo</main><script src="script.js"></script>')
+        self.assertEqual(self.call('check')['state'], 'checked')
+        self.review()
+        self.assertEqual(self.call('finish')['state'], 'candidate_pending_external_review')
 
 
 if __name__ == '__main__':

@@ -2,6 +2,7 @@
 import argparse
 import critic
 import source_evidence
+import execution_evidence
 import json
 import re
 from html.parser import HTMLParser
@@ -29,7 +30,7 @@ class Page(HTMLParser):
             self.label_depth = max(0, self.label_depth - 1)
 
 
-def audit(root, entry, required, required_text=()):
+def audit(root, entry, required, required_text=(), required_links=()):
     findings = []
     pending = ['visual_render', 'responsive_layout', 'functional_behavior',
                'keyboard_and_accessibility', 'contrast', 'asset_rights', 'design_quality']
@@ -82,6 +83,7 @@ def audit(root, entry, required, required_text=()):
     paths = {}
     script_modes = {}
     critic_styles = {}
+    observed_links = set()
     html = None
     for name in dict.fromkeys([entry, *required]):
         paths[name] = local_file(name, root, name, None, 'missing_deliverable')
@@ -119,11 +121,13 @@ def audit(root, entry, required, required_text=()):
                     resource = asset(a['src'] or '', paths[entry].parent, entry, line)
                     kind = (a.get('type') or '').strip().lower()
                     if tag == 'script' and resource is not None and kind in ('', 'module', 'text/javascript', 'application/javascript', 'text/ecmascript', 'application/ecmascript'):
+                        observed_links.add(resource)
                         script_modes.setdefault(resource, set()).add('module' if kind == 'module' else 'commonjs')
                 if tag == 'link' and 'stylesheet' in (a.get('rel') or '').lower().split():
                     css = asset(href, paths[entry].parent, entry, line)
                     if css is not None:
                         styles.add(css)
+                        observed_links.add(css)
             for css in sorted(styles):
                 content = read(css)
                 if content is None:
@@ -137,6 +141,9 @@ def audit(root, entry, required, required_text=()):
     for path in paths.values():
         if path is not None and path.suffix.lower() in ('.js', '.mjs', '.cjs') and path not in script_modes:
             script_modes[path] = {'module' if path.suffix.lower() == '.mjs' else 'commonjs'}
+    # Required direct links are a maintainer contract, not a universal JS module rule.
+    links = {name for name in required_links if paths.get(name) is not None and paths[name] in observed_links}
+    findings.extend(execution_evidence.inspect(root, entry, html or '', critic_styles, required_links, links))
     evidence = critic.inspect(root, entry, html or '', script_modes, critic_styles, required_text)
     findings.extend(evidence['findings'])
     pending.extend(evidence['pending'])
@@ -145,7 +152,7 @@ def audit(root, entry, required, required_text=()):
     findings.extend(source['findings'])
     failed = any(item['severity'] == 'error' for item in findings)
     return dict(status='issues_found' if failed else 'no_static_errors', findings=findings,
-                pending=pending, critic_checks=evidence['checks'], source_features=source['source_features'], scope='Static HTML, literal linked CSS/JS, declared JavaScript syntax and explicit source-text contracts; no browser')
+                pending=pending, critic_checks=evidence['checks'], source_features=source['source_features'], scope='Static HTML, literal linked CSS/JS, declared JavaScript syntax and explicit source-text and entry-link contracts; no browser')
 
 
 def main():
@@ -154,13 +161,16 @@ def main():
     parser.add_argument('--entry', default='index.html')
     parser.add_argument('--require', action='append', default=[])
     parser.add_argument('--require-text', action='append', default=[])
+    parser.add_argument('--require-linked', action='append', default=[], help='Declared CSS or JS file required as direct local entry link')
     args = parser.parse_args()
     root = args.project.resolve()
     if not root.is_dir() or any(Path(x).is_absolute() or not x.strip() for x in [args.entry, *args.require]):
         parser.error('Expected an existing project and relative file paths')
     if any(not critic.normalize(value) for value in args.require_text):
         parser.error('Required text must not be empty')
-    report = audit(root, args.entry, args.require, args.require_text)
+    if any(name not in args.require or Path(name).suffix.lower() not in ('.css','.js','.mjs','.cjs') for name in args.require_linked):
+        parser.error('--require-linked must name a declared CSS/JS --require file')
+    report = audit(root, args.entry, args.require, args.require_text, tuple(dict.fromkeys(args.require_linked)))
     print(json.dumps(report, indent=2, ensure_ascii=True))
     return int(report['status'] == 'issues_found')
 

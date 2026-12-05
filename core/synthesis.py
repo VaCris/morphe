@@ -53,7 +53,7 @@ def template(state):
         for p in group['patterns']:
             candidates.append({k: p[k] for k in ('id', 'section', 'purpose', 'wide', 'narrow', 'contraindications', 'checks', 'missing_viewports', 'limits')})
     return {'brief': state['brief'], 'context': state['packet']['context']['query'], 'candidate_ids': state['candidates'],
-            'declared_files': state['files'], 'required_text': state['required_text'], 'candidates': candidates, 'sections_without_matches': gaps,
+            'declared_files': state['files'], 'required_text': state['required_text'], 'required_links': state.get('required_links', []), 'candidates': candidates, 'sections_without_matches': gaps,
             'template': {'alternatives': [{k: '' for k in ALTERNATIVE_FIELDS} for _ in range(2)], 'selected': '', 'selection_reason': '',
                          'blueprint': {k: '' for k in BLUEPRINT_FIELDS}, 'pattern_decisions': {ident: {'use': None, 'reason': ''} for ident in state['candidates']}, 'technical_commitments': []},
             'limits': ['Alternative distinction and placeholder screening are structural only.', 'No aesthetic, semantic or rendered quality is verified.']}

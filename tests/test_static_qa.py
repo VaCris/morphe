@@ -159,6 +159,27 @@ class StaticQATests(unittest.TestCase):
         self.assertEqual(report['source_features'][0]['feature'], 'css-grid')
         self.assertIn('contrast', report['pending'])
 
+    def test_pulse_serialization_and_missing_entry_link(self):
+        self.write('index.html', r'<!DOCTYPE html>\n<html>\n<head><link rel="stylesheet" href="style.css"></head>\n<body><main>Demo</main>\n</body></html>')
+        self.write('style.css', r'body {\n color: black;\n margin: 0;\n padding: 1rem;\n}')
+        self.write('script.js', 'const value = 1;')
+        args = ('--require', 'style.css', '--require', 'script.js', '--require-linked', 'style.css', '--require-linked', 'script.js')
+        code, report = self.run_qa(*args)
+        self.assertEqual(code, 1)
+        self.assertTrue({'literal_newline_markup', 'literal_newline_stylesheet', 'required_entry_link_missing'} <= self.codes(report))
+        self.write('index.html', '<link rel="stylesheet" href="style.css"><main>Demo</main><script src="script.js"></script>')
+        self.write('style.css', 'body {color:black;margin:0;padding:1rem}')
+        code, report = self.run_qa(*args)
+        self.assertEqual(code, 0)
+        self.assertIn('functional_behavior', report['pending'])
+
+    def test_non_executable_script_does_not_satisfy_link_contract(self):
+        self.write('index.html', '<script type="application/json" src="script.js"></script>')
+        self.write('script.js', 'const value = 1;')
+        code, report = self.run_qa('--require', 'script.js', '--require-linked', 'script.js')
+        self.assertEqual(code, 1)
+        self.assertIn('required_entry_link_missing', self.codes(report))
+
 
 if __name__ == '__main__':
     unittest.main()
