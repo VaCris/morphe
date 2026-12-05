@@ -10,7 +10,7 @@ Maintainer reports two real headless invocations on Kilo 7.4.16 with an explicit
 
     pnpm run lab:inspect /private/evidence/events.jsonl [expected-session]
 
-Recognizes the observed step_start, tool_use, text and step_finish event shapes. Exact duplicate lines keyed by session/message/part/type collapse; conflicting duplicates, reused call IDs, mismatched sessions, replayed messages and unrecognized/error events are rejected. A terminal stop with matched steps is required. Token/cost figures are reported only when all unique step finishes carry complete numeric metrics. No raw prompt or tool output in the report, but session and RUN identifiers remain private. Unknown tools or tool failure veto automatic recovery. No universal support for future Kilo versions.
+Recognizes the observed step_start, tool_use, text and step_finish event shapes. Events keyed by session/message/part/type collapse when structurally identical or when only the outer integer transport timestamp differs by exactly one millisecond from the first emission (the observed R01 jitter). The inspector reports timestamp_variant_duplicates separately; no sliding tolerance, nested timestamp, tool result or metric changes are accepted. Conflicting duplicates, reused call IDs, mismatched sessions, replayed messages and unrecognized/error events are rejected. A terminal stop with matched steps is required. Token/cost figures are reported only when all unique step finishes carry complete numeric metrics. No raw prompt or tool output in the report, but session and RUN identifiers remain private. Unknown tools or tool failure veto automatic recovery. No universal support for future Kilo versions.
 
 ## Launcher
 
@@ -32,3 +32,9 @@ Each invocation gets separate private JSONL, stderr and result. First-pass outco
     pnpm run test:kilo-gate
 
 The 23 pure synthetic fixture cases passed in the authoring JavaScript runtime using the same function definitions; the Node test runner, synthetic launcher integration tests, full repository regression and real implementation recovery remain unverified here. Test first on a fresh synthetic implementation, never resume the historical PULSE pairs. Functional/browser evaluation remains a separate gate. No promotion to production.
+
+## Alpha.10.2.1 — transport timestamp regression
+
+The maintainer reported 243/243 local tests passing and successful inspection of both restricted traces. LAB-R01 then reached checked with all five required-text contracts passing, exit zero and no CORE blockers, but the launcher refused the trace. Diagnostic counts: 30 records, 15 unique identities, 13 exact duplicates and two duplicates differing only by 1 ms in the outer timestamp (one step_finish, one write tool_use). No automatic continuation occurred. The patch is limited to duplicate classification; no recovery policy, installed skill or protocol version change. Eight additional synthetic regression tests cover the observed shape and negative cases. Reinspect the preserved R01 trace offline before attempting a fresh implementation. The original refusal remains historical evidence; a successful offline inspection does not prove live recovery. No raw private events are committed.
+
+Isolated Node 22 verification: all 31 inspector tests passed, including the eight new cases; published module and test blob hashes match the tested copies. Full repository regression and offline inspection of the original R01 capture remain pending.

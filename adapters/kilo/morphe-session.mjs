@@ -1,10 +1,22 @@
+import { isDeepStrictEqual } from 'node:util';
+
+// Only the outer transport timestamp may differ, and only by the observed 1 ms.
+export function duplicateKind(first, next) {
+  if (isDeepStrictEqual(first, next)) return 'equivalent';
+  const {timestamp: a, ...left} = first;
+  const {timestamp: b, ...right} = next;
+  if (Number.isSafeInteger(a) && Number.isSafeInteger(b) && a >= 0 && b >= 0 &&
+      Math.abs(a - b) === 1 && isDeepStrictEqual(left, right)) return 'timestamp_variant';
+  return 'conflict';
+}
+
 function need(ok, message) { if (!ok) throw new Error(message); }
 
 export function inspectEvents(source, expectedSession = null, previousMessages = [], previousCalls = []) {
   const events = new Map(), calls = new Map(), messages = new Set(), sessions = new Set();
   const types = new Set(['step_start','step_finish','tool_use','text']);
   const allowed = new Set(['morphe_status','morphe_retrieve','morphe_plan_template','morphe_plan','morphe_synthesis_template','morphe_synthesize','morphe_blueprint','morphe_check','morphe_review','morphe_finish','read','glob','grep','write','edit']);
-  let raw = 0, active = null, termination = null, unsafe = false, toolFailure = false;
+  let raw = 0, timestampVariants = 0, active = null, termination = null, unsafe = false, toolFailure = false;
   const statusReports = [], tokens = {input:0,output:0,reasoning:0,cache_read:0,cache_write:0}, tools = [];
   let cost = 0, metricsComplete = true;
   for (const line of source.split(/\r?\n/)) {
@@ -17,8 +29,14 @@ export function inspectEvents(source, expectedSession = null, previousMessages =
     need(p && [event.sessionID,p.id,p.messageID].every(x=>typeof x==='string'&&x.length>0) && p.sessionID===event.sessionID, 'Invalid event identity');
     need(p.type===({step_start:'step-start',step_finish:'step-finish',tool_use:'tool',text:'text'})[event.type], 'Invalid part type');
     const key=JSON.stringify([event.sessionID,p.messageID,p.id,event.type]);
-    if (events.has(key)) { need(events.get(key)===line.trim(),'Conflicting duplicate event'); continue; }
-    events.set(key,line.trim());
+    if (events.has(key)) {
+      const kind = duplicateKind(events.get(key), event);
+      need(kind !== 'conflict','Conflicting duplicate event');
+      if (kind === 'timestamp_variant') timestampVariants++;
+      continue;
+    }
+    // Compare all subsequent emissions to the first, never a sliding tolerance.
+    events.set(key,event);
     sessions.add(event.sessionID); messages.add(p.messageID);
     need(sessions.size===1 && (!expectedSession || event.sessionID===expectedSession), 'Session mismatch');
     need(!previousMessages.includes(p.messageID),'Replayed message');
@@ -55,7 +73,7 @@ export function inspectEvents(source, expectedSession = null, previousMessages =
     }
   }
   need(raw>0 && active===null && termination==='stop','Incomplete event stream');
-  return {session_id:[...sessions][0],raw_events:raw,unique_events:events.size,duplicate_events:raw-events.size,
+  return {session_id:[...sessions][0],raw_events:raw,unique_events:events.size,duplicate_events:raw-events.size,timestamp_variant_duplicates:timestampVariants,
           message_ids:[...messages],call_ids:[...calls.keys()],tools,tool_calls:calls.size,termination,unsafe_tools:unsafe,tool_failure:toolFailure,
           status_reports:statusReports,reported_usage:metricsComplete?{...tokens,cost}:null};
 }
