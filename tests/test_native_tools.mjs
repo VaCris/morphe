@@ -162,3 +162,20 @@ test('native retrieval supports multisector sections without arbitrary flags', (
     assert.equal(dispatch(invoke,'retrieve',{part:'patterns',section}).ok,true);
   }
 });
+
+test('native synthesis maps exact pattern decisions and default commitments', () => {
+  const blueprint={...Object.fromEntries(['direction','layout','media','typography','components','responsive','content','visual_system','initial_state','verification'].map(k=>[k,'Concrete '+k]))};
+  const alternative={name:'A',layout:'Stack',benefit:'Flow',tradeoff:'Scroll'};
+  const data={alternatives:[alternative,{...alternative,name:'B',layout:'Split'}],selected:'A',selection_reason:'Task order',blueprint,pattern_decisions:[{id:'PAT-010',use:false,reason:'Task context'}]};
+  const invoke=(command,args,payload)=>{assert.equal(command,'synthesize');assert.deepEqual(payload.pattern_decisions,{'PAT-010':{use:false,reason:'Task context'}});assert.deepEqual(payload.technical_commitments,[]);return {ok:true};};
+  assert.equal(dispatch(invoke,'synthesize',data).ok,true);
+  assert.equal(dispatch(invoke,'synthesize',{...data,pattern_decisions:[data.pattern_decisions[0],data.pattern_decisions[0]]}).ok,false);
+});
+test('native synthesis template returns exact candidates and respects restricted mode', () => {
+  for (const mode of ['implementation','guard-test']) {
+    const invoke=(command,args)=>{assert.equal(command,'packet');assert.deepEqual(args,['--part','synthesis-template']);return {ok:true,data:{state:'prepared',capability_mode:mode,synthesis_required:true,data:{candidate_ids:['PAT-010'],template:{alternatives:[]}}}};};
+    const result=dispatch(invoke,'synthesis_template',{});
+    assert.equal(result.next_action,mode==='implementation'?'morphe_synthesize':'report_and_stop');
+    assert.deepEqual(result.template.pattern_decisions,[{id:'PAT-010',use:null,reason:''}]);
+  }
+});

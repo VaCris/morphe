@@ -29,12 +29,12 @@ class CoreTests(unittest.TestCase):
         self.assertEqual(result.returncode == 0, ok, result.stdout + result.stderr)
         return json.loads(result.stdout) if result.stdout else result.stderr
 
-    def prepare(self, *, page='marketing-homepage', intent='reserve', core=CORE, required_text=()):
+    def prepare(self, *, page='marketing-homepage', intent='reserve', core=CORE, required_text=(), synthesis=False):
         return self.call('prepare', '--project', str(self.project), '--sector', 'hospitality',
                          '--page-type', page, '--intent', intent, '--section', 'hero',
                          '--section', 'forms', '--brief', 'Fictional test page; local demo only.',
                          '--require', 'style.css', '--require', 'script.js', '--protect', 'assets',
-                         *['--require-text=' + value for value in required_text], core=core)
+                         *['--require-text=' + value for value in required_text], *(['--synthesis'] if synthesis else []), core=core)
 
     def plan(self, *, decisions=None, ok=True, core=CORE, commitments=()):
         if decisions is None:
@@ -211,6 +211,44 @@ class CoreTests(unittest.TestCase):
         self.assertEqual(result['review_source_evidence']['unstructured_feature_mentions'], ['container-query'])
         self.assertEqual(result['review_evidence'], 'self_reported')
         self.assertIn('review_evidence_validation', result['pending'])
+
+    def test_synthesis_required_blocks_direct_plan_and_registers_blueprint_atomically(self):
+        self.prepare(synthesis=True)
+        self.assertIn('SYNTHESIS required', self.plan(ok=False))
+        packet = self.call('packet', '--part', 'synthesis-template')['data']
+        self.assertEqual(packet['candidate_ids'], ['PAT-001','PAT-002'])
+        self.assertEqual(packet['sections_without_matches'], ['forms'])
+        data = packet['template']
+        data['alternatives'] = [
+            dict(name='Editorial', layout='Text beside image', benefit='Explain offering', tradeoff='Less immersive'),
+            dict(name='Immersive', layout='Image above copy', benefit='Set atmosphere', tradeoff='More scrolling')]
+        data['selected'] = 'Editorial'
+        data['selection_reason'] = 'Explains the offering before booking'
+        data['blueprint'] = {k:'Synthetic concrete '+k for k in data['blueprint']}
+        data['pattern_decisions'] = {k:{'use':False,'reason':'Not used'} for k in packet['candidate_ids']}
+        original = (self.run/'state.json').read_bytes()
+        self.assertIn('CR-006', self.call('synthesize', data=data, ok=False))
+        self.assertEqual((self.run/'state.json').read_bytes(), original)
+        for v in data['pattern_decisions'].values():
+            v['reason'] = 'The supplied fixture does not require this photographic composition'
+        result = self.call('synthesize', data=data)
+        self.assertTrue(result['synthesis_recorded'])
+        self.assertEqual([h['state'] for h in result['history']], ['prepared','synthesized','planned'])
+        self.assertEqual(self.call('packet','--part','blueprint')['data'], data)
+        self.call('synthesize', data=data, ok=False)
+        self.build()
+        self.call('check')
+        self.review()
+        self.assertEqual(self.call('finish')['state'], 'candidate_pending_external_review')
+
+    def test_synthesis_cannot_be_enabled_by_agent_or_after_preplan_write(self):
+        self.prepare()
+        self.assertIn('not enabled', self.call('synthesize', data={}, ok=False))
+
+    def test_synthesis_detects_preplan_file_change(self):
+        self.prepare(synthesis=True)
+        self.build()
+        self.assertIn('Declared files changed', self.call('synthesize', data={}, ok=False))
 
 
 if __name__ == '__main__':

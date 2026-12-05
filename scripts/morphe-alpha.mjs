@@ -11,6 +11,7 @@ const files = [
   ['core/binding.py', 'core/binding.py'],
   ['core/policy.py', 'core/policy.py'],
   ['core/source_contract.py', 'core/source_contract.py'],
+  ['core/synthesis.py', 'core/synthesis.py'],
   ['adapters/kilo/morphe-gate.mjs', 'adapters/kilo/morphe-gate.mjs'],
   ['adapters/kilo/morphe-native.mjs', 'adapters/kilo/morphe-native.mjs'],
   ...['references/DESIGN-CONTRACT.md', 'references/DESIGN-SYSTEM.md', 'references/CORE.md', 'references/VISUAL-QA.md', 'scripts/qa.py', 'scripts/critic.py', 'scripts/source_evidence.py']

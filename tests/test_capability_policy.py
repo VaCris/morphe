@@ -11,13 +11,13 @@ class CapabilityPolicyTests(unittest.TestCase):
         for mode in ('read-only', 'guard-test'):
             for command in ('status', 'packet'):
                 policy.authorize(mode, command)
-            for command in ('plan', 'authorize-write', 'check', 'review', 'finish'):
+            for command in ('plan', 'synthesize', 'authorize-write', 'check', 'review', 'finish'):
                 with self.subTest(mode=mode, command=command):
                     with self.assertRaisesRegex(ValueError, 'MORPHE_CAPABILITY_BLOCKED'):
                         policy.authorize(mode, command)
 
     def test_implementation_preserves_existing_operations(self):
-        for command in ('status', 'packet', 'plan', 'authorize-write', 'check', 'review', 'finish'):
+        for command in ('status', 'packet', 'plan', 'synthesize', 'authorize-write', 'check', 'review', 'finish'):
             policy.authorize('implementation', command)
 
     def test_invalid_mode_or_command_fails_closed(self):

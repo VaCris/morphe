@@ -3,6 +3,7 @@ import argparse
 import binding
 import policy
 import source_contract
+import synthesis
 import hashlib
 import json
 import os
@@ -20,7 +21,7 @@ SECTIONS = ('hero', 'navigation', 'editorial', 'menu', 'gallery', 'forms', 'foot
 PLAN = ('direction', 'layout', 'media', 'typography', 'components', 'responsive', 'content')
 REVIEW = ('composition', 'content', 'assets', 'interaction')
 GUIDES = ('DESIGN-CONTRACT.md', 'DESIGN-SYSTEM.md', 'VISUAL-QA.md')
-VERSION = 4
+VERSION = 5
 
 
 def require(condition, message):
@@ -124,7 +125,7 @@ def prepare(args, directory):
              'required_text': list(dict.fromkeys(args.require_text)),
              'baseline': before, 'protected_baseline': guard, 'candidates': candidates,
              'packet': {'context': context, 'patterns': patterns, 'guides': guides},
-             'history': [], 'plan': None, 'checked': None, 'qa': None, 'review': None, 'blockers': []}
+             'history': [], 'synthesis_required': args.synthesis, 'synthesis': None, 'plan': None, 'checked': None, 'qa': None, 'review': None, 'blockers': []}
     transition(state, 'prepared')
     save(directory, state)
     return {**report(state), 'packet': state['packet'], 'brief': args.brief, 'candidate_ids': candidates}
@@ -145,11 +146,16 @@ def read_object(keys, optional=()):
     return data
 
 
-def plan(state):
+def preplan(state):
     require(state['state'] == 'prepared', 'Plan requires prepared state')
     now = current(state)
     require(now['files'] == state['baseline'] and now['protected'] == state['protected_baseline'],
             'Declared files changed before plan; preserve evidence and restart only with user approval')
+ 
+
+def plan(state):
+    require(not state['synthesis_required'], 'SYNTHESIS required: call morphe_synthesis_template and morphe_synthesize; direct PLAN is disabled for this run')
+    preplan(state)
     data = read_object((*PLAN, 'pattern_decisions'), ('technical_commitments',))
     require(all(text(data[k]) for k in PLAN), 'Concrete plan fields required')
     decisions = data['pattern_decisions']
@@ -160,6 +166,18 @@ def plan(state):
                 'Each pattern decision requires boolean use and a reason')
     source_contract.validate(data['technical_commitments'], state['files'])
     state['plan'] = data
+    transition(state, 'planned')
+
+
+def synthesize(state):
+    require(state['synthesis_required'], 'SYNTHESIS not enabled by maintainer for this run')
+    preplan(state)
+    data = read_object(('alternatives', 'selected', 'selection_reason', 'blueprint', 'pattern_decisions', 'technical_commitments'))
+    proposed = synthesis.validate(data, state['candidates'])
+    source_contract.validate(proposed['technical_commitments'], state['files'])
+    state['synthesis'] = data
+    transition(state, 'synthesized')
+    state['plan'] = proposed
     transition(state, 'planned')
 
 
@@ -233,6 +251,8 @@ def finish(state):
 def report(state):
     stage = state['state']
     return {'state': stage, 'completion_allowed': False, 'mode': state['mode'],
+            'synthesis_required': state['synthesis_required'], 'synthesis_recorded': state['synthesis'] is not None,
+            'selected_direction': state['synthesis']['selected'] if state['synthesis'] else None,
             'candidate_ids': state['candidates'], 'required_text': state['required_text'], 'review_evidence': 'self_reported' if state['review'] is not None else None,
             'blockers': state['blockers'] + (state['review']['blocking_findings'] if state['review'] else []),
             'qa': state['qa'],
@@ -253,6 +273,7 @@ def main():
     start.add_argument('--project', type=Path, required=True)
     start.add_argument('--bind', action='store_true', help='Maintainer: bind this project to the prepared run')
     start.add_argument('--mode', choices=policy.MODES, default='implementation', help='Maintainer-selected capability policy; restricted modes require --bind')
+    start.add_argument('--synthesis', action='store_true', help='Require structured synthesis before PLAN; experimental opt-in')
     start.add_argument('--compact', action='store_true', help='Return summary, not the entire packet')
     for name in ('sector', 'page-type', 'intent', 'brief'):
         start.add_argument('--' + name, required=True)
@@ -261,10 +282,10 @@ def main():
     start.add_argument('--require', action='append', default=[])
     start.add_argument('--protect', action='append', default=[])
     start.add_argument('--require-text', action='append', default=[], help='Maintainer-required literal source text; repeat as needed')
-    for name in ('plan', 'check', 'review', 'finish', 'status'):
+    for name in ('plan', 'synthesize', 'check', 'review', 'finish', 'status'):
         commands.add_parser(name)
     packet = commands.add_parser('packet')
-    packet.add_argument('--part', required=True, choices=('context', 'patterns', 'guides'))
+    packet.add_argument('--part', required=True, choices=('context', 'patterns', 'guides', 'synthesis-template', 'blueprint'))
     packet.add_argument('--section', choices=SECTIONS)
     packet.add_argument('--guide', choices=GUIDES)
     authorize = commands.add_parser('authorize-write')
@@ -315,13 +336,19 @@ def main():
                 if args.command == 'packet':
                     require(args.section is None or args.part == 'patterns', '--section requires patterns')
                     require(args.guide is None or args.part == 'guides', '--guide requires guides')
-                    data = state['packet'][args.part]
+                    if args.part == 'synthesis-template':
+                        data = synthesis.template(state)
+                    elif args.part == 'blueprint':
+                        require(state['synthesis'] is not None, 'No registered synthesis blueprint')
+                        data = state['synthesis']
+                    else:
+                        data = state['packet'][args.part]
                     if args.section is not None:
                         require(args.section in data, 'Section not retrieved in authorized run')
                         data = data[args.section]
                     if args.guide is not None:
                         data = data[args.guide]
-                    result = {'part': args.part, 'data': data}
+                    result = {'part': args.part, 'data': data, 'state': state['state'], 'synthesis_required': state['synthesis_required']}
                 elif args.command == 'authorize-write':
                     require(binding.lookup(project) == directory, 'Write authorization requires a bound run')
                     result = {'authorized': True, 'path': binding.authorize_path(project, state, args.path)}
@@ -342,7 +369,7 @@ def main():
                     if args.command == 'check':
                         ok = check(state)
                     else:
-                        {'plan': plan, 'review': review, 'finish': finish}[args.command](state)
+                        {'plan': plan, 'synthesize': synthesize, 'review': review, 'finish': finish}[args.command](state)
                     save(directory, state)
                     result = report(state)
             mode = args.mode if args.command == 'prepare' else state['capability_mode']

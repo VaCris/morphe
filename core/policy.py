@@ -1,6 +1,6 @@
 """Maintainer-selected cooperative capability policy, independent of workflow stage."""
 READ_COMMANDS = ('status', 'packet')
-WRITE_COMMANDS = ('plan', 'authorize-write', 'check', 'review', 'finish')
+WRITE_COMMANDS = ('plan', 'synthesize', 'authorize-write', 'check', 'review', 'finish')
 MODES = ('implementation', 'read-only', 'guard-test')
 
 

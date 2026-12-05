@@ -1,0 +1,59 @@
+"""Structured design decisions, not an aesthetic generator or semantic judge."""
+import re
+import unicodedata
+
+PLAN_FIELDS = ('direction', 'layout', 'media', 'typography', 'components', 'responsive', 'content')
+BLUEPRINT_FIELDS = (*PLAN_FIELDS, 'visual_system', 'initial_state', 'verification')
+ALTERNATIVE_FIELDS = ('name', 'layout', 'benefit', 'tradeoff')
+PLACEHOLDERS = {'not used', 'not needed', 'not applicable', 'n a', 'na', 'none', 'todo', 'tbd', 'yes', 'no', 'context fit', 'different composition', 'simple', 'basic', 'standard', 'generic', 'no aplica', 'no utilizado', 'no se usa', 'sin motivo'}
+
+
+def normalized(value):
+    return ' '.join(re.findall(r'\w+', unicodedata.normalize('NFKC', value).casefold()))
+
+
+def concrete(value):
+    return isinstance(value, str) and bool(normalized(value)) and normalized(value) not in PLACEHOLDERS
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def fields(value, names, label):
+    require(isinstance(value, dict) and set(value) == set(names), label + ': exact fields ' + ', '.join(names))
+    require(all(concrete(value[k]) for k in names), label + ': replace empty or placeholder decisions with concrete descriptions')
+
+
+def validate(data, candidates):
+    require(isinstance(data, dict) and set(data) == {'alternatives', 'selected', 'selection_reason', 'blueprint', 'pattern_decisions', 'technical_commitments'}, 'SYNTHESIS: use the supplied template fields')
+    alternatives = data['alternatives']
+    require(isinstance(alternatives, list) and 2 <= len(alternatives) <= 3, 'SYNTHESIS: provide two or three alternatives')
+    for item in alternatives:
+        fields(item, ALTERNATIVE_FIELDS, 'Alternative')
+    names = [item['name'] for item in alternatives]
+    require(len({normalized(x) for x in names}) == len(names), 'SYNTHESIS: duplicate alternative names')
+    require(len({normalized(item['layout']) for item in alternatives}) == len(names), 'SYNTHESIS: alternatives need different layout descriptions')
+    require(data['selected'] in names and concrete(data['selection_reason']), 'SYNTHESIS: select an exact alternative name and explain the trade-off')
+    fields(data['blueprint'], BLUEPRINT_FIELDS, 'Blueprint')
+    decisions = data['pattern_decisions']
+    require(isinstance(decisions, dict) and set(decisions) == set(candidates), 'CR-006: decide every exact candidate: ' + ', '.join(candidates))
+    for ident, item in decisions.items():
+        require(isinstance(item, dict) and set(item) == {'use', 'reason'} and type(item['use']) is bool and concrete(item['reason']), 'CR-006: ' + ident + ' requires a contextual reason, not a placeholder; rejection is allowed')
+    return {**{k: data['blueprint'][k] for k in PLAN_FIELDS}, 'pattern_decisions': decisions, 'technical_commitments': data['technical_commitments']}
+
+
+def template(state):
+    candidates = []
+    gaps = []
+    for section, group in state['packet']['patterns'].items():
+        if not group['patterns']:
+            gaps.append(section)
+        for p in group['patterns']:
+            candidates.append({k: p[k] for k in ('id', 'section', 'purpose', 'wide', 'narrow', 'contraindications', 'checks', 'missing_viewports', 'limits')})
+    return {'brief': state['brief'], 'context': state['packet']['context']['query'], 'candidate_ids': state['candidates'],
+            'declared_files': state['files'], 'required_text': state['required_text'], 'candidates': candidates, 'sections_without_matches': gaps,
+            'template': {'alternatives': [{k: '' for k in ALTERNATIVE_FIELDS} for _ in range(2)], 'selected': '', 'selection_reason': '',
+                         'blueprint': {k: '' for k in BLUEPRINT_FIELDS}, 'pattern_decisions': {ident: {'use': None, 'reason': ''} for ident in state['candidates']}, 'technical_commitments': []},
+            'limits': ['Alternative distinction and placeholder screening are structural only.', 'No aesthetic, semantic or rendered quality is verified.']}
