@@ -31,3 +31,6 @@ The before-hook still delegates declared native write/edit paths to CORE and ref
 
 
 Alpha.8.1: native plan and review now accept optional technical_commitments and technical_claims arrays of {file, feature} with the enumerated features documented in CORE.md. Template returns an empty commitment array; choose commitments only when meaningful. CHECK exposes actual source_features; structured review claims require a match. Plain prose remains self-reported. Use fresh version-4 bound runs; the previous guard-test and implementation observations do not by themselves establish the new schema's runtime compatibility.
+
+
+Alpha.10: opt in with --synthesis during maintainer PREPARE. Native tools morphe_synthesis_template, morphe_synthesize, morphe_blueprint expose the compact packet, atomic structured synthesis-to-PLAN transition and read-only registered blueprint. In these runs direct PLAN is refused. The normal write gate still requires planned. Inspect status and honor restricted capabilities; guard-test/read-only cannot synthesize. Use a new version-5 run; existing installations are not overwritten. The runtime schema and new path require a real Kilo smoke.
