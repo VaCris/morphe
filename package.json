@@ -7,6 +7,7 @@
   "engines": { "node": ">=20" },
   "bin": { "morphe-alpha": "scripts/morphe-alpha.mjs" },
   "scripts": {
+    "lab:storage": "python3 -m lab.storage",
     "skill:install": "node scripts/morphe-alpha.mjs install",
     "test:alpha": "python3 -m unittest discover -s tests -p test_alpha_install.py -v",
     "test:kilo-gate": "node --test tests/test_kilo_gate.mjs",
