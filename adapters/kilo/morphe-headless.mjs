@@ -1,7 +1,7 @@
 // Maintainer-only experimental foreground launcher. Linux / GNU timeout.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmdirSync, writeFileSync } from 'node:fs';
+import { closeSync, lstatSync, mkdirSync, mkdtempSync, openSync, readFileSync, realpathSync, rmdirSync, writeFileSync } from 'node:fs';
 import { isAbsolute, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -39,7 +39,7 @@ export function main(argv=process.argv.slice(2)) {
   const retries=integer(values.recover,0,2), budget=integer(values['budget-seconds'],30,900);
   const promptFile=values['prompt-file'];
   require(typeof promptFile==='string'&&isAbsolute(promptFile)&&lstatSync(promptFile).isFile()&&lstatSync(promptFile).size<=65536,'Use an absolute regular prompt file (max 64 KiB)');
-  const prompt=readFileSync(promptFile,'utf8');require(prompt.trim()&&!prompt.includes('\0'),'Invalid prompt');
+  const prompt=readFileSync(promptFile,'utf8');require(prompt.trim()&&!prompt.includes('\0')&&!prompt.startsWith('-'),'Invalid prompt');
   const core=join(project,'.agents/skills/morphe-alpha/core/workflow.py'), statePath=join(run,'state.json');
   require(lstatSync(core).isFile()&&lstatSync(statePath).isFile(),'Installed CORE and state required');
   require(lstatSync(join(project,'.kilo/plugin/morphe-native.js')).isFile(),'Install the native plugin first');
@@ -70,14 +70,23 @@ export function main(argv=process.argv.slice(2)) {
       const milliseconds=left()-2500;
       if(milliseconds<1000){outcome='budget_exhausted';break;}
       const message=i===0?prompt:'Continue the same authorized implementation. Start by calling morphe_status. Follow its actual next action; inspect the existing deliverables, do not restart the design, change scope or authorization, or claim unperformed checks. Stop on refusal or unresolved blockers.';
-      const args=['--kill-after=2s',(milliseconds/1000).toFixed(3)+'s','kilo','run','--dir',project,'--model',model,'--agent','code','--format','json',...(session?['--session',session]:[]),'--',message];
-      // GNU timeout bounds the foreground process group; no permission bypass flags.
-      const r=spawnSync('timeout',args,{cwd:project,env:{...process.env,MORPHE_KILO_GATE:'1'},encoding:'utf8',maxBuffer:MAX_BUFFER,timeout:Math.max(1,left()),killSignal:'SIGKILL'});
+      const args=['--kill-after=2s',(milliseconds/1000).toFixed(3)+'s','kilo','run','--dir',project,'--model',model,'--agent','code','--format','json',...(session?['--session',session]:[]),message];
+      // Write private logs directly. Do not kill GNU timeout on buffer overflow:
+      // it supervises the foreground process group and supplies its own kill grace.
       const dir=join(evidence,'attempt-'+(i+1));mkdirSync(dir,{mode:0o700});
-      privateWrite(join(dir,'events.jsonl'),r.stdout??'');privateWrite(join(dir,'stderr.log'),r.stderr??'');
+      const eventsPath=join(dir,'events.jsonl'), stderrPath=join(dir,'stderr.log');
+      const stdout=openSync(eventsPath,'wx',0o600);
+      let stderr, r;
+      try {
+        stderr=openSync(stderrPath,'wx',0o600);
+        r=spawnSync('timeout',args,{cwd:project,env:{...process.env,MORPHE_KILO_GATE:'1'},stdio:['ignore',stdout,stderr]});
+      } finally { closeSync(stdout); if(stderr!==undefined)closeSync(stderr); }
       const runtime={status:r.status??null,signal:r.signal??null,error:r.error?String(r.error.code??'spawn_error'):null};
       let trace=null,traceError=null;
-      try{trace=inspectEvents(r.stdout??'',session,previousMessages,previousCalls);}catch(e){traceError=e.message;}
+      try {
+        require(lstatSync(eventsPath).size<=MAX_BUFFER&&lstatSync(stderrPath).size<=MAX_BUFFER,'Evidence exceeds inspection limit');
+        trace=inspectEvents(readFileSync(eventsPath,'utf8'),session,previousMessages,previousCalls);
+      } catch(e){traceError=e.message;}
       if(trace){session=trace.session_id;previousMessages.push(...trace.message_ids);previousCalls.push(...trace.call_ids);}
       const after=status(), protocol=verifyProtocol(after,run);
       outcome=decision({before,after,trace,runtime,expectedRun:run,remaining:left(),retriesLeft:retries-i,protocolComplete:protocol.protocol_complete});

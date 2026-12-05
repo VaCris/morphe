@@ -13,7 +13,7 @@
     "skill:install": "node scripts/morphe-alpha.mjs install",
     "test:alpha": "python3 -m unittest discover -s tests -p test_alpha_install.py -v",
     "test:kilo-gate": "node --test tests/test_kilo_gate.mjs",
-    "test:kilo-native": "node --test tests/test_native_tools.mjs tests/test_native_integration.mjs tests/test_execution.mjs tests/test_session.mjs"
+    "test:kilo-native": "node --test tests/test_native_tools.mjs tests/test_native_integration.mjs tests/test_execution.mjs tests/test_session.mjs tests/test_headless.mjs"
   },
   "files": [
     "scripts/morphe-alpha.mjs",
