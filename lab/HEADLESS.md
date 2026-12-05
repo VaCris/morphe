@@ -1,0 +1,34 @@
+# Alpha.10.2 execution candidate: Session Inspector and Bounded Recovery
+
+Scope: maintainer-only Linux foreground utilities in the repository. Installed alpha.10.1 skill, CORE schema v6, existing foreground launcher and frozen treatments are unchanged. No new dependencies (Node 20+, Python 3, GNU timeout, installed Kilo). No automatic publishing or external review claims.
+
+## Observed basis
+
+Maintainer reports two real headless invocations on Kilo 7.4.16 with an explicit free Ultra model. Each emitted 12 records, six unique; one native status call; normal stop; exit zero. Explicit session continuation retained the session identity and produced new message IDs; same restricted RUN remained prepared, its state digest unchanged and restricted baseline intact. This establishes cooperative read-only continuation, not implementation recovery, sandbox security or design quality. No private captures, paths or IDs are published.
+
+## Inspector
+
+    pnpm run lab:inspect /private/evidence/events.jsonl [expected-session]
+
+Recognizes the observed step_start, tool_use, text and step_finish event shapes. Exact duplicate lines keyed by session/message/part/type collapse; conflicting duplicates, reused call IDs, mismatched sessions, replayed messages and unrecognized/error events are rejected. A terminal stop with matched steps is required. Token/cost figures are reported only when all unique step finishes carry complete numeric metrics. No raw prompt or tool output in the report, but session and RUN identifiers remain private. Unknown tools or tool failure veto automatic recovery. No universal support for future Kilo versions.
+
+## Launcher
+
+Create a fresh bound implementation RUN and install the native Kilo plugin as in alpha.10.1. Keep prompt and evidence outside the project. Supply an existing private user-owned evidence parent outside the repository, project and RUN.
+
+    pnpm run lab:headless run --project /absolute/project --run /absolute/run --model kilo/nvidia/nemotron-3-ultra-550b-a55b:free --prompt-file /private/brief.txt --evidence-parent /private/evidence --recover 0 --budget-seconds 300
+
+Default recovery count is zero. Explicit --recover 1 or 2 authorizes at most that many additional invocations, same session, same model, same RUN. Budget is 30–900 seconds for launcher loop including CORE status calls; GNU timeout and capped child buffers limit individual attempts, not a hard OS resource sandbox. Process termination/cleanup and evidence writes can add overhead. Keep all other agents and processes out of this project during the run. The RUN-local lock coordinates only this launcher; a crash may leave it behind, inspect before manual removal. The status check, file digest and lock are cooperative, not a malicious-concurrency defense.
+
+Recovery is deliberately narrower than ordinary CORE repair: only normal zero exit and complete known trace with successful native status for the authorized implementation, no tool errors or unrecognized tools, fresh independent CORE status with no blockers, and strict stage progress from prepared/planned to checked/reviewed or checked to reviewed. Same-stage file changes alone do not authorize recovery. No retry on abort, signal, provider/process error, stale state, missing synthesis, replay, missing evidence, protected changes reported by CORE, repair_required, or no progress. Candidate acceptance additionally requires existing verifyProtocol and normal runtime/trace. No auto review or finish outside model actions. A zero exit is only candidate pending external review.
+
+Each invocation gets separate private JSONL, stderr and result. First-pass outcome is recorded separately from assisted results. Never pool first-pass and assisted runs; use identical recovery settings in matched conditions. No automatic evidence cleanup. Existing LAB storage warning and retention policy remain unchanged.
+
+## Verification
+
+    node --test tests/test_session.mjs
+    pnpm run test:kilo-native
+    python3 -m unittest discover -s tests -v
+    pnpm run test:kilo-gate
+
+The 23 pure synthetic fixture cases passed in the authoring JavaScript runtime using the same function definitions; the Node test runner, actual launcher, full repository regression and real implementation recovery remain unverified here. Test first on a fresh synthetic implementation, never resume the historical PULSE pairs. Functional/browser evaluation remains a separate gate. No promotion to production.

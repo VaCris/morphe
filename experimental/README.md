@@ -124,3 +124,8 @@ Alpha.10.1 adds CR-010 bounded serialization checks, CR-011 optional explicit di
 ## Maintainer LAB storage utility (independent of alpha.10.1)
 
 See [LAB Storage Management](../lab/STORAGE.md). Local inventory warns at 1024 MiB; explicit single-target pruning requires a registered disposable evaluation, at least 30 days of retention, a matching dry-run confirmation and inactivity attestation. All visual-lab, ATLAS, CORE RUNs, protected and unclassified evidence remain outside automatic deletion. No automatic deletion or new dependency; no change to installed skill version or schema. Twelve isolated synthetic tests passed; full suite and real inventory remain pending. No archive or relocation implemented.
+
+
+## Alpha.10.2 — execution candidate (maintainer tooling)
+
+See [headless execution](../lab/HEADLESS.md). Real restricted headless smoke and explicit session continuation reported by the maintainer established duplicated JSONL events and stable session/RUN identity. The new inspector and opt-in bounded foreground recovery are repository-only; installed alpha.10.1 skill/schema remain unchanged. Twenty-three pure synthetic fixture cases passed in the authoring JavaScript runtime, Node/full regression and live recovery pending. No automatic repair of blocked runs, production promotion or functional validation claims.
