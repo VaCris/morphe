@@ -37,3 +37,8 @@ The bundled QA invokes CRITIC for local linked and declared JavaScript syntax, n
 ## Alpha.8.1 evidence screening
 
 Use source_features to support only bounded literal CSS claims, and inspect plan_source_evidence and review_source_evidence. A present token does not establish layout. CR-007/008/009 are inferred warning candidates: inspect actual button activation, computed text/background contrast, and loaded fonts/fallbacks before asserting a defect or success. Pay attention to inherited foregrounds in nested forms. Do not use color/typography warnings as universal design restrictions. Report a missing browser or external reviewer explicitly; source evidence cannot substitute for them.
+
+
+## Alpha.10.1 execution reliability
+
+Inspect actual file bytes after write/edit. CR-010 blocks high-confidence repeated serialization artifacts in HTML and linked CSS; do not globally replace intentional escape sequences or treat its absence as valid CSS. CR-011 enforces only explicitly declared direct entry links (repeat --require-linked alongside --require). A direct link and Node parse do not establish execution. For a dynamic UI, check first load before any interaction, exact matching of control values and dataset values, each required event and state transition, empty results, and any independence between controls. Keep actual browser evidence separate from planned verification. Do not equate native write tool output or chat claims with persisted content; compare actual files and CHECK status. Kilo suggest and /review are not CORE REVIEW or FINISH.

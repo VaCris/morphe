@@ -83,7 +83,7 @@ def audit(root, entry, required, required_text=(), required_links=()):
     paths = {}
     script_modes = {}
     critic_styles = {}
-    observed_links = set()
+    observed_links = {'css': set(), 'js': set()}
     html = None
     for name in dict.fromkeys([entry, *required]):
         paths[name] = local_file(name, root, name, None, 'missing_deliverable')
@@ -121,13 +121,13 @@ def audit(root, entry, required, required_text=(), required_links=()):
                     resource = asset(a['src'] or '', paths[entry].parent, entry, line)
                     kind = (a.get('type') or '').strip().lower()
                     if tag == 'script' and resource is not None and kind in ('', 'module', 'text/javascript', 'application/javascript', 'text/ecmascript', 'application/ecmascript'):
-                        observed_links.add(resource)
+                        observed_links['js'].add(resource)
                         script_modes.setdefault(resource, set()).add('module' if kind == 'module' else 'commonjs')
                 if tag == 'link' and 'stylesheet' in (a.get('rel') or '').lower().split():
                     css = asset(href, paths[entry].parent, entry, line)
                     if css is not None:
                         styles.add(css)
-                        observed_links.add(css)
+                        observed_links['css'].add(css)
             for css in sorted(styles):
                 content = read(css)
                 if content is None:
@@ -142,7 +142,7 @@ def audit(root, entry, required, required_text=(), required_links=()):
         if path is not None and path.suffix.lower() in ('.js', '.mjs', '.cjs') and path not in script_modes:
             script_modes[path] = {'module' if path.suffix.lower() == '.mjs' else 'commonjs'}
     # Required direct links are a maintainer contract, not a universal JS module rule.
-    links = {name for name in required_links if paths.get(name) is not None and paths[name] in observed_links}
+    links = {name for name in required_links if paths.get(name) is not None and paths[name] in observed_links['css' if Path(name).suffix.lower() == '.css' else 'js']}
     findings.extend(execution_evidence.inspect(root, entry, html or '', critic_styles, required_links, links))
     evidence = critic.inspect(root, entry, html or '', script_modes, critic_styles, required_text)
     findings.extend(evidence['findings'])

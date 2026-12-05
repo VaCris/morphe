@@ -180,6 +180,13 @@ class StaticQATests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn('required_entry_link_missing', self.codes(report))
 
+    def test_wrong_entry_resource_kind_does_not_satisfy_contract(self):
+        self.write('index.html', '<link rel="stylesheet" href="script.js">')
+        self.write('script.js', 'const value = 1;')
+        code, report = self.run_qa('--require', 'script.js', '--require-linked', 'script.js')
+        self.assertEqual(code, 1)
+        self.assertIn('required_entry_link_missing', self.codes(report))
+
 
 if __name__ == '__main__':
     unittest.main()
