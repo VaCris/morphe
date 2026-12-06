@@ -26,3 +26,7 @@ For PULSE alpha.10.1 the six supplied original source hashes were verified again
     MORPHE_CHROMIUM=/path/to/chromium python -m unittest lab.test_functional_browser -v
 
 Seven isolated standard-library unit tests and two optional synthetic browser integration tests passed in the authoring environment. Full repository regression and replay against original local RUN directories are pending. Keep the full baseline protocol and frozen experiments unchanged. Do not pool assisted with first-pass samples.
+
+## Maintainer replay — LAB-F01 (2026-12-06)
+
+The original alpha.10.1 PULSE projects were evaluated without reconstruction on Ubuntu 26.04.1, Python 3.14.4, Playwright 1.61.0 and Chromium Headless Shell 149.0.7827.55. The maintainer reported 195 Python, four gate, 59 native and two optional browser tests passing (260 distinct tests). Both historical runs returned exit 1: control 20 pass / 12 fail / 3 blocked; treatment 27 pass / 2 fail. Control reproduced incorrect initial time labels, off-canvas markers, three broken specific filters and JavaScript exceptions. Treatment reproduced a 980px layout viewport at 390px and 320px mobile widths. All six original source digests and both CORE state digests remained unchanged. This independently reproduces the earlier partial evaluation; neither product is approved. Private traces and paths remain outside Git. No full accessibility, actual HTTP delivery or visual review claim is made.

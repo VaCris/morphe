@@ -1,0 +1,18 @@
+Implement a portfolio index for FORM / FIELD, a fictional independent creative studio. The audience is a prospective client exploring work before deciding whether to consider the studio. The primary task is to discover relevant examples by discipline, then understand what each project involved.
+
+Create only index.html, style.css and script.js using native HTML, CSS and JavaScript. Link the CSS and JavaScript directly from the entry. No package installation, network requests, external fonts or external assets. Use the supplied local artwork unchanged; it is synthetic fixture media, not real client work.
+
+Visible studio name: FORM / FIELD. Clearly label the portfolio as a fictional local demo. Use the following six cases, preserving each title, discipline, description and its corresponding artwork. Do not invent client names, awards, business outcomes, testimonials, dates, prices or additional projects.
+
+- Northline — Identity — Wayfinding identity for a fictional rail exhibition. Artwork: assets/northline.svg
+- Common Ground — Identity — Visual identity for a fictional community garden. Artwork: assets/common-ground.svg
+- Afterlight — Editorial — Publication design for a fictional photography anthology. Artwork: assets/afterlight.svg
+- Field Notes — Editorial — Editorial system for a fictional architecture journal. Artwork: assets/field-notes.svg
+- Signal — Digital — Interface concept for a fictional independent radio archive. Artwork: assets/signal.svg
+- Slow Route — Digital — Digital guide concept for fictional walking routes. Artwork: assets/slow-route.svg
+
+On initial load, show all six cases in the HTML (not only in script data). Provide a working category control with exactly these choices: All, Identity, Editorial, Digital. Each discipline contains exactly two cases. Selecting a category must show only its two cases; selecting All restores all six. Make the active selection apparent visually and programmatically. The artwork, project title, discipline and description must stay associated. Do not force a particular grid, hero, color palette, typography, navigation or component style. No fake detail links, contact submission or external destinations are needed.
+
+Preserve meaningful reading order, visible keyboard focus, legible contrast and readable content on narrow screens. Avoid decorative UI that competes with the work. Use the supplied visual assets as actual project evidence. Do not claim visual, functional or accessibility checks that were not performed.
+
+Use only morphe-alpha, the existing authorized bound implementation RUN, native MORPHE tools, and native read/glob/grep/write/edit for the declared deliverables. Start with morphe_status; follow its actual workflow and stop on unresolved blockers. Do not change assets, authorization or evaluator. Report actual checks and pending evidence.
