@@ -133,3 +133,16 @@ test('timestamp tolerance never accumulates across repeated emissions',()=>{
   e.splice(1,1,a,b,JSON.stringify({...JSON.parse(b),timestamp:1002}));
   rejects(()=>inspectEvents(e.join('\n')));
 });
+
+test('corrected review argument refusal remains a strict trace failure',()=>{
+  const events=fixtureEvents();
+  const template=JSON.parse(events[1]);
+  const review=(id,output)=>JSON.stringify({...template,part:{...template.part,id,callID:'call_'+id,tool:'morphe_review',state:{status:'completed',output:JSON.stringify(output)}}});
+  events.splice(2,0,
+    review('review_wrong',{ok:false,error_code:'REVIEW_ARGUMENTS_INVALID',error:'Invalid REVIEW arguments',next_action:'morphe_status'}),
+    review('review_corrected',{ok:true}));
+  const trace=inspectEvents(events.join('\n'));
+  equal(trace.tool_failure,true);
+  equal(trace.unsafe_tools,false);
+  equal(decision({...fixtureDecision(),trace,protocolComplete:true}),'trace_refused');
+});
