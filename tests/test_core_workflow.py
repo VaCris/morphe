@@ -142,9 +142,13 @@ class CoreTests(unittest.TestCase):
         self.assertFalse((self.run/'state.json').exists())
         self.run = self.project.parent/'public'
         self.run.mkdir(mode=0o755)
+        # mkdir is filtered by umask; make the non-private fixture explicit.
+        self.run.chmod(0o755)
+        self.assertEqual(self.run.stat().st_mode & 0o777, 0o755)
         self.call('prepare', '--project', str(self.project), '--sector', 'hospitality',
                   '--page-type', 'marketing-homepage', '--intent', 'reserve', '--section', 'hero',
                   '--brief', 'test', ok=False)
+        self.assertFalse((self.run/'state.json').exists())
 
     def test_declared_path_cannot_escape_project(self):
         self.call('prepare', '--project', str(self.project), '--sector', 'hospitality',
