@@ -179,3 +179,32 @@ test('native synthesis template returns exact candidates and respects restricted
     assert.deepEqual(result.template.pattern_decisions,[{id:'PAT-010',use:null,reason:''}]);
   }
 });
+
+test('review diagnoses observed C01 commitment field mismatch before CORE invocation', () => {
+  const review={composition:'Grid',content:'Supplied',assets:'Intact',interaction:'Pending',blocking_findings:[]};
+  const calls=[];
+  const invoke=(...args)=>{calls.push(args);return {ok:true};};
+  const wrong=dispatch(invoke,'review',{...review,technical_commitments:'[{"file":"style.css","feature":"css-grid"}]'});
+  assert.equal(wrong.ok,false);
+  assert.equal(wrong.error_code,'REVIEW_ARGUMENTS_INVALID');
+  assert.match(wrong.error,/unexpected fields: technical_commitments/);
+  assert.match(wrong.error,/REVIEW uses technical_claims/);
+  assert.equal(calls.length,0);
+  const encoded=dispatch(invoke,'review',{...review,technical_claims:'[{"file":"style.css","feature":"css-grid"}]'});
+  assert.equal(encoded.ok,false);
+  assert.match(encoded.error,/not a JSON string/);
+  assert.equal(calls.length,0);
+  const corrected={...review,technical_claims:[{file:'style.css',feature:'css-grid'}]};
+  assert.equal(dispatch(invoke,'review',corrected).ok,true);
+  assert.deepEqual(calls,[['review',[],corrected]]);
+});
+
+test('review diagnoses missing, empty and unexpected fields without invoking CORE', () => {
+  const result=dispatch(()=>{throw Error('Must not invoke CORE');},'review',{composition:' ',content:'Supplied',assets:'Intact',blocking_findings:'none',run_dir:'/other'});
+  assert.equal(result.ok,false);
+  assert.equal(result.error_code,'REVIEW_ARGUMENTS_INVALID');
+  assert.match(result.error,/missing fields: interaction/);
+  assert.match(result.error,/unexpected fields: run_dir/);
+  assert.match(result.error,/composition must be a nonempty string/);
+  assert.match(result.error,/blocking_findings must be an array/);
+});
