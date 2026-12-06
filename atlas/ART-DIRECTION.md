@@ -47,3 +47,10 @@ Inspect actual renders at desktop and mobile sizes, not textual promises. Review
 ## Preference scope
 
 A preference for full-bleed image heroes and less filler copy can be a candidate preference for appropriate brand and marketing contexts; it is not a universal rule and must not override the brief, user task or meaningful content. Ask or infer conservatively when the current project differs. Private user-specific preference records belong outside the public checkout and require authorization. This guide contains generalized design hypotheses only.
+
+
+## From observed composition to alternatives (alpha.12 candidate)
+
+Use the evidence included with retrieved patterns to distinguish visible facts from proposed recipes. For a work index, for example, a historical category-index crop can establish visible grouping and media sequence but not the original viewport, actual filter behavior, font metrics or suitability for a small set of individual projects. A category-first index, a direct work sequence and a compact comparison may serve different tasks; do not assume all are appropriate, or invent external references to justify them.
+
+Describe competing directions as relationships between content regions, not aesthetic labels: first focal point, hierarchy and scale, repeated versus featured content, media framing, reading path and narrow-state reorganization. Explain why the selected relationship is appropriate to the actual assets and task, and which evidence is missing. Review the implemented relationship in actual rendered states. This is decision guidance, not a new observation or measured outcome; no new visual reference is claimed by this section.

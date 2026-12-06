@@ -42,3 +42,12 @@ Use source_features to support only bounded literal CSS claims, and inspect plan
 ## Alpha.10.1 execution reliability
 
 Inspect actual file bytes after write/edit. CR-010 blocks high-confidence repeated serialization artifacts in HTML and linked CSS; do not globally replace intentional escape sequences or treat its absence as valid CSS. CR-011 enforces only explicitly declared direct entry links (repeat --require-linked alongside --require). A direct link and Node parse do not establish execution. For a dynamic UI, check first load before any interaction, exact matching of control values and dataset values, each required event and state transition, empty results, and any independence between controls. Keep actual browser evidence separate from planned verification. Do not equate native write tool output or chat claims with persisted content; compare actual files and CHECK status. Kilo suggest and /review are not CORE REVIEW or FINISH.
+
+
+## Alpha.12 design-state and semantic screening
+
+CR-015 warns on literal aria-controls targets of source role=tab elements that are absent from source IDs. It is not a runtime accessibility test; dynamic targets, roles, selected state, focus management and keyboard behavior require inspection. Native buttons with aria-pressed may be more appropriate for filtering a single list. For image-led work, determine whether each image communicates information not already available as text before deciding whether alt="" is appropriate.
+
+CR-016 warns for a limited recognizable size-query syntax in linked CSS when no literal container or container-type declaration occurs in those inspected styles. Inline, imported, dynamic or unrecognized CSS remains outside the test. Presence of a declaration does not prove a suitable ancestor, matching name, non-normal container type or computed behavior. CR-009 excludes unquoted CSS-wide font-family values from named-font warnings. All new findings are advisory; no new source feature contract, automatic repair, or browser approval.
+
+For filtering, selection, navigation and other layout-affecting interactions, compare before/after at the same viewport: content visibility, card and media proportions, alignment, unintended stretching, empty space, focus order, selected state and restored state. A shift may be intentional; do not enforce equal geometry across states universally. Evaluate actual rendered hierarchy and appropriateness to the sector separately from overflow and syntax.
