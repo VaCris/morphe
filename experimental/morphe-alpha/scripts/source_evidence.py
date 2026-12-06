@@ -8,6 +8,7 @@ FEATURES = {
     'media-query': r'@media\b[^{}]*\{',
 }
 VOID = set('area base br col embed hr img input link meta param source track wbr'.split())
+CSS_WIDE = {'inherit', 'initial', 'unset', 'revert', 'revert-layer'}
 SYSTEM_FONTS = set('serif,sans-serif,monospace,cursive,fantasy,system-ui,ui-serif,ui-sans-serif,ui-monospace,ui-rounded,emoji,math,fangsong,arial,georgia,verdana,tahoma,trebuchet ms,times new roman,courier new,helvetica,helvetica neue,segoe ui,calibri,-apple-system,blinkmacsystemfont'.split(','))
 
 
@@ -190,11 +191,38 @@ def inspect(root, entry, html, scripts, styles):
                  f'Button #{ident} has no literal ID reference in inspected scripts.',
                  'Verify activation manually; delegated/class-based handlers may be valid.')
 
+    # Static IDREF screening only: runtime-created targets may be legitimate.
+    ids = {attrs.get('id') for (_, attrs, _), _ in page.nodes if attrs.get('id')}
+    for node, parents in page.nodes:
+        tag, attrs, line = node
+        if attrs.get('role') != 'tab' or any(n[0] == 'template' for n in parents):
+            continue
+        for target in dict.fromkeys((attrs.get('aria-controls') or '').split()):
+            if target not in ids:
+                warn('CR-015', 'tab_target_not_in_source', entry, line,
+                     f'Tab aria-controls references absent source ID {target!r}.',
+                     'Verify target in the rendered DOM for every state; use native filter buttons if no tab panels are needed.')
+
+    # Any literal declaration suppresses this absence warning, but proves no ancestor.
+    masked_styles = [(path, mask_strings(clean(css))) for path, css in sorted(styles.items())]
+    declaration = re.compile(r'(?:^|[;{])\s*container(?:-type)?\s*:', re.I)
+    size_query = re.compile(r'@container\b[^{}]*\(\s*(?:(?:min|max)-)?(?:width|height|inline-size|block-size)\s*(?=[:<>=)])[^{}]*\{', re.I)
+    if not any(declaration.search(css) for _, css in masked_styles):
+        for path, css in masked_styles:
+            match = size_query.search(css)
+            if match:
+                warn('CR-016', 'size_query_container_unverified', str(path.relative_to(root)),
+                     css.count('\n', 0, match.start()) + 1,
+                     'Size query found without a literal container/container-type declaration in inspected linked CSS.',
+                     'Verify a suitable query container in the computed ancestor chain; declarations may be inline, imported or dynamic.')
+
     for selector, body, file, line in rules:
-        family = body.get('font-family','')
+        family = re.sub(r'\s*!important\s*$', '', body.get('font-family',''), flags=re.I).strip()
         ref = re.fullmatch(r'var\((--[\w-]+)\)', family)
         if ref:
-            family = variables.get(ref[1],'')
+            family = variables.get(ref[1],'').strip()
+        if family.lower() in CSS_WIDE:
+            continue
         first = family.split(',')[0].strip('"\' ').lower()
         if first and first not in SYSTEM_FONTS and first not in faces and re.fullmatch(r'[a-z][a-z0-9 -]*', first):
             warn('CR-009', 'font_source_unverified', file, line,
