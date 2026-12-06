@@ -80,4 +80,45 @@ class SynthesisTests(unittest.TestCase):
         self.assertEqual(packet['template']['alternatives'][0], {k: '' for k in s.ALTERNATIVE_FIELDS})
         self.assertNotIn('direction_guidance', packet['template'])
 
+    def test_context_retains_text_only_reference_without_inventing_pattern(self):
+        source = {'reference_id': 'REF-020', 'source_url': 'https://example.invalid/corporate',
+                  'reference_kind': 'public-page',
+                  'text_observation': {'id': 'REF-020', 'evidence': 'text_extract',
+                                       'observation': 'Service information precedes contact',
+                                       'limits': 'No visual inspection'},
+                  'visual_observations': [], 'missing_viewports': ['wide', 'narrow']}
+        state = {'brief': 'Synthetic', 'files': ['index.html'], 'required_text': [],
+                 'candidates': [], 'packet': {'context': {'query': {}, 'status': 'matches_found',
+                 'sources': [source], 'limits': ['Exact context only']},
+                 'patterns': {'hero': {'patterns': []}}}}
+        packet = s.template(state)
+        self.assertEqual(packet['reference_context']['sources'], [
+            {**source, 'visual_ids_in_candidates': []}])
+        self.assertEqual(packet['reference_context']['limits'], ['Exact context only'])
+        self.assertEqual(packet['candidate_ids'], [])
+        self.assertEqual(packet['sections_without_matches'], ['hero'])
+        self.assertEqual(packet['template']['pattern_decisions'], {})
+
+    def test_context_preserves_unpatterned_visual_provenance_without_duplication(self):
+        covered = {'id': 'VIS-001', 'evidence': 'screenshot', 'viewport': 'wide'}
+        preview = {'id': 'VIS-002', 'evidence': 'screenshot_preview', 'viewport': 'unknown',
+                   'capture_source_url': 'https://example.invalid/preview',
+                   'observation': 'Visible hierarchy', 'limits': 'Viewport unknown'}
+        source = {'reference_id': 'REF-001', 'source_url': 'https://example.invalid/work',
+                  'reference_kind': 'public-page', 'text_observation': None,
+                  'visual_observations': [covered, preview], 'missing_viewports': ['narrow']}
+        context = {'status': 'matches_found', 'sources': [source]}
+        original = copy.deepcopy(context)
+        result = s.reference_context(context, [{'evidence': [covered]}])
+        self.assertEqual(result['sources'][0]['visual_ids_in_candidates'], ['VIS-001'])
+        self.assertEqual(result['sources'][0]['visual_observations'], [preview])
+        self.assertIsNone(result['sources'][0]['text_observation'])
+        self.assertEqual(result['sources'][0]['missing_viewports'], ['narrow'])
+        self.assertEqual(context, original)
+
+    def test_context_no_matches_does_not_fabricate_evidence(self):
+        self.assertEqual(s.reference_context({'status': 'no_matches', 'sources': []}, []),
+                         {'status': 'no_matches', 'sources': [], 'limits': []})
+
+
 if __name__ == '__main__': unittest.main()
