@@ -82,7 +82,20 @@ export function dispatch(invoke, action, args) {
     return invoke('plan',[],{...args,pattern_decisions:Object.fromEntries(decisions)});
   }
   if (action === 'review') {
-    if (!withOptionalEvidence(args,[...REVIEW,'blocking_findings'],'technical_claims') || !REVIEW.every(k=>nonempty(args[k])) || !Array.isArray(args.blocking_findings) || !args.blocking_findings.every(nonempty)) return errorResult('Complete review fields and report actual blocking findings');
+    const required = [...REVIEW,'blocking_findings'];
+    if (!args || typeof args !== 'object' || Array.isArray(args)) return errorResult('REVIEW requires an argument object');
+    const missing = required.filter(key=>!Object.hasOwn(args,key));
+    const unexpected = Object.keys(args).filter(key=>![...required,'technical_claims'].includes(key));
+    const issues = [];
+    if (missing.length) issues.push('missing fields: '+missing.join(', '));
+    if (unexpected.length) issues.push('unexpected fields: '+unexpected.join(', '));
+    if (unexpected.includes('technical_commitments')) issues.push('technical_commitments is for PLAN/SYNTHESIS; REVIEW uses technical_claims');
+    for (const key of REVIEW) if (Object.hasOwn(args,key) && !nonempty(args[key])) issues.push(key+' must be a nonempty string');
+    if (Object.hasOwn(args,'blocking_findings') && (!Array.isArray(args.blocking_findings) || !args.blocking_findings.every(nonempty))) issues.push('blocking_findings must be an array of nonempty strings (or [] if none)');
+    if (Object.hasOwn(args,'technical_claims') && args.technical_claims !== undefined && (!Array.isArray(args.technical_claims) || !args.technical_claims.every(item=>exact(item,['file','feature']) && nonempty(item.file) && FEATURES.includes(item.feature)))) issues.push('technical_claims must be an array of {file, feature} objects using observed source_features, not a JSON string');
+    if (issues.length) return {...errorResult('Invalid REVIEW arguments: '+issues.join('; ')),error_code:'REVIEW_ARGUMENTS_INVALID'};
+    // Keep the shared exact-shape guard; do not coerce or rename untrusted inputs.
+    if (!withOptionalEvidence(args,required,'technical_claims')) return errorResult('Invalid REVIEW argument shape');
     return invoke('review',[],args);
   }
   return errorResult('Unsupported native operation');
@@ -118,7 +131,7 @@ export function createTools(tool, invoke) {
     morphe_plan_template:define('plan_template','Get exact candidate IDs and blank plan fields; fill with real decisions before writing.'),
     morphe_plan:define('plan','Call morphe_plan_template first. Submit concrete plan before write/edit. Decide every exact candidate, including rejected ones; optional technical commitments name declared CSS files and supported source features.',{...fields(PLAN),technical_commitments:evidence(),pattern_decisions:s.array(s.object({id:s.string(),use:s.boolean(),reason:s.string()}))}),
     morphe_check:define('check','Run actual static QA and fingerprint declared files; repair blockers before review.'),
-    morphe_review:define('review','Review actual source against brief and plan. Technical claims must use observed source_features from CHECK. Report unverified claims as pending; never claim browser checks.',{...fields(REVIEW),technical_claims:evidence(),blocking_findings:s.array(s.string())}),
+    morphe_review:define('review','Review actual source against brief and plan. For optional technical_claims, pass an actual array of {file, feature} objects using observed source_features from CHECK, or omit it. Do not pass technical_commitments or a JSON-encoded string. blocking_findings is an array (empty if none). Report unverified claims as pending; never claim browser checks.',{...fields(REVIEW),technical_claims:evidence(),blocking_findings:s.array(s.string())}),
     morphe_finish:define('finish','Verify fresh check and review; candidate pending external review is not production approval.'),
   };
 }
