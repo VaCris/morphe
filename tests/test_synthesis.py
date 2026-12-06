@@ -121,4 +121,40 @@ class SynthesisTests(unittest.TestCase):
                          {'status': 'no_matches', 'sources': [], 'limits': []})
 
 
+
+    def test_protected_inputs_bounded_inventory_has_no_inferred_metadata(self):
+        state = {'protect': ['assets'], 'protected_baseline': {
+            'assets': 'directory', 'assets/missing.svg': None,
+            **{f'assets/{n:02}.svg': 'digest' for n in range(30)}
+        }}
+        original = copy.deepcopy(state)
+        result = s.protected_inputs(state)
+        self.assertEqual(result['declared_roots'], ['assets'])
+        self.assertEqual(result['file_count'], 30)
+        self.assertEqual(result['sample_paths'], [f'assets/{n:02}.svg' for n in range(24)])
+        self.assertEqual(result['omitted_count'], 6)
+        self.assertIn('dimensions', result['limits'])
+        self.assertNotIn('aspect_ratio', result)
+        self.assertEqual(state, original)
+
+    def test_composition_guidance_preserves_existing_submission_and_no_match(self):
+        state = {'brief': 'Synthetic task', 'files': ['index.html'], 'required_text': [],
+                 'candidates': [], 'packet': {'context': {'query': {}},
+                 'patterns': {'table': {'patterns': []}}}}
+        packet = s.template(state)
+        self.assertEqual(packet['protected_inputs']['file_count'], 0)
+        self.assertEqual(packet['protected_inputs']['sample_paths'], [])
+        guidance = packet['composition_guidance']
+        for key in ('before_synthesis', 'alternatives.layout', 'selection_reason',
+                    'blueprint.layout', 'blueprint.media', 'blueprint.typography',
+                    'blueprint.responsive', 'blueprint.initial_state', 'blueprint.verification'):
+            self.assertTrue(guidance[key])
+        self.assertIn('observed intrinsic proportions or unknown', guidance['blueprint.media'])
+        self.assertIn('result count', guidance['blueprint.layout'])
+        self.assertIn('matched wide/narrow', guidance['blueprint.verification'])
+        self.assertEqual(set(packet['template']), set(sample()))
+        self.assertEqual(packet['template']['blueprint'], {k: '' for k in s.BLUEPRINT_FIELDS})
+        self.assertEqual(packet['template']['pattern_decisions'], {})
+        self.assertEqual(packet['sections_without_matches'], ['table'])
+
 if __name__ == '__main__': unittest.main()
