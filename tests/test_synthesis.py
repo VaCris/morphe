@@ -59,4 +59,25 @@ class SynthesisTests(unittest.TestCase):
         self.assertEqual(packet['template']['blueprint']['initial_state'], '')
         self.assertEqual(packet['context'], {'sector':'test'})
 
+    def test_template_preserves_observation_provenance_without_changing_submission(self):
+        pattern = {key: 'proposal' for key in ('id', 'section', 'purpose', 'wide', 'narrow', 'limits')}
+        pattern.update(id='PAT-008', section='gallery', implementation=['Candidate geometry'],
+                       contraindications=['Small catalog'], checks=['Inspect narrow layout'],
+                       missing_viewports=['wide', 'narrow'],
+                       evidence=[{'id': 'VIS-008', 'source_url': 'https://example.invalid/work',
+                                  'capture_source_url': 'https://example.invalid/crop',
+                                  'evidence': 'screenshot_preview', 'viewport': 'unknown',
+                                  'observation': 'Repeated visual groups', 'limits': 'No live test'}])
+        state = {'brief': 'Synthetic', 'files': ['index.html'], 'required_text': [],
+                 'candidates': ['PAT-008'], 'packet': {'context': {'query': {}},
+                 'patterns': {'gallery': {'patterns': [pattern]}}}}
+        packet = s.template(state)
+        self.assertEqual(packet['candidates'][0]['evidence'], pattern['evidence'])
+        self.assertEqual(packet['candidates'][0]['implementation'], pattern['implementation'])
+        self.assertEqual(packet['candidates'][0]['missing_viewports'], ['wide', 'narrow'])
+        self.assertTrue(packet['direction_guidance'])
+        self.assertEqual(set(packet['template']), set(sample()))
+        self.assertEqual(packet['template']['alternatives'][0], {k: '' for k in s.ALTERNATIVE_FIELDS})
+        self.assertNotIn('direction_guidance', packet['template'])
+
 if __name__ == '__main__': unittest.main()
