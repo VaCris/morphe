@@ -258,8 +258,13 @@ def evaluate(data, contract=None, executable=None, capture=None):
                         if index:
                             item = button(page, name)
                             # Direct focus tests activation, not complete Tab navigation.
-                            item.focus(timeout=3000)
-                            item.press('Enter' if index % 2 else 'Space', timeout=3000)
+                            reachable = item.count() == 1 and item.is_visible()
+                            checks.add(prefix + '.control_present', reachable, name)
+                            if reachable:
+                                item.focus(timeout=3000)
+                                focused = item.evaluate('el => el === document.activeElement')
+                                checks.add(prefix + '.focus', focused, name)
+                                item.press('Enter' if index % 2 else 'Space', timeout=3000)
                         if contract is not None:
                             filter_state(page, contract, name, checks, prefix)
                         observed = geometry(page, width, checks, prefix)
@@ -285,6 +290,7 @@ def evaluate(data, contract=None, executable=None, capture=None):
                         ['complete keyboard traversal and visible focus']),
                     'limits': ['Clipping candidates require inspection; internal scrolling is not failure.',
                                'Only visible IMG load state and a bounded DOM geometry scan are measured.',
+                               'Only intercepted requests are counted; CSP can prevent requests before interception.',
                                'Trusted synthetic code only; offline routing and CSP are not an OS sandbox.']}
         finally:
             browser.close()
@@ -300,6 +306,7 @@ def main():
     parser.add_argument('--trusted-local', action='store_true')
     args = parser.parse_args()
     report = {'schema': 'LENS-v1', 'completion_allowed': False}
+    output_ready = False
     try:
         require(args.trusted_local, 'Explicit authorization for reviewed synthetic local code required')
         directory(args.output, private=True)
@@ -307,6 +314,7 @@ def main():
         separate(args.output, args.run)
         separate(args.output, Path(__file__).resolve().parents[1])
         require(not any(args.output.iterdir()), 'Evidence directory must be empty')
+        output_ready = True
         contract = None
         if args.contract:
             raw = read_regular(args.contract, limit=65536)
@@ -318,11 +326,15 @@ def main():
         _, after = snapshot(args.project, args.run)
         require(before == after, 'Source or CORE state changed during evaluation')
         report['integrity_unchanged'] = True
-        with (args.output / 'report.json').open('x', encoding='utf-8') as handle:
-            json.dump(report, handle, indent=2, ensure_ascii=True)
-            handle.write('\n')
     except Exception as exc:
         report.update(outcome='blocked', error=str(exc), completion_allowed=False)
+    if output_ready:
+        try:
+            with (args.output / 'report.json').open('x', encoding='utf-8') as handle:
+                json.dump(report, handle, indent=2, ensure_ascii=True)
+                handle.write('\n')
+        except OSError as exc:
+            report.update(outcome='blocked', error=str(exc))
     print(json.dumps(report, indent=2, ensure_ascii=True))
     return {'pass': 0, 'fail': 1, 'blocked': 2}[report['outcome']]
 
