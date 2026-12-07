@@ -1,6 +1,10 @@
 """Offline repair comparison tests using synthetic recorded observations."""
 import copy
+import json
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 from lab import repair
 
 
@@ -82,3 +86,43 @@ class RepairTests(unittest.TestCase):
                     candidate['measurements'][0]['geometry']['scanned'] = 19
                 with self.assertRaises(ValueError):
                     repair.comparison(self.before, candidate, ['script.js'])
+
+
+    def test_clone_copies_only_verified_bundle(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            project, run, target = (root / n for n in ('project', 'run', 'target'))
+            for path in (project, run, target):
+                path.mkdir(mode=0o700)
+            contract = root / 'contract.json'
+            contract.write_text(json.dumps({'initial': 'All', 'states': {'All': ['A'], 'Other': []}}))
+            baseline = copy.deepcopy(self.before)
+            baseline['contract_sha256'] = repair.digest(contract.read_bytes())
+            report = root / 'report.json'
+            report.write_text(json.dumps(baseline))
+            files = {name: name.encode() for name in repair.lens.FILES}
+            files['assets/work.svg'] = b'<svg/>'
+            with patch('lab.repair.lens.snapshot', return_value=(files, baseline['integrity'])):
+                result = repair.clone(project, run, report, contract, target)
+            self.assertTrue(result['original_unchanged'])
+            self.assertFalse(result['completion_allowed'])
+            self.assertEqual({p.relative_to(target).as_posix() for p in target.rglob('*') if p.is_file()}, set(files))
+            for name, value in files.items():
+                self.assertEqual((target / name).read_bytes(), value)
+
+    def test_clone_refuses_stale_evidence_before_copy(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            project, run, target = (root / n for n in ('project', 'run', 'target'))
+            for path in (project, run, target):
+                path.mkdir(mode=0o700)
+            contract = root / 'contract.json'
+            contract.write_text(json.dumps({'initial': 'All', 'states': {'All': ['A'], 'Other': []}}))
+            baseline = copy.deepcopy(self.before)
+            baseline['contract_sha256'] = repair.digest(contract.read_bytes())
+            report = root / 'report.json'
+            report.write_text(json.dumps(baseline))
+            with patch('lab.repair.lens.snapshot', return_value=({}, {})):
+                with self.assertRaisesRegex(ValueError, 'stale'):
+                    repair.clone(project, run, report, contract, target)
+            self.assertEqual(list(target.iterdir()), [])
