@@ -119,6 +119,8 @@ def verify(project, run, before_path, after_path, allowed, zero_clipping):
     after, after_hash = load_report(after_path)
     _, integrity = lens.snapshot(project, run)
     require(integrity == after['integrity'], 'Candidate report is stale or belongs to another RUN')
+    require(integrity['core_state'] == 'candidate_pending_external_review',
+            'Candidate must complete its own CORE protocol')
     state = json.loads(read_regular(run / 'state.json'))
     require(state['baseline'] == before['integrity']['files']
             and state['protected_baseline'] == before['integrity']['protected'],
