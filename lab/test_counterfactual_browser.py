@@ -1,5 +1,6 @@
 """Opt-in counterfactual rendered tests using trusted synthetic fixtures."""
 import os
+import json
 import unittest
 from lab import counterfactual as cf, lens
 from lab.test_lens_browser import CONTRACT, fixture
@@ -12,6 +13,8 @@ class CounterfactualBrowserTests(unittest.TestCase):
     def test_margin_intervention_and_negative_control(self):
         data = fixture('figure{margin:1em 40px;overflow:hidden}')
         baseline = self.evaluate(data)
+        recorded = json.loads(json.dumps(baseline))
+        self.assertEqual(cf.baseline_mismatches(recorded, baseline), [])
         negative = self.evaluate(cf.bundle_variant(data, {
             'selector': 'figure', 'property': 'overflow', 'value': 'visible'}))
         positive = self.evaluate(cf.bundle_variant(data, {
