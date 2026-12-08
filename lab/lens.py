@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 from core import binding
+from lab import lens_diagnosis
 from lab.functional import FILES, Checks, digest, read_regular, require
 
 ORIGIN = 'http://morphe.invalid/'
@@ -218,7 +219,7 @@ def filter_state(page, contract, name, checks, prefix):
     checks.equal(prefix + '.items', counts, expected)
 
 
-def evaluate(data, contract=None, executable=None, capture=None):
+def evaluate(data, contract=None, executable=None, capture=None, diagnosis=False):
     from playwright.sync_api import sync_playwright
     checks = Checks()
     measurements, screenshots, errors, denied = [], [], [], []
@@ -270,6 +271,9 @@ def evaluate(data, contract=None, executable=None, capture=None):
                         observed = geometry(page, width, checks, prefix)
                         measurements.append({'viewport': [width, height], 'state': name,
                                              'geometry': observed})
+                        if diagnosis:
+                            measurements[-1]['diagnosis'] = lens_diagnosis.collect(
+                                page, width, observed, checks.items, prefix)
                         if capture is not None:
                             image = page.screenshot(animations='disabled', timeout=5000)
                             filename = f'{width}x{height}-{index}.png'
@@ -303,6 +307,7 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--contract', type=Path)
     parser.add_argument('--chromium')
+    parser.add_argument('--diagnosis', action='store_true', help='Collect optional bounded diagnostic observations')
     parser.add_argument('--trusted-local', action='store_true')
     args = parser.parse_args()
     report = {'schema': 'LENS-v1', 'completion_allowed': False}
@@ -322,7 +327,7 @@ def main():
             report['contract_sha256'] = digest(raw)
         data, before = snapshot(args.project, args.run)
         report['integrity'] = before
-        report.update(evaluate(data, contract, args.chromium, args.output))
+        report.update(evaluate(data, contract, args.chromium, args.output, args.diagnosis))
         _, after = snapshot(args.project, args.run)
         require(before == after, 'Source or CORE state changed during evaluation')
         report['integrity_unchanged'] = True
