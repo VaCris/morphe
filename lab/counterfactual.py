@@ -53,8 +53,27 @@ def images(g):
             for i in g['images']]
 
 
+def runtime_equal(left, right):
+    """Compare JSON representation exactly, including viewport order and dimensions."""
+    return json.dumps(left, sort_keys=True, allow_nan=False) == json.dumps(
+        right, sort_keys=True, allow_nan=False)
+
+
+def baseline_mismatches(reference, observations):
+    """Ignore only runtime tuple/list representation, never measurement changes."""
+    mismatches = []
+    if not runtime_equal(reference['runtime'], observations['runtime']):
+        mismatches.append('runtime')
+    if reference['checks'] != observations['checks']:
+        mismatches.append('checks')
+    if [(m['viewport'], m['state'], m['geometry']) for m in reference['measurements']] != [
+            (m['viewport'], m['state'], m['geometry']) for m in observations['measurements']]:
+        mismatches.append('geometry')
+    return mismatches
+
+
 def compare_observations(before, after, goal):
-    require(before['runtime'] == after['runtime'], 'Runtime mismatch')
+    require(runtime_equal(before['runtime'], after['runtime']), 'Runtime mismatch')
     b, a = before['measurements'], after['measurements']
     require(bool(b) and [(m['viewport'], m['state']) for m in b] ==
             [(m['viewport'], m['state']) for m in a], 'Measured states differ')
@@ -129,11 +148,10 @@ def main():
                 json.dump(record, handle, indent=2, ensure_ascii=True)
                 handle.write('\n')
             if v is None:
-                require(observations['runtime'] == reference['runtime']
-                        and observations['checks'] == reference['checks']
-                        and [(m['viewport'], m['state'], m['geometry']) for m in observations['measurements']] ==
-                        [(m['viewport'], m['state'], m['geometry']) for m in reference['measurements']],
-                        'Baseline replay differs from recorded evidence')
+                mismatches = baseline_mismatches(reference, observations)
+                result['baseline_mismatches'] = mismatches
+                require(not mismatches, 'Baseline replay differs from recorded evidence: '
+                        + ', '.join(mismatches))
                 baseline = observations
                 result['baseline_reproduced'] = True
             else:
