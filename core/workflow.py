@@ -22,6 +22,16 @@ PLAN = ('direction', 'layout', 'media', 'typography', 'components', 'responsive'
 REVIEW = ('composition', 'content', 'assets', 'interaction')
 GUIDES = ('DESIGN-CONTRACT.md', 'DESIGN-SYSTEM.md', 'VISUAL-QA.md')
 VERSION = 6
+CONTRACT_VERSION = 7
+
+
+def contract_module():
+    # SC01 is deliberately checkout-only. The installed v6 skill cannot open v7.
+    require(INSTALLED_PROJECT is None, 'SC01 is maintainer checkout only')
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from lab import contract_review
+    return contract_review
 
 
 def require(condition, message):
@@ -128,6 +138,12 @@ def prepare(args, directory):
              'baseline': before, 'protected_baseline': guard, 'candidates': candidates,
              'packet': {'context': context, 'patterns': patterns, 'guides': guides},
              'history': [], 'synthesis_required': args.synthesis, 'synthesis': None, 'plan': None, 'checked': None, 'qa': None, 'review': None, 'blockers': []}
+    if args.contract_floor is not None:
+        require(args.bind and args.synthesis and args.mode == 'implementation',
+                'SC01 requires --bind --synthesis --mode implementation')
+        cr = contract_module()
+        state['version'] = CONTRACT_VERSION
+        cr.initialize(state, directory, cr.load_floor(args.contract_floor))
     transition(state, 'prepared')
     save(directory, state)
     return {**report(state), 'packet': state['packet'], 'brief': args.brief, 'candidate_ids': candidates}
@@ -171,10 +187,20 @@ def plan(state):
     transition(state, 'planned')
 
 
-def synthesize(state):
+def synthesize(state, directory=None):
     require(state['synthesis_required'], 'SYNTHESIS not enabled by maintainer for this run')
     preplan(state)
-    data = read_object(('alternatives', 'selected', 'selection_reason', 'blueprint', 'pattern_decisions', 'technical_commitments'))
+    keys = ('alternatives', 'selected', 'selection_reason', 'blueprint', 'pattern_decisions', 'technical_commitments')
+    if state['version'] == CONTRACT_VERSION:
+        cr = contract_module()
+        data = read_object((*keys, 'contract', 'selectors'))
+        contract, selectors = data.pop('contract'), data.pop('selectors')
+        proposed = synthesis.validate(data, state['candidates'])
+        source_contract.validate(proposed['technical_commitments'], state['files'])
+        cr.propose(state, directory, data, proposed, contract, selectors)
+        transition(state, cr.PENDING)
+        return
+    data = read_object(keys)
     proposed = synthesis.validate(data, state['candidates'])
     source_contract.validate(proposed['technical_commitments'], state['files'])
     state['synthesis'] = data
@@ -277,6 +303,7 @@ def main():
     start.add_argument('--bind', action='store_true', help='Maintainer: bind this project to the prepared run')
     start.add_argument('--mode', choices=policy.MODES, default='implementation', help='Maintainer-selected capability policy; restricted modes require --bind')
     start.add_argument('--synthesis', action='store_true', help='Require structured synthesis before PLAN; experimental opt-in')
+    start.add_argument('--contract-floor', type=Path, help='SC01 maintainer-only task floor (checkout-only v7)')
     start.add_argument('--compact', action='store_true', help='Return summary, not the entire packet')
     for name in ('sector', 'page-type', 'intent', 'brief'):
         start.add_argument('--' + name, required=True)
@@ -289,9 +316,11 @@ def main():
     for name in ('plan', 'synthesize', 'check', 'review', 'finish', 'status'):
         commands.add_parser(name)
     packet = commands.add_parser('packet')
-    packet.add_argument('--part', required=True, choices=('context', 'patterns', 'guides', 'synthesis-template', 'blueprint'))
+    packet.add_argument('--part', required=True, choices=('context', 'patterns', 'guides', 'synthesis-template', 'blueprint', 'contract-review'))
     packet.add_argument('--section', choices=SECTIONS)
     packet.add_argument('--guide', choices=GUIDES)
+    approval = commands.add_parser('contract-approve', help='Maintainer-only SC01 approval')
+    approval.add_argument('--digest', required=True)
     authorize = commands.add_parser('authorize-write')
     authorize.add_argument('--path', required=True)
     args = parser.parse_args()
@@ -328,20 +357,48 @@ def main():
             else:
                 require(path.is_file() and not path.is_symlink() and path.stat().st_mode & 0o077 == 0, 'Private run state is missing')
                 state = json.loads(path.read_text(encoding='utf-8'))
-                require(state['version'] == VERSION, 'Unsupported protocol version; preserve the old run and prepare a new project/run')
+                require(state['version'] == VERSION or (state['version'] == CONTRACT_VERSION and INSTALLED_PROJECT is None), 'Unsupported protocol version; preserve the old run and prepare a new project/run')
                 project = Path(state['project'])
                 require(project.is_dir() and project.resolve() == project, 'Project moved or no longer exists')
                 require(INSTALLED_PROJECT is None or INSTALLED_PROJECT == project, 'Installed CORE belongs to another project')
                 require(binding.resolve(project, directory) == directory, 'Use authorized run')
-                policy.authorize(state.get('capability_mode'), args.command)
+                is_contract = state['version'] == CONTRACT_VERSION
+                if is_contract:
+                    cr = contract_module()
+                    require(binding.lookup(project) == directory, 'SC01 requires exact authorized binding')
+                    require(state['contract_review']['prepared_digest'] == cr.digest(cr.prepared_identity(state,directory)), 'SC01: prepared identity changed')
+                    if state['state'] == 'prepared':
+                        require(args.command in ('status','packet','synthesize'), 'SC01: synthesize before approval or writes')
+                        require(state['plan'] is None and state['synthesis'] is None and state['contract_review']['proposal'] is None and state['contract_review']['approval'] is None, 'SC01: inconsistent prepared state')
+                    elif state['state'] == cr.PENDING:
+                        cr.proposal_view(state,directory)
+                        require(args.command in ('status','packet','contract-approve'), 'SC01: contract review pending; maintainer must approve before implementation')
+                    else:
+                        require(state['state'] in ('planned','checked','repair_required','reviewed','candidate_pending_external_review'), 'SC01: unsupported state')
+                        cr.assert_approved(state,directory)
+                        require(args.command not in ('synthesize','plan','contract-approve'), 'SC01: contract already approved; cannot replace it')
+                else:
+                    require(args.command != 'contract-approve', 'SC01 is not enabled for this run')
+                policy.authorize(state.get('capability_mode'), 'synthesize' if args.command=='contract-approve' else args.command)
                 if state['capability_mode'] != 'implementation':
                     require(binding.lookup(project) == directory, 'Restricted mode requires its authorized bound run')
                 ok = True
                 if args.command == 'packet':
                     require(args.section is None or args.part == 'patterns', '--section requires patterns')
                     require(args.guide is None or args.part == 'guides', '--guide requires guides')
-                    if args.part == 'synthesis-template':
+                    if args.part == 'contract-review':
+                        require(is_contract, 'SC01 is not enabled for this run')
+                        if state['state'] == cr.PENDING:
+                            data = cr.proposal_view(state,directory)
+                        elif state['state'] == 'prepared':
+                            data = {'task_floor':state['contract_review']['floor'], 'completion_allowed':False, 'write_authorized':False}
+                        else:
+                            data = {'manifest':cr.manifest(state,directory),'approval':state['contract_review']['approval'], 'completion_allowed':False,'write_authorized':False}
+                    elif args.part == 'synthesis-template':
                         data = synthesis.template(state)
+                        if is_contract:
+                            data['contract_task_floor'] = state['contract_review']['floor']
+                            data['contract_review_required'] = True
                     elif args.part == 'blueprint':
                         require(state['synthesis'] is not None, 'No registered synthesis blueprint')
                         data = state['synthesis']
@@ -372,13 +429,30 @@ def main():
                 else:
                     if args.command == 'check':
                         ok = check(state)
+                    elif args.command == 'contract-approve':
+                        projected = synthesis.validate(state['synthesis'],state['candidates'])
+                        source_contract.validate(projected['technical_commitments'],state['files'])
+                        cr.approve(state,directory,args.digest,current(state),projected)
+                        transition(state,'planned')
+                    elif args.command == 'synthesize':
+                        synthesize(state,directory)
                     else:
-                        {'plan': plan, 'synthesize': synthesize, 'review': review, 'finish': finish}[args.command](state)
+                        {'plan': plan, 'review': review, 'finish': finish}[args.command](state)
                     save(directory, state)
                     result = report(state)
             mode = args.mode if args.command == 'prepare' else state['capability_mode']
             result['capability_mode'] = mode
             result['allowed_operations'] = list(policy.allowed(mode))
+            state_version = (CONTRACT_VERSION if args.contract_floor is not None else VERSION) if args.command=='prepare' else state['version']
+            if state_version == CONTRACT_VERSION:
+                result['contract_review_required'] = True
+                if result.get('state') == 'prepared':
+                    result['allowed_operations'] = ['status','packet','synthesize']
+                elif result.get('state') == 'synthesized_pending_contract_review':
+                    result['allowed_operations'] = ['status','packet']
+                else:
+                    result['allowed_operations'] = [x for x in result['allowed_operations'] if x not in ('plan','synthesize')]
+                result['protocol_version'] = CONTRACT_VERSION
             result['run_dir'] = str(directory)
             result['bound'] = binding.lookup(project) == directory
             if args.command not in ('prepare', 'packet', 'authorize-write'):

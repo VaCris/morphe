@@ -50,20 +50,28 @@ def asset_path(project, name):
     return result
 
 
-def snapshot(project, run):
+def snapshot(project, run, *, approved_contract_digest=None):
     directory(project)
     directory(run, private=True)
     separate(project, run)
     require(binding.lookup(project) == run, 'Exact authorized RUN required')
     raw = read_regular(run / 'state.json')
     state = json.loads(raw)
-    require(state.get('version') == 6 and state.get('project') == str(project)
+    expected_version = 6 if approved_contract_digest is None else 7
+    require(state.get('version') == expected_version and state.get('project') == str(project)
             and state.get('entry') == 'index.html', 'Unsupported CORE state or entry')
     require(state.get('capability_mode') == 'implementation'
             and state.get('state') in ('checked', 'reviewed', 'candidate_pending_external_review')
             and state.get('blockers') == []
             and (state.get('qa') or {}).get('status') == 'no_static_errors',
             'Checked implementation without blockers required')
+    if expected_version == 7:
+        from lab import contract_review
+        contract_review.assert_approved(state, run)
+        require(state['contract_review']['approval']['digest'] == approved_contract_digest,
+                'Approved contract digest mismatch')
+        require(not (state.get('review') or {}).get('blocking_findings'),
+                'Unresolved review findings')
     require(set(state.get('files', [])) == set(FILES), 'Exactly three declared files required')
     data = {name: read_regular(project / name) for name in FILES}
     files = {name: digest(value) for name, value in data.items()}
@@ -100,8 +108,11 @@ def snapshot(project, run):
     require(state.get('checked') == {'files': files, 'protected': protected}
             and state.get('protected_baseline') == protected,
             'Source or protected inputs differ from checked fingerprints')
-    return data, {'state_sha256': digest(raw), 'files': files, 'protected': protected,
-                  'core_state': state['state']}
+    integrity = {'state_sha256': digest(raw), 'files': files, 'protected': protected,
+                 'core_state': state['state']}
+    if expected_version == 7:
+        integrity.update(protocol_version=7, approval_digest=approved_contract_digest)
+    return data, integrity
 
 
 def filter_contract(raw):
