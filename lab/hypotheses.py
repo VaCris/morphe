@@ -40,6 +40,22 @@ def crosses(child, parent):
 
 def propose(report, confirmed_clipping=False):
     repair.require_repair_baseline(report, confirmed_clipping)
+    return _propose(report, confirmed_clipping)
+
+
+def propose_experimental_geometry(observations):
+    """Use measured in-memory geometry, not a synthetic official CORE report."""
+    from lab import progress
+    failures = progress.validate_observations(observations)
+    require(bool(failures) and all(k.endswith(progress.GEOMETRIC) for k in failures),
+            'Experimental proposals require failed geometry checks only')
+    require(not observations['denied_requests'] and all(
+        m['geometry']['clipping_count'] == m['geometry']['broken_images'] == 0
+        for m in observations['measurements']), 'Experimental baseline requires separate review')
+    return _propose(observations, False)
+
+
+def _propose(report, confirmed_clipping):
     failures = [c['id'] for c in report['checks'] if c['status'] != 'pass']
     goal = 'confirmed_clipping' if confirmed_clipping else 'failed_checks'
     result = {'schema': SCHEMA, 'completion_allowed': False, 'goal': goal,
@@ -48,7 +64,6 @@ def propose(report, confirmed_clipping=False):
                          'Simple observed selectors can match additional elements.',
                          'At most four distinct interventions; bounded diagnostic samples may omit causes.',
                          'Counterfactual evaluation and independent review remain required.']}
-    # Current CSS experiments require all measured checks to pass after intervention.
     # Never present a CSS-only hypothesis as sufficient for semantic/functional faults.
     if any(not k.endswith(('.viewport', '.overflow')) for k in failures):
         result['reason'] = 'unsupported_failed_checks'
