@@ -48,3 +48,8 @@ screenshot_preview is a separate evidence kind for inspected indexed image crops
 Additional controlled values: product-comparison (image_role), comparison-grid, data-panels and data-table (layout_rhythm), browse-and-compare, evaluate-work and evaluate-product (task_priority), unknown (viewport). These describe the inspected content rather than prescribed styles. A screenshot crop can show a three-column field or table without proving its viewport or responsive rules. Both wide/narrow adaptation fields of new candidates are proposals; narrow is not observed.
 
 For operational sections, none is a legitimate opening_pattern: the data or task is the opening. CTA prominence not-visible means no primary marketing action was visible in the preview, not that the actual interface lacks actions. No universal density preference or measured accessibility is inferred.
+
+
+## S01 — service evaluation
+
+The new `task_priority=evaluate-services` tag identifies a marketing-page visitor evaluating a service offer, distinct from evaluating a software product or completing a task. VIS-012–017 are six inspected post-rejection opening screenshots with known raster dimensions, capture context and private archive/image SHA-256 in limits. The six continuation screenshots support a separate narrative review in SECTOR-RESEARCH.md; they are not six additional opening records. A visible header inquiry action is classified as opening; a menu icon alone does not establish that action's visibility or reachability. Qualitative labels are not measured UX outcomes. Netguru is cataloged separately as digital-commerce-services, not a general consulting peer. Exact matching and candidate-only status remain in force.
