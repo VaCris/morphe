@@ -1,5 +1,6 @@
 """Offline tests for bounded intervention and confirmed-clipping repair policy."""
 import copy
+import json
 import unittest
 from lab import counterfactual as cf, repair
 from test_repair import evidence
@@ -83,3 +84,35 @@ class CounterfactualTests(unittest.TestCase):
         unchanged_clips['measurements'][0]['geometry']['clipping_count'] = 6
         self.assertIn('confirmed_clipping_not_resolved',
                       repair.comparison(before, unchanged_clips, ['style.css'], True)['failures'])
+
+    def test_baseline_runtime_survives_json_roundtrip(self):
+        fresh = observations()
+        fresh['runtime']['viewports'] = ((1440, 900), (390, 844), (320, 568))
+        recorded = json.loads(json.dumps(fresh))
+        self.assertNotEqual(fresh['runtime'], recorded['runtime'])
+        self.assertEqual(cf.baseline_mismatches(recorded, fresh), [])
+        self.assertEqual(cf.compare_observations(recorded, observations_after(fresh),
+                         'confirmed_clipping')['outcome'],
+                         'hypothesis_supported_in_measured_states')
+
+    def test_replay_still_rejects_actual_differences(self):
+        fresh = observations()
+        fresh['runtime']['viewports'] = ((1440, 900), (390, 844), (320, 568))
+        recorded = json.loads(json.dumps(fresh))
+        for field in ('runtime', 'checks', 'geometry'):
+            candidate = copy.deepcopy(fresh)
+            if field == 'runtime':
+                candidate['runtime']['viewports'] = ((1440, 900), (390, 843), (320, 568))
+            elif field == 'checks':
+                candidate['checks'][0]['expected'] = 391
+            else:
+                candidate['measurements'][0]['geometry']['clipping_count'] += 1
+            with self.subTest(field=field):
+                self.assertEqual(cf.baseline_mismatches(recorded, candidate), [field])
+
+
+def observations_after(before):
+    after = copy.deepcopy(before)
+    for m in after['measurements']:
+        m['geometry']['clipping_count'] = 0
+    return after
