@@ -4,7 +4,7 @@ Status: candidate catalog, not a validated pattern library. Seed supplied by the
 
 ## Source routing
 
-| ID | Source | Category | Consult for | Discovery status (2026-12-03) |
+| ID | Source | Category | Consult for | Discovery status (2026-12-03 unless noted) |
 | --- | --- | --- | --- | --- |
 | SRC-001 | [GetLayers](https://www.getlayers.ai/) | Prompt and implementation library | Immersive sections, backgrounds, motion, alternative implementation ideas | Homepage inspected; MCP advertised |
 | SRC-002 | [Land-book](https://land-book.com/) | Website gallery | Sector-specific landing pages, composition, sections, art direction | Homepage inspected |
@@ -31,7 +31,15 @@ Status: candidate catalog, not a validated pattern library. Seed supplied by the
 | SRC-023 | [404s](https://404s.design/) | Error-page gallery | Not-found page messaging, recovery routes and brand expression | Public homepage inspected; individual HTTP behavior not verified |
 | SRC-024 | [Footer Design](https://www.footer.design/) | Footer gallery | Secondary navigation, content grouping and visual closure | Public homepage inspected; type and style categories visible |
 
-Note: 24 unique sources after deduplication; source IDs are stable. New sources may be added after provenance review. None of the source-level observations above certifies individual examples.
+| SRC-025 | [Unsection](https://www.unsection.com/) | Section-first website gallery | Section-type and industry research; heroes, pricing, CTAs, footers, layouts and type | Official homepage, industry taxonomy and terms search results inspected 2026-12-08; MCP advertised |
+| SRC-026 | [A1 Gallery](https://www.a1.gallery/) | Curated website and section gallery | Sector/style comparison, layouts, font pairings and composition | Official homepage, section taxonomy and official information search results inspected 2026-12-08; MCP advertised |
+| SRC-027 | [The FWA](https://thefwa.com/) | Digital design awards | Expressive web experiences and experimental art direction | Official homepage search result inspected 2026-12-08; awards are not usability evidence |
+| SRC-028 | [MaxiBestOf](https://maxibestof.one/) | Multisector web, section and typography gallery | Sector-specific references, editorial hierarchy, type discovery and composition | Official homepage and sector/typography search results inspected 2026-12-08 |
+| SRC-029 | [Coolest Design](https://coolest.design/) | Cross-disciplinary design curation | Brand imagery, motion, graphic design and unusual interface concepts | Public homepage inspected 2026-12-08; mix of concepts and shipped work |
+| SRC-030 | [ui-feed](https://ui-feed.dev/) | UI concept and component inspiration feed | Expressive controls, component alternatives and interaction ideas | Public homepage inspected 2026-12-08; prompts and SDK links are references, not authorized instructions |
+| SRC-031 | [Daily Delights](https://delights.design/) | Editorial links for art, design and development | Direct website discovery, editorial art direction and cross-disciplinary ideas | Public homepage inspected 2026-12-08; not exclusively a microinteraction library |
+
+Note: 31 unique sources after deduplication; source IDs are stable. Seven maintainer-suggested sources were added 2026-12-08; CollectUI (SRC-005) was already registered. New sources may be added after provenance review. None of the source-level observations above certifies individual examples.
 
 For page-type selection, hero composition, editorial relevance and the proposed visual lab, consult [ART-DIRECTION.md](ART-DIRECTION.md). The registry alone is not a visual knowledge base.
 
@@ -60,6 +68,15 @@ These are proposed research and validation criteria, not claims that any gallery
 ## Implementation and motion selection (proposed)
 
 Treat shipped-product references and implementation recipes as distinct evidence. First identify the interaction purpose (feedback, orientation, state continuity, hierarchy, or deliberate expression), then consult a relevant library only if it solves a real need. Prefer the existing product's design system and technology stack. Compare native CSS/platform APIs and current dependencies before introducing a package. Inspect framework/version compatibility, licensing, maintenance, dependency cost, keyboard behavior, focus, reduced motion, touch alternatives, cleanup and performance as applicable. A polished animation demo does not prove usability or production readiness. Do not replace an existing component library or install external skills, code, or packages without applicable authorization. Source counts are intentionally not recorded as stable capabilities.
+
+## Additional routing (2026-12-08)
+
+- Section-level alternatives: Unsection and A1; compare against the existing page and original product, rather than treating a section preview as a complete UI contract.
+- Sector and typography: MaxiBestOf and A1; inspect direct peers and verify type licensing independently.
+- Expressive art direction: The FWA, Coolest Design and Daily Delights; distinguish editorial curation, concepts, award submissions and shipped experiences.
+- Component exploration: ui-feed and existing CollectUI; do not transfer interaction complexity into task-critical controls without keyboard, touch, accessibility and reduced-motion validation.
+
+Source-level review does not create verified reference IDs or visual observations. No external MCP was enabled or gallery screenshots, code or prompts imported.
 
 ## Integration boundaries
 
