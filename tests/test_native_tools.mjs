@@ -208,3 +208,48 @@ test('review diagnoses missing, empty and unexpected fields without invoking COR
   assert.match(result.error,/composition must be a nonempty string/);
   assert.match(result.error,/blocking_findings must be an array/);
 });
+
+test('S02 native template exposes a single array submission shape for both conditions', () => {
+  for (const ids of [[], ['PAT-012','PAT-013']]) {
+    const packet = {candidate_ids:ids, declared_files:['index.html','style.css','script.js'],
+      reference_context:{sources:[{reference_id:'REF-012'}]},
+      template:{alternatives:[],pattern_decisions:Object.fromEntries(ids.map(id=>[id,{use:null,reason:''}])),technical_commitments:[]}};
+    const before = JSON.stringify(packet);
+    const result = dispatch(()=>({ok:true,data:{state:'prepared',capability_mode:'implementation',synthesis_required:true,data:packet}}),'synthesis_template',{});
+    assert.equal(result.ok,true);
+    assert.equal(result.next_action,'morphe_synthesize');
+    assert.equal(Object.hasOwn(result.data.data,'template'),false);
+    assert.deepEqual(result.template.pattern_decisions,ids.map(id=>({id,use:null,reason:''})));
+    assert.deepEqual(result.data.data.reference_context,packet.reference_context);
+    assert.deepEqual(result.submission_rules.declared_css_files,['style.css']);
+    assert.deepEqual(result.submission_rules.allowed_features,['container-query','css-grid','media-query']);
+    assert.match(result.submission_rules.pattern_decisions,ids.length ? /exactly one/ : /pattern_decisions: \[\]/);
+    assert.equal(JSON.stringify(packet),before);
+  }
+});
+
+test('S02 synthesis rejects JavaScript and HTML commitments without calling CORE', () => {
+  const blueprint=Object.fromEntries(['direction','layout','media','typography','components','responsive','content','visual_system','initial_state','verification'].map(k=>[k,'Concrete '+k]));
+  const alternative={name:'A',layout:'Stack',benefit:'Flow',tradeoff:'Scroll'};
+  const data={alternatives:[alternative,{...alternative,name:'B',layout:'Split'}],selected:'A',selection_reason:'Task order',blueprint,pattern_decisions:[]};
+  for (const file of ['script.js','index.html']) {
+    const result=dispatch(()=>{throw Error('Must not call CORE');},'synthesize',{...data,technical_commitments:[{file,feature:'media-query'}]});
+    assert.equal(result.ok,false);
+    assert.equal(result.error_code,'SYNTHESIS_ARGUMENTS_INVALID');
+    assert.match(result.error,/declared CSS files only/);
+  }
+  const result=dispatch((command,args,payload)=>{assert.equal(command,'synthesize');assert.deepEqual(payload.pattern_decisions,{});return {ok:true};},'synthesize',data);
+  assert.equal(result.ok,true);
+});
+
+test('S02 synthesis does not coerce a candidate map or metadata into a native submission', () => {
+  const blueprint=Object.fromEntries(['direction','layout','media','typography','components','responsive','content','visual_system','initial_state','verification'].map(k=>[k,'Concrete '+k]));
+  const alternative={name:'A',layout:'Stack',benefit:'Flow',tradeoff:'Scroll'};
+  const data={alternatives:[alternative,{...alternative,name:'B',layout:'Split'}],selected:'A',selection_reason:'Task order',blueprint,pattern_decisions:[]};
+  for (const invalid of [{...data,pattern_decisions:{}},{...data,candidate_ids:[]},{...data,pattern_decisions:'[]'}]) {
+    const result=dispatch(()=>{throw Error('Must not call CORE');},'synthesize',invalid);
+    assert.equal(result.ok,false);
+    assert.equal(result.error_code,'SYNTHESIS_ARGUMENTS_INVALID');
+    assert.match(result.error,/pattern_decisions.*array/);
+  }
+});
