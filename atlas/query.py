@@ -56,7 +56,7 @@ VISUAL_TAGS = {
     "content_density": ("sparse", "mixed", "dense"),
     "cta_prominence": ("opening", "later", "not-visible"),
     "layout_rhythm": ("editorial-sequence", "alternating-media-text", "stacked-modules", "mixed-modules", "comparison-grid", "data-panels", "data-table"),
-    "task_priority": ("brand-and-booking", "evaluate-and-demo", "task-first", "browse-and-compare", "evaluate-work", "evaluate-product"),
+    "task_priority": ("brand-and-booking", "evaluate-and-demo", "task-first", "browse-and-compare", "evaluate-work", "evaluate-product", "evaluate-services"),
     "brand_expression": ("restrained", "expressive"),
 }
 
