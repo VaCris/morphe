@@ -26,11 +26,19 @@ def check_map(report):
     return {x['id']: x['status'] for x in report['checks']}
 
 
+def require_repair_baseline(report, confirmed_clipping=False):
+    summary = summarize(report)
+    require(report['outcome'] == 'fail' or (
+        report['outcome'] == 'pass' and confirmed_clipping
+        and summary['clipping_observations'] > 0),
+        'Failing baseline or explicit maintainer-confirmed clipping required')
+
+
 def comparison(before, after, allowed, zero_clipping=False):
     """Compare observations, not aesthetic quality or launcher acceptance."""
     b, a = summarize(before), summarize(after)
-    require(before['outcome'] == 'fail' and after['outcome'] in ('pass', 'fail'),
-            'Completed failing baseline and completed candidate required')
+    require_repair_baseline(before, zero_clipping)
+    require(after['outcome'] in ('pass', 'fail'), 'Completed candidate required')
     require(b['integrity_unchanged'] is True and a['integrity_unchanged'] is True,
             'Postflight integrity required')
     require(before['runtime'] == after['runtime']
@@ -85,14 +93,14 @@ def comparison(before, after, allowed, zero_clipping=False):
             'limits': 'Identical check coverage and hashes are not proof of design preservation or authorization.'}
 
 
-def clone(project, run, report_path, contract_path, target):
+def clone(project, run, report_path, contract_path, target, confirmed_clipping=False):
     """Copy only checked, explicitly declared source and protected local images."""
     lens.directory(target, private=True)
     for path in (project, run, Path(__file__).resolve().parents[1]):
         lens.separate(target, path)
     require(not any(target.iterdir()), 'Clone target must be empty')
     report, report_hash = load_report(report_path)
-    require(report['outcome'] == 'fail', 'Failing baseline required')
+    require_repair_baseline(report, confirmed_clipping)
     raw_contract = read_regular(contract_path, limit=65536)
     lens.filter_contract(json.loads(raw_contract))
     require(digest(raw_contract) == report['contract_sha256'], 'Filter contract hash mismatch')
@@ -111,6 +119,7 @@ def clone(project, run, report_path, contract_path, target):
     return {'schema': SCHEMA, 'completion_allowed': False,
             'source_report_sha256': report_hash, 'source_integrity': before,
             'contract_sha256': digest(raw_contract), 'target': str(target),
+            'maintainer_confirmed_clipping': confirmed_clipping,
             'original_unchanged': True, 'pending': ['fresh maintainer CORE prepare and binding']}
 
 
@@ -137,6 +146,7 @@ def main():
     cp = cmds.add_parser('clone')
     for arg in ('project', 'run', 'report', 'contract', 'target'):
         cp.add_argument('--' + arg, type=Path, required=True)
+    cp.add_argument('--confirmed-clipping', action='store_true')
     cmp = cmds.add_parser('compare')
     for arg in ('project', 'run', 'before', 'after'):
         cmp.add_argument('--' + arg, type=Path, required=True)
@@ -145,7 +155,8 @@ def main():
     args = parser.parse_args()
     try:
         if args.command == 'clone':
-            result = clone(args.project, args.run, args.report, args.contract, args.target)
+            result = clone(args.project, args.run, args.report, args.contract, args.target,
+                           args.confirmed_clipping)
             code = 0
         else:
             result = verify(args.project, args.run, args.before, args.after,
