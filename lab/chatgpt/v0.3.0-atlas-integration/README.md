@@ -18,13 +18,16 @@ Six reviewed section-level observations now feed the packet in `section_evidence
 ## Comparative visual research (ATL-02C)
 Three conditional comparisons now join existing PAT and SEC evidence, with one new directly inspected preview (SEC-007). CMP-001 contrasts Make-Ready and Vooban; CMP-002 and CMP-003 use previously recorded restaurant and consultancy visual observations, not new captures. All comparisons remain candidates. The new comparison module and its five synthetic-fixture unittest methods were executed locally; full checkout and packet regressions are pending. See morphe/atlas/COMPARATIVE-RESEARCH-01.md.
 
+## Evolution candidate (ATL-03–08)
+The packet now includes explainable bilingual related retrieval, scoped contraindications/antipatterns and an explicit research queue. Two new text observations of GOV.UK form guidance supplement the hospitality form research; they do not close the visual gap. evolution.py also checks structured contradictory claims and matched first-delivery evaluations. ledger_admin.py provides digest-guarded correction/removal from an authorized private ledger. See morphe/atlas/EVOLUTION.md for operational boundaries and validation. Twelve focused Python tests passed locally against the exact new modules and existing learning/pattern modules; the full integrated suite and human transfer validation remain pending.
+
 ## Run
 From this directory:
 ```sh
 cd morphe
 python3 -m unittest discover -s tests -v
 python3 atlas/source_router.py --sector interior-design --page-type portfolio-homepage --intent browse-projects --section gallery --topic background --topic typography
-python3 atlas/packet.py --sector hospitality --page-type marketing-homepage --intent reserve --section hero --section forms
+python3 atlas/packet.py --sector hospitality --page-type marketing-homepage --intent reserve --section hero --section forms --query 'calendario fecha validación'
 python3 atlas/packet.py --sector interior-design --page-type portfolio-homepage --intent browse-projects --section gallery --section forms --analogy creative-services portfolio-index browse-projects
 ```
 See morphe/references/atlas.md for explicit private feedback recording and a manual retrieval path when Python is unavailable. The project requires approval before publication or promotion of new public knowledge; no autonomous writes to public catalogs. The POSIX private ledger is optional, project scoped, and must be explicitly authorized. On platforms without supported permission checks, use exportable drafts.

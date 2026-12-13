@@ -20,7 +20,7 @@ class PacketTests(unittest.TestCase):
         self.assertIn({"kind":"section", "section":"forms", "status":"no_matches"}, data["research_gaps"])
         self.assertEqual(data["discovery"]["sections"]["forms"]["sources"][0]["id"], "SRC-008")
         self.assertEqual(data["discovery"]["sections"]["forms"]["status"], "discovery_leads_only")
-        self.assertEqual([r["id"] for r in data["section_evidence"]["matches"]["forms"]], ["SEC-005", "SEC-006"])
+        self.assertEqual([r["id"] for r in data["section_evidence"]["matches"]["forms"]], ["SEC-005", "SEC-006", "SEC-008", "SEC-009"])
         self.assertTrue(all(r["match"] == "explicit_candidate_transfer" for r in data["section_evidence"]["matches"]["forms"]))
         self.assertEqual([r["id"] for r in data["visual_comparisons"]["matches"]["hero"]], ["CMP-002"])
         self.assertEqual(data["visual_comparisons"]["matches"]["forms"], [])
@@ -41,6 +41,13 @@ class PacketTests(unittest.TestCase):
         self.assertEqual([r["id"] for r in data["visual_comparisons"]["matches"]["editorial"]], ["CMP-001"])
         self.assertEqual([r["id"] for r in data["section_evidence"]["matches"]["editorial"]], ["SEC-001", "SEC-003", "SEC-004", "SEC-007"])
         self.assertEqual(data["exact"]["sections"]["editorial"]["status"], "no_matches")
+
+    def test_evolution_packet_uses_real_catalog_and_keeps_gap(self):
+        data = bundle(ATLAS, "hospitality", "marketing-homepage", "reserve", ["forms"], query="calendario fecha validación")
+        self.assertTrue({"SEC-008", "SEC-009"} & {r["id"] for r in data["related_knowledge"]["matches"]})
+        self.assertTrue({"SEC-008", "SEC-009"} <= {r["id"] for r in data["antipattern_review"]})
+        self.assertTrue(any(t["gap"].get("section") == "forms" and t["status"] == "pending_research" for t in data["research_plan"]["tasks"]))
+        self.assertEqual(data["exact"]["sections"]["forms"]["status"], "no_matches")
 
     def test_unknown_context_and_duplicate_analogy(self):
         data = bundle(ATLAS, "unknown-sector", "unknown-page", "unknown-intent", ["forms"])

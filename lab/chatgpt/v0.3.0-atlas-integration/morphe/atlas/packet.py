@@ -10,11 +10,12 @@ from learning import load as load_learning, select as select_learning
 from source_router import TOPICS, load_sources, route
 from section_evidence import load_notes, select_notes
 from visual_comparison import load_comparisons, select_comparisons
+from evolution import related, cautions, research_plan
 
 ROOT = Path(__file__).resolve().parent
 SOURCE_REVISION = "3960001791af2dd03ec660b6af6919711a10814a"
 
-def bundle(root, sector, page_type, intent, sections, analogies=(), ledger=None, project_key=None, topics=()):
+def bundle(root, sector, page_type, intent, sections, analogies=(), ledger=None, project_key=None, topics=(), query=""):
     if (ledger is None) != (project_key is None):
         raise ValueError("ledger and project key must be supplied together")
     if not sections or any(s not in SECTIONS for s in sections):
@@ -50,13 +51,17 @@ def bundle(root, sector, page_type, intent, sections, analogies=(), ledger=None,
     feedback = []
     if ledger is not None:
         feedback = select_learning(load_learning(ledger, project_key), sector, page_type, intent, sections)
+    matched_comparisons = select_comparisons(visual_comparisons, sector, page_type, intent, sections)
     return {
         "schema": "morphe.atlas.packet/1",
         "source_revision": SOURCE_REVISION,
         "inventory": {"references": len(refs), "visual_observations": len(visuals), "patterns": len(patterns), "sources": discovery["source_count"]},
         "discovery": discovery,
         "section_evidence": {"count": len(notes), "matches": section_evidence},
-        "visual_comparisons": {"count": len(visual_comparisons), "matches": select_comparisons(visual_comparisons, sector, page_type, intent, sections)},
+        "visual_comparisons": {"count": len(visual_comparisons), "matches": matched_comparisons},
+        "related_knowledge": {"query": query, "matches": related(query, patterns, notes, sector, page_type, intent, sections), "method": "controlled_bilingual_concepts_and_tokens"},
+        "antipattern_review": cautions(exact, section_evidence, matched_comparisons, feedback),
+        "research_plan": research_plan(gaps, discovery, sections),
         "exact": exact,
         "analogies": comparisons,
         "research_gaps": gaps,
@@ -67,6 +72,7 @@ def bundle(root, sector, page_type, intent, sections, analogies=(), ledger=None,
                    "Discovery leads are separate from observations and do not resolve evidence gaps.",
                    "Section evidence and explicit candidate transfers do not resolve exact visual-pattern or viewport gaps.",
                    "Visual comparisons describe conditional alternatives; they never close research gaps or establish a winner.",
+                   "Related leads are not validated transfers; outside-scope results require a new applicability decision. Research plans are not executed research.",
                    "No design ranking, verified outcome or promotion is performed."]
     }
 
@@ -77,12 +83,13 @@ def main():
     parser.add_argument("--section", action="append", required=True, choices=SECTIONS)
     parser.add_argument("--analogy", action="append", nargs=3, default=[], metavar=("SECTOR", "PAGE_TYPE", "INTENT"))
     parser.add_argument("--topic", action="append", default=[], choices=TOPICS)
+    parser.add_argument("--query", default="", help="Optional bilingual design-mechanism search")
     parser.add_argument("--ledger", type=Path)
     parser.add_argument("--project-key")
     args = parser.parse_args()
     try:
         result = bundle(ROOT, args.sector, args.page_type, args.intent, args.section,
-                        args.analogy, args.ledger, args.project_key, args.topic)
+                        args.analogy, args.ledger, args.project_key, args.topic, args.query)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, indent=2, ensure_ascii=False))
