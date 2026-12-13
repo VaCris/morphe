@@ -3,7 +3,7 @@ from pathlib import Path
 from urllib.parse import urlencode,urlparse
 from urllib.request import Request,urlopen
 from PIL import Image,ImageOps
-titles={"lodge":"Lodge Building, Belton Chalet, US Highway 2, West Glacier, MT - 51608489348.jpg","room":"Hotel Room, Belton Chalet, US Highway 2, West Glacier, MT - 51609218710.jpg","lobby":"Lobby, Belton Chalet, US Highway 2, West Glacier, MT - 51608556143.jpg","cabin":"Clark Cabin, Belton Chalet, US Highway 2, West Glacier, MT.jpg"}
+titles={"bed-a":"Hotel Room, Belton Chalet, US Highway 2, West Glacier, MT - 51608336026.jpg","bed-b":"Hotel Room, Belton Chalet, US Highway 2, West Glacier, MT - 51608336211.jpg","bed-c":"Hotel Room, Belton Chalet, US Highway 2, West Glacier, MT.jpg","dining":"Fireplace, Dining Hall, Belton Chalet, US Highway 2, West Glacier, MT.jpg"}
 def get(url,cap):
     with urlopen(Request(url,headers={"User-Agent":"MORPHE-PhotoResearch/1.0 (https://github.com/VaCris/morphe)"}),timeout=35) as f:
         assert urlparse(f.geturl()).hostname in {"commons.wikimedia.org","upload.wikimedia.org"}
