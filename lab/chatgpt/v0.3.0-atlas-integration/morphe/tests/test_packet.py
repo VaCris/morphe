@@ -20,12 +20,15 @@ class PacketTests(unittest.TestCase):
         self.assertIn({"kind":"section", "section":"forms", "status":"no_matches"}, data["research_gaps"])
         self.assertEqual(data["discovery"]["sections"]["forms"]["sources"][0]["id"], "SRC-008")
         self.assertEqual(data["discovery"]["sections"]["forms"]["status"], "discovery_leads_only")
+        self.assertEqual([r["id"] for r in data["section_evidence"]["matches"]["forms"]], ["SEC-005", "SEC-006"])
+        self.assertTrue(all(r["match"] == "explicit_candidate_transfer" for r in data["section_evidence"]["matches"]["forms"]))
         self.assertFalse(data["analogies"])
         self.assertFalse(data["private_feedback"])
 
     def test_architecture_analogy_never_fills_exact_gap(self):
         data = bundle(ATLAS, "interior-design", "portfolio-homepage", "browse-projects", ["gallery"],
                       [("creative-services", "portfolio-index", "browse-projects")])
+        self.assertEqual([r["id"] for r in data["section_evidence"]["matches"]["gallery"]], ["SEC-002"])
         self.assertEqual(data["exact"]["sections"]["gallery"]["status"], "no_matches")
         self.assertEqual(data["analogies"][0]["status"], "explicit_analogy")
         self.assertEqual([p["id"] for p in data["analogies"][0]["sections"]["gallery"]["patterns"]], ["PAT-008"])

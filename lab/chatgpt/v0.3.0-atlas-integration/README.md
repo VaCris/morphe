@@ -12,6 +12,9 @@ Experimental continuation on the existing ChatGPT candidate branch, not a releas
 ## Discovery routing
 The full 31-source registry is now exposed through morphe/atlas/sources.jsonl and source_router.py, with all original metadata preserved and 23 editorial discovery topics. packet.py includes source counts and separate discovery routes without modifying exact evidence, analogies or research gaps. The guide and SKILL entrypoint require consultation of the complete registry. New tests check registry parity, full routing coverage, specialist precedence, page-type separation, evidence boundaries and invalid records. No providers were re-inspected or connected.
 
+## Section research (ATL-02B)
+Six reviewed section-level observations now feed the packet in `section_evidence`, separate from the inherited REF/VIS/PAT catalogs, with one inspected screenshot preview, four public-page text observations and one historical vendor-documentation observation. Candidate transfer is explicitly scoped; original evidence gaps remain unchanged. See morphe/atlas/SECTION-RESEARCH-01.md. Unit validation for the new loader was run locally against synthetic records; full integrated suite and prospective visual evaluation remain pending.
+
 ## Run
 From this directory:
 ```sh

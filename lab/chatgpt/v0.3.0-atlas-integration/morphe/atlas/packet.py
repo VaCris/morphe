@@ -8,6 +8,7 @@ from context import assemble
 from patterns import SECTIONS, load_patterns, retrieve
 from learning import load as load_learning, select as select_learning
 from source_router import TOPICS, load_sources, route
+from section_evidence import load_notes, select_notes
 
 ROOT = Path(__file__).resolve().parent
 SOURCE_REVISION = "3960001791af2dd03ec660b6af6919711a10814a"
@@ -22,6 +23,8 @@ def bundle(root, sector, page_type, intent, sections, analogies=(), ledger=None,
     visuals = load_visual_records(root / "visual-observations.jsonl", refs)
     patterns = load_patterns(root / "patterns.jsonl", visuals)
     discovery = route(load_sources(root / "sources.jsonl"), sector, page_type, intent, sections, topics)
+    notes = load_notes(root / "section-evidence.jsonl")
+    section_evidence = select_notes(notes, sector, page_type, intent, sections)
     def contextual(s, p, i):
         context = assemble(refs, visuals, s, p, i)
         groups = {section: retrieve(patterns, s, p, i, section) for section in sections}
@@ -50,6 +53,7 @@ def bundle(root, sector, page_type, intent, sections, analogies=(), ledger=None,
         "source_revision": SOURCE_REVISION,
         "inventory": {"references": len(refs), "visual_observations": len(visuals), "patterns": len(patterns), "sources": discovery["source_count"]},
         "discovery": discovery,
+        "section_evidence": {"count": len(notes), "matches": section_evidence},
         "exact": exact,
         "analogies": comparisons,
         "research_gaps": gaps,
@@ -58,6 +62,7 @@ def bundle(root, sector, page_type, intent, sections, analogies=(), ledger=None,
                    "Explicit analogies are hypotheses, not evidence of exact-context fit.",
                    "Private feedback is scoped to the named project; do not publish it.",
                    "Discovery leads are separate from observations and do not resolve evidence gaps.",
+                   "Section evidence and explicit candidate transfers do not resolve exact visual-pattern or viewport gaps.",
                    "No design ranking, verified outcome or promotion is performed."]
     }
 
