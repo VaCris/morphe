@@ -8,4 +8,6 @@ Status: experimental, not validated against an independent baseline.
 5. Critique interchangeability, redundancies, unstyled native presentation, missing contextual feedback, decorative clutter, lost capabilities and unverified claims. Preserve keyboard and touch, focus, readable contrast and reduced motion. Test rendered states and compare before/after when feasible.
 6. Learn from actual criticism; distinguish project preference, generally applicable principle, and hypothesis. Do not automatically promote or rewrite a skill. No claims of learning or training beyond documented changes.
 
+For narrative architecture, asset provenance, rendered typography and motion checks, apply the scoped candidates in `visual-narrative.md`.
+
 Candidate rules synthesized from Deep Research R1 and Creative Synthesis R1. These are not evidence of improved creative outcomes.

@@ -31,6 +31,9 @@ After evaluation, prepare a scoped knowledge record (observation, evidence, prop
 - On explicit authorization only, record feedback through learning.py; inspect, correct or remove a record from the private active ledger through ledger_admin.py using its expected digest. No automatic public writes or cross-project transfer of private data.
 - For prospective evaluation, preserve the first delivered artifact and hash; record actual retrieval and application, environment, gates and human scores on the eight criteria. Use evolution.py transfer-review for a genuinely matched control/treatment pair if available, otherwise report a descriptive single-case assessment. Do not fabricate a control, missing ratings, a causal gain or approval. Read references/transfer.md and atlas/EVOLUTION.md.
 
+## Visual narrative — EXP-19 candidate transfer
+For substantive new directions, read `references/visual-narrative.md` before composing. Treat asset selection, whole-page rhythm, typography and purposeful motion as explicit design decisions, not a universal section template. For narrow changes apply only relevant rules and preserve the accepted base. These are candidate checks, not evidence of generalization.
+
 ## Transfer gate — before showing a substantive first version
 Read `references/transfer.md` for new concepts and material redesigns. Select relevant positive and negative precedents, not a universal aesthetic. Translate them into concrete design decisions and observable checks before implementation. Inspect the actual rendered artifact before delivery; fix demonstrated defects within scope. Do not confuse technical passes with aesthetic approval. For small changes, apply only relevant checks. Human validation refers to the user's actual observations in the conversation; no external testing is required or implied. Never mark a candidate approved without explicit user approval.
 
