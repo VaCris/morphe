@@ -9,6 +9,7 @@ from patterns import SECTIONS, load_patterns, retrieve
 from learning import load as load_learning, select as select_learning
 from source_router import TOPICS, load_sources, route
 from section_evidence import load_notes, select_notes
+from visual_comparison import load_comparisons, select_comparisons
 
 ROOT = Path(__file__).resolve().parent
 SOURCE_REVISION = "3960001791af2dd03ec660b6af6919711a10814a"
@@ -25,6 +26,7 @@ def bundle(root, sector, page_type, intent, sections, analogies=(), ledger=None,
     discovery = route(load_sources(root / "sources.jsonl"), sector, page_type, intent, sections, topics)
     notes = load_notes(root / "section-evidence.jsonl")
     section_evidence = select_notes(notes, sector, page_type, intent, sections)
+    visual_comparisons = load_comparisons(root / "visual-comparisons.jsonl", patterns, notes)
     def contextual(s, p, i):
         context = assemble(refs, visuals, s, p, i)
         groups = {section: retrieve(patterns, s, p, i, section) for section in sections}
@@ -54,6 +56,7 @@ def bundle(root, sector, page_type, intent, sections, analogies=(), ledger=None,
         "inventory": {"references": len(refs), "visual_observations": len(visuals), "patterns": len(patterns), "sources": discovery["source_count"]},
         "discovery": discovery,
         "section_evidence": {"count": len(notes), "matches": section_evidence},
+        "visual_comparisons": {"count": len(visual_comparisons), "matches": select_comparisons(visual_comparisons, sector, page_type, intent, sections)},
         "exact": exact,
         "analogies": comparisons,
         "research_gaps": gaps,
@@ -63,6 +66,7 @@ def bundle(root, sector, page_type, intent, sections, analogies=(), ledger=None,
                    "Private feedback is scoped to the named project; do not publish it.",
                    "Discovery leads are separate from observations and do not resolve evidence gaps.",
                    "Section evidence and explicit candidate transfers do not resolve exact visual-pattern or viewport gaps.",
+                   "Visual comparisons describe conditional alternatives; they never close research gaps or establish a winner.",
                    "No design ranking, verified outcome or promotion is performed."]
     }
 

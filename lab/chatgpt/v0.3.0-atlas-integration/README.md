@@ -15,6 +15,9 @@ The full 31-source registry is now exposed through morphe/atlas/sources.jsonl an
 ## Section research (ATL-02B)
 Six reviewed section-level observations now feed the packet in `section_evidence`, separate from the inherited REF/VIS/PAT catalogs, with one inspected screenshot preview, four public-page text observations and one historical vendor-documentation observation. Candidate transfer is explicitly scoped; original evidence gaps remain unchanged. See morphe/atlas/SECTION-RESEARCH-01.md. Unit validation for the new loader was run locally against synthetic records; full integrated suite and prospective visual evaluation remain pending.
 
+## Comparative visual research (ATL-02C)
+Three conditional comparisons now join existing PAT and SEC evidence, with one new directly inspected preview (SEC-007). CMP-001 contrasts Make-Ready and Vooban; CMP-002 and CMP-003 use previously recorded restaurant and consultancy visual observations, not new captures. All comparisons remain candidates. The new comparison module and its five synthetic-fixture unittest methods were executed locally; full checkout and packet regressions are pending. See morphe/atlas/COMPARATIVE-RESEARCH-01.md.
+
 ## Run
 From this directory:
 ```sh

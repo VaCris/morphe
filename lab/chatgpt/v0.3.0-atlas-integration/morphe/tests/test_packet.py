@@ -22,6 +22,8 @@ class PacketTests(unittest.TestCase):
         self.assertEqual(data["discovery"]["sections"]["forms"]["status"], "discovery_leads_only")
         self.assertEqual([r["id"] for r in data["section_evidence"]["matches"]["forms"]], ["SEC-005", "SEC-006"])
         self.assertTrue(all(r["match"] == "explicit_candidate_transfer" for r in data["section_evidence"]["matches"]["forms"]))
+        self.assertEqual([r["id"] for r in data["visual_comparisons"]["matches"]["hero"]], ["CMP-002"])
+        self.assertEqual(data["visual_comparisons"]["matches"]["forms"], [])
         self.assertFalse(data["analogies"])
         self.assertFalse(data["private_feedback"])
 
@@ -33,6 +35,12 @@ class PacketTests(unittest.TestCase):
         self.assertEqual(data["analogies"][0]["status"], "explicit_analogy")
         self.assertEqual([p["id"] for p in data["analogies"][0]["sections"]["gallery"]["patterns"]], ["PAT-008"])
         self.assertIn({"kind":"section", "section":"gallery", "status":"no_matches"}, data["research_gaps"])
+
+    def test_editorial_comparison_keeps_visual_gap(self):
+        data = bundle(ATLAS, "interior-design", "portfolio-homepage", "browse-projects", ["editorial"])
+        self.assertEqual([r["id"] for r in data["visual_comparisons"]["matches"]["editorial"]], ["CMP-001"])
+        self.assertEqual([r["id"] for r in data["section_evidence"]["matches"]["editorial"]], ["SEC-001", "SEC-003", "SEC-004", "SEC-007"])
+        self.assertEqual(data["exact"]["sections"]["editorial"]["status"], "no_matches")
 
     def test_unknown_context_and_duplicate_analogy(self):
         data = bundle(ATLAS, "unknown-sector", "unknown-page", "unknown-intent", ["forms"])
