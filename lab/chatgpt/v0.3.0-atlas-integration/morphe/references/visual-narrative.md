@@ -13,6 +13,8 @@ Status: candidate, not a validated universal rule or release. Maintainer-approve
 | UX-001 | Expose useful service/offer scope as readable content before asking for choices; ask only for information needed by the task. | Trace each field/selection to a decision or outcome. Preserve meaningful filters/options and accessible semantics; do not remove necessary choices. |
 | PRESERVE-001 | For focused corrections, pin comparison base and intended variable; retain accepted structure, content, assets and interaction contracts. | Compare changed files or DOM, asset identity and regression flows; disclose any unavoidable collateral changes. |
 
+| TEXT-001 | Remove ornamental eyebrow labels, repeated section categories, arbitrary numerals and their accompanying decorative marks when the primary heading already communicates the meaning. | Inspect each label for a concrete orientation or comprehension function; keep meaningful dates, status, taxonomy, navigation, accessibility and required disclosures. Rebalance spacing after deletion. Do not ban informative labels universally. |
+
 ## Execution for new experiments
 1. Retrieve ATLAS context before design and inspect relevant live examples or recorded visual evidence. Record actual inspected versus routed-only sources.
 2. Map content to alternative page narratives and section-level compositions. Compare representative rendered directions and actual type treatments before selecting. Select asset roles and sources before coding when practical.
