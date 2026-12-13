@@ -1,0 +1,77 @@
+"""Portable ATLAS evidence packet for the ChatGPT candidate; read only."""
+import argparse
+import json
+from pathlib import Path
+
+from query import load_records, load_visual_records
+from context import assemble
+from patterns import SECTIONS, load_patterns, retrieve
+from learning import load as load_learning, select as select_learning
+
+ROOT = Path(__file__).resolve().parent
+SOURCE_REVISION = "3960001791af2dd03ec660b6af6919711a10814a"
+
+def bundle(root, sector, page_type, intent, sections, analogies=(), ledger=None, project_key=None):
+    if (ledger is None) != (project_key is None):
+        raise ValueError("ledger and project key must be supplied together")
+    if not sections or any(s not in SECTIONS for s in sections):
+        raise ValueError("at least one valid section required")
+    sections = tuple(dict.fromkeys(sections))
+    refs = load_records(root / "references.jsonl")
+    visuals = load_visual_records(root / "visual-observations.jsonl", refs)
+    patterns = load_patterns(root / "patterns.jsonl", visuals)
+    def contextual(s, p, i):
+        context = assemble(refs, visuals, s, p, i)
+        groups = {section: retrieve(patterns, s, p, i, section) for section in sections}
+        return {"context": context, "sections": groups}
+    exact = contextual(sector, page_type, intent)
+    gaps = []
+    if exact["context"]["status"] == "no_matches":
+        gaps.append({"kind": "context", "status": "no_matches"})
+    for item in exact["context"]["sources"]:
+        if item["missing_viewports"]:
+            gaps.append({"kind": "viewport", "reference_id": item["reference_id"], "missing": item["missing_viewports"]})
+    for section, group in exact["sections"].items():
+        if group["status"] == "no_matches":
+            gaps.append({"kind": "section", "section": section, "status": "no_matches"})
+    requested = (sector, page_type, intent)
+    comparisons = []
+    for s, p, i in dict.fromkeys(tuple(a) for a in analogies):
+        if (s, p, i) == requested:
+            raise ValueError("analogy must differ from exact context")
+        comparisons.append({"status": "explicit_analogy", **contextual(s, p, i)})
+    feedback = []
+    if ledger is not None:
+        feedback = select_learning(load_learning(ledger, project_key), sector, page_type, intent, sections)
+    return {
+        "schema": "morphe.atlas.packet/1",
+        "source_revision": SOURCE_REVISION,
+        "inventory": {"references": len(refs), "visual_observations": len(visuals), "patterns": len(patterns)},
+        "exact": exact,
+        "analogies": comparisons,
+        "research_gaps": gaps,
+        "private_feedback": feedback,
+        "limits": ["Read-only exact retrieval; no silent fallback or automatic browsing.",
+                   "Explicit analogies are hypotheses, not evidence of exact-context fit.",
+                   "Private feedback is scoped to the named project; do not publish it.",
+                   "No design ranking, verified outcome or promotion is performed."]
+    }
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("sector", "page-type", "intent"):
+        parser.add_argument("--" + name, required=True)
+    parser.add_argument("--section", action="append", required=True, choices=SECTIONS)
+    parser.add_argument("--analogy", action="append", nargs=3, default=[], metavar=("SECTOR", "PAGE_TYPE", "INTENT"))
+    parser.add_argument("--ledger", type=Path)
+    parser.add_argument("--project-key")
+    args = parser.parse_args()
+    try:
+        result = bundle(ROOT, args.sector, args.page_type, args.intent, args.section,
+                        args.analogy, args.ledger, args.project_key)
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+
+if __name__ == "__main__":
+    main()

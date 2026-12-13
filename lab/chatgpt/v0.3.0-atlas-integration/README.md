@@ -1,0 +1,23 @@
+# MORPHÉ v0.3.0 + ATLAS — integration candidate
+Experimental continuation on the existing ChatGPT candidate branch, not a release or installed runtime. Original nine-file snapshot remains unmodified in ../v0.3.0-candidate with its original checksum manifest.
+
+## Provenance
+- Original ChatGPT snapshot: a8cc242481b026a7042253c03ead4ab464ec4d03.
+- ATLAS source: 3960001791af2dd03ec660b6af6919711a10814a, from feat/m1-opencode-normalizer.
+- All 12 upstream ATLAS files are reused unchanged within morphe/atlas; the source README includes historical counts. Actual source catalog: 14 text references, 17 visual observations, 14 candidate patterns.
+- Reused three independent ATLAS test modules; installer-dependent CORE tests remain in the source branch. Added packet/learning integration tests. The remaining reference guides are copied from the original ChatGPT snapshot.
+- New: mandatory scoped retrieval in SKILL.md, references/atlas.md, atlas/packet.py, atlas/learning.py and tests/test_packet.py.
+- No private conversation, new human evaluations, raw screenshots, Kilo runtime or CORE installer copied. Private records stay outside Git. Older public evaluation evidence stays in the original snapshot.
+
+## Run
+From this directory:
+```sh
+cd morphe
+python3 -m unittest discover -s tests -v
+python3 atlas/packet.py --sector hospitality --page-type marketing-homepage --intent reserve --section hero --section forms
+python3 atlas/packet.py --sector interior-design --page-type portfolio-homepage --intent browse-projects --section gallery --section forms --analogy creative-services portfolio-index browse-projects
+```
+See morphe/references/atlas.md for explicit private feedback recording and a manual retrieval path when Python is unavailable. The project requires approval before publication or promotion of new public knowledge; no autonomous writes to public catalogs. The POSIX private ledger is optional, project scoped, and must be explicitly authorized. On platforms without supported permission checks, use exportable drafts.
+
+## Evidence and limitations
+Catalogs copied by their original Git blob identities; integration code and tests added for review. Python suite execution is pending (repository access is through GitHub, not a runnable checkout). No claim of native ChatGPT installation or changed model behavior. The next prospective experiment must record actual retrieved IDs, gaps, inspected sources, decisions, rendered QA and human evaluation; compare first deliveries under comparable conditions. The previous snapshot is the rollback reference. No merge or production promotion.
