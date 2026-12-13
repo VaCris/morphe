@@ -1,0 +1,28 @@
+name: ENSAMBLE photo pilot
+on:
+  push:
+    branches: [lab/ensamble-photo-pilot-20261213]
+    paths: ['.github/workflows/ensamble-photo-pilot.yml', 'lab/photo-pilot/import.py']
+permissions:
+  contents: read
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch exact public script
+        env:
+          REV: ${{ github.sha }}
+        run: |
+          curl --fail --location --max-time 30 "https://raw.githubusercontent.com/VaCris/morphe/$REV/lab/photo-pilot/import.py" -o import.py
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --disable-pip-version-check Pillow==12.0.0
+      - name: Import verified photographs
+        run: .venv/bin/python import.py
+      - name: Package photographic pilot
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ENSAMBLE-R3-PHOTO-PILOT
+          path: photo-pilot/
+          if-no-files-found: error
+          retention-days: 7
