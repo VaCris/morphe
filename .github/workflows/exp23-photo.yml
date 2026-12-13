@@ -1,0 +1,28 @@
+name: EXP-23 photographic sources
+on:
+  push:
+    branches: [lab/exp23-hospitality-photos]
+    paths: ['.github/workflows/exp23-photo.yml', 'lab/exp23/import.py']
+permissions:
+  contents: read
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Fetch pinned script
+        env:
+          REV: ${{ github.sha }}
+        run: |
+          curl --fail --location --max-time 30 "https://raw.githubusercontent.com/VaCris/morphe/$REV/lab/exp23/import.py" -o import.py
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --disable-pip-version-check Pillow==12.0.0
+      - name: Fetch licensed images
+        run: .venv/bin/python import.py
+      - name: Upload bounded assets
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: EXP23-PHOTOS
+          path: photos/
+          retention-days: 7
+          if-no-files-found: error
