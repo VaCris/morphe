@@ -14,10 +14,12 @@ from learning import record, load, validate, template
 class PacketTests(unittest.TestCase):
     def test_catalog_and_hospitality_forms_gap(self):
         data = bundle(ATLAS, "hospitality", "marketing-homepage", "reserve", ["hero", "forms"])
-        self.assertEqual(data["inventory"], {"references": 14, "visual_observations": 17, "patterns": 14})
+        self.assertEqual(data["inventory"], {"references": 14, "visual_observations": 17, "patterns": 14, "sources": 31})
         self.assertEqual([p["id"] for p in data["exact"]["sections"]["hero"]["patterns"]], ["PAT-001", "PAT-002"])
         self.assertEqual(data["exact"]["sections"]["forms"]["status"], "no_matches")
         self.assertIn({"kind":"section", "section":"forms", "status":"no_matches"}, data["research_gaps"])
+        self.assertEqual(data["discovery"]["sections"]["forms"]["sources"][0]["id"], "SRC-008")
+        self.assertEqual(data["discovery"]["sections"]["forms"]["status"], "discovery_leads_only")
         self.assertFalse(data["analogies"])
         self.assertFalse(data["private_feedback"])
 

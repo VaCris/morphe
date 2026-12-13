@@ -9,11 +9,15 @@ Experimental continuation on the existing ChatGPT candidate branch, not a releas
 - New: mandatory scoped retrieval in SKILL.md, references/atlas.md, atlas/packet.py, atlas/learning.py and tests/test_packet.py.
 - No private conversation, new human evaluations, raw screenshots, Kilo runtime or CORE installer copied. Private records stay outside Git. Older public evaluation evidence stays in the original snapshot.
 
+## Discovery routing
+The full 31-source registry is now exposed through morphe/atlas/sources.jsonl and source_router.py, with all original metadata preserved and 23 editorial discovery topics. packet.py includes source counts and separate discovery routes without modifying exact evidence, analogies or research gaps. The guide and SKILL entrypoint require consultation of the complete registry. New tests check registry parity, full routing coverage, specialist precedence, page-type separation, evidence boundaries and invalid records. No providers were re-inspected or connected.
+
 ## Run
 From this directory:
 ```sh
 cd morphe
 python3 -m unittest discover -s tests -v
+python3 atlas/source_router.py --sector interior-design --page-type portfolio-homepage --intent browse-projects --section gallery --topic background --topic typography
 python3 atlas/packet.py --sector hospitality --page-type marketing-homepage --intent reserve --section hero --section forms
 python3 atlas/packet.py --sector interior-design --page-type portfolio-homepage --intent browse-projects --section gallery --section forms --analogy creative-services portfolio-index browse-projects
 ```

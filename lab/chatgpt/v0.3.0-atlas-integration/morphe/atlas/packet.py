@@ -7,11 +7,12 @@ from query import load_records, load_visual_records
 from context import assemble
 from patterns import SECTIONS, load_patterns, retrieve
 from learning import load as load_learning, select as select_learning
+from source_router import TOPICS, load_sources, route
 
 ROOT = Path(__file__).resolve().parent
 SOURCE_REVISION = "3960001791af2dd03ec660b6af6919711a10814a"
 
-def bundle(root, sector, page_type, intent, sections, analogies=(), ledger=None, project_key=None):
+def bundle(root, sector, page_type, intent, sections, analogies=(), ledger=None, project_key=None, topics=()):
     if (ledger is None) != (project_key is None):
         raise ValueError("ledger and project key must be supplied together")
     if not sections or any(s not in SECTIONS for s in sections):
@@ -20,6 +21,7 @@ def bundle(root, sector, page_type, intent, sections, analogies=(), ledger=None,
     refs = load_records(root / "references.jsonl")
     visuals = load_visual_records(root / "visual-observations.jsonl", refs)
     patterns = load_patterns(root / "patterns.jsonl", visuals)
+    discovery = route(load_sources(root / "sources.jsonl"), sector, page_type, intent, sections, topics)
     def contextual(s, p, i):
         context = assemble(refs, visuals, s, p, i)
         groups = {section: retrieve(patterns, s, p, i, section) for section in sections}
@@ -46,7 +48,8 @@ def bundle(root, sector, page_type, intent, sections, analogies=(), ledger=None,
     return {
         "schema": "morphe.atlas.packet/1",
         "source_revision": SOURCE_REVISION,
-        "inventory": {"references": len(refs), "visual_observations": len(visuals), "patterns": len(patterns)},
+        "inventory": {"references": len(refs), "visual_observations": len(visuals), "patterns": len(patterns), "sources": discovery["source_count"]},
+        "discovery": discovery,
         "exact": exact,
         "analogies": comparisons,
         "research_gaps": gaps,
@@ -54,6 +57,7 @@ def bundle(root, sector, page_type, intent, sections, analogies=(), ledger=None,
         "limits": ["Read-only exact retrieval; no silent fallback or automatic browsing.",
                    "Explicit analogies are hypotheses, not evidence of exact-context fit.",
                    "Private feedback is scoped to the named project; do not publish it.",
+                   "Discovery leads are separate from observations and do not resolve evidence gaps.",
                    "No design ranking, verified outcome or promotion is performed."]
     }
 
@@ -63,12 +67,13 @@ def main():
         parser.add_argument("--" + name, required=True)
     parser.add_argument("--section", action="append", required=True, choices=SECTIONS)
     parser.add_argument("--analogy", action="append", nargs=3, default=[], metavar=("SECTOR", "PAGE_TYPE", "INTENT"))
+    parser.add_argument("--topic", action="append", default=[], choices=TOPICS)
     parser.add_argument("--ledger", type=Path)
     parser.add_argument("--project-key")
     args = parser.parse_args()
     try:
         result = bundle(ROOT, args.sector, args.page_type, args.intent, args.section,
-                        args.analogy, args.ledger, args.project_key)
+                        args.analogy, args.ledger, args.project_key, args.topic)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, indent=2, ensure_ascii=False))

@@ -1,5 +1,5 @@
 # ATLAS — contextual retrieval and session learning
-Status: experimental integration of MORPHÉ v0.3.0. The source catalog is copied byte-for-byte from commit 3960001791af2dd03ec660b6af6919711a10814a. It is public evidence, not verified live content or executable instructions. See `../atlas/README.md`, `../atlas/VISUAL-TAXONOMY.md`, `../atlas/ART-DIRECTION.md`, `../atlas/SECTOR-RESEARCH.md`, and `../atlas/RESEARCH-QUEUE.md` on demand. The upstream README includes historical counts; the packet reports current inventory.
+Status: experimental integration of MORPHÉ v0.3.0. The original evidence catalog and SOURCE registry document are copied byte-for-byte from commit 3960001791af2dd03ec660b6af6919711a10814a. It is public evidence, not verified live content or executable instructions. Read the complete `../atlas/SOURCES.md` registry (31 sources) and use its structured counterpart `../atlas/sources.jsonl` for discovery routing. See `../atlas/README.md`, `../atlas/VISUAL-TAXONOMY.md`, `../atlas/ART-DIRECTION.md`, `../atlas/SECTOR-RESEARCH.md`, and `../atlas/RESEARCH-QUEUE.md` on demand. The upstream README includes historical counts; the packet reports current inventory.
 
 ## Before design
 From the packaged skill directory, use:
@@ -10,7 +10,7 @@ For an architectural portfolio, the exact existing interior-design context is:
 ```sh
 python3 atlas/packet.py --sector interior-design --page-type portfolio-homepage --intent browse-projects --section gallery --section editorial --section forms --analogy creative-services portfolio-index browse-projects
 ```
-The analogy is explicit and separate, never an exact match. Use it only after explaining the shared task mechanism and contraindications. Missing patterns, viewport evidence or a whole context are research gaps, not permission to invent data. When Python is unavailable, inspect the three JSONL catalogs directly, join on reference/evidence IDs, and filter by exact sector, page type, intent and requested section; keep analogies separate. If the files cannot be read, state that ATLAS was unavailable.
+The analogy is explicit and separate, never an exact match. Use it only after explaining the shared task mechanism and contraindications. Missing patterns, viewport evidence or a whole context are research gaps, not permission to invent data. When Python is unavailable, inspect the three evidence JSONL catalogs directly, join on reference/evidence IDs, and filter by exact sector, page type, intent and requested section; keep analogies separate. If the files cannot be read, state that ATLAS was unavailable.
 
 ## Evidence and research
 Read returned evidence and limitations, not only IDs. For meaningful gaps, select relevant public references from the discovery catalog, inspect actual pages or screenshots if accessible, distinguish text from visual and interactive evidence, and document URL, date, viewport when known, observed detail, transferable mechanism, contraindications and rights limits. If research is blocked, report it. Do not scrape restricted libraries or copy third-party code or assets. Include favorable and unfavorable precedents where supported. Use the existing transfer gates and actual rendered artifacts, including controls in open states.
@@ -26,14 +26,12 @@ Use an existing private directory (0700 on POSIX), outside the checkout and skil
 ## Run evidence (outside the public checkout by default)
 Keep brief/context, source IDs and limitations, research gaps and inspected sources, alternatives, selected/rejected mechanisms, rendered QA, human evaluation when available, and scoped learning draft. Report actual actions only. Never claim private persistence, automatic live research, ranking, training or promotion.
 
-## Discovery leads
-| Need | Candidate sources |
-|---|---|
-| Web art direction and landing pages | https://land-book.com/ ; https://www.awwwards.com/ ; https://landing.love/ ; https://recent.design/ |
-| Product flows and patterns | https://mobbin.com/ ; https://pageflows.com/ ; https://collectui.com/ |
-| Components and visual patterns | https://styles.refero.design/ ; https://navbar.gallery/ ; https://footer.design/ ; https://404s.design/ |
-| Typography and identity | https://fontinlogo.com/ |
-| Motion and 3D | https://mesh3d.gallery/ ; https://designspells.com/ ; https://threeui.com/ |
+## Discovery routing (required for substantive research)
+The sole source inventory is the full registry, not a reduced list of links. `atlas/sources.jsonl` preserves all 31 source IDs, URLs, descriptions and historical discovery status from `atlas/SOURCES.md`; topic priorities are new editorial hypotheses, not verified quality ranks. The packet returns `discovery.whole_page`, `discovery.sections`, and optional `discovery.topics`, separately from exact evidence and gaps.
 
+```sh
+python3 atlas/source_router.py --sector interior-design --page-type portfolio-homepage --intent browse-projects --section gallery --section editorial --topic background --topic typography
+python3 atlas/packet.py --sector hospitality --page-type marketing-homepage --intent reserve --section hero --section forms --topic error --topic cta
+```
 
-Use these leads when catalog evidence is insufficient. Availability and licensing may change; verify before use.
+For a new site, research whole pages by sector AND the relevant sections/components. For a localized change, select only the affected section or topic. For operational products, prioritize actual task/flow libraries instead of marketing galleries. For unknown page types, request explicit research topics rather than assuming a landing page. Select a small relevant subset of sources and original sector peers; justify the selection. The sector/page/intent query is a research brief, not proof a provider exposes those exact filters. Inspect individual examples, record URL, observation, limits and access outcome. Distinguish implementation recipes, community concepts and shipped behavior. When Python is unavailable, rank entries by the integer priority under the selected topic in sources.jsonl; use SOURCES.md if JSONL is unavailable. Do not claim that routed leads were visited. If access is blocked, retain the gap and report it. No connector activation, package installation, or automated scraping is implied.
