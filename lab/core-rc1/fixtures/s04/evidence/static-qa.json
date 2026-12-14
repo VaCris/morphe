@@ -1,0 +1,642 @@
+[
+  {
+    "check": "t/explorar.html single h1",
+    "pass": true
+  },
+  {
+    "check": "t/explorar.html current navigation",
+    "pass": true
+  },
+  {
+    "check": "t/explorar.html main landmark",
+    "pass": true
+  },
+  {
+    "check": "t/explorar.html no native fields",
+    "pass": true
+  },
+  {
+    "check": "t/explorar.html all IDs unique",
+    "pass": true
+  },
+  {
+    "check": "t/explorar.html link ../style.css",
+    "pass": true
+  },
+  {
+    "check": "t/explorar.html link ../app.js",
+    "pass": true
+  },
+  {
+    "check": "t/explorar.html fragment #main",
+    "pass": true
+  },
+  {
+    "check": "t/explorar.html link index.html",
+    "pass": true
+  },
+  {
+    "check": "t/explorar.html link index.html",
+    "pass": true
+  },
+  {
+    "check": "t/explorar.html link explorar.html",
+    "pass": true
+  },
+  {
+    "check": "t/explorar.html link seleccion.html",
+    "pass": true
+  },
+  {
+    "check": "t/explorar.html link seleccion.html",
+    "pass": true
+  },
+  {
+    "check": "t/explorar.html link ../index.html",
+    "pass": true
+  },
+  {
+    "check": "t/explorar.html aria-controls nav",
+    "pass": true
+  },
+  {
+    "check": "t/explorar.html aria-controls choices",
+    "pass": true
+  },
+  {
+    "check": "t/explorar.html no meta demo language",
+    "pass": true
+  },
+  {
+    "check": "t/index.html single h1",
+    "pass": true
+  },
+  {
+    "check": "t/index.html current navigation",
+    "pass": true
+  },
+  {
+    "check": "t/index.html main landmark",
+    "pass": true
+  },
+  {
+    "check": "t/index.html no native fields",
+    "pass": true
+  },
+  {
+    "check": "t/index.html all IDs unique",
+    "pass": true
+  },
+  {
+    "check": "t/index.html link ../style.css",
+    "pass": true
+  },
+  {
+    "check": "t/index.html link ../app.js",
+    "pass": true
+  },
+  {
+    "check": "t/index.html fragment #main",
+    "pass": true
+  },
+  {
+    "check": "t/index.html link index.html",
+    "pass": true
+  },
+  {
+    "check": "t/index.html link index.html",
+    "pass": true
+  },
+  {
+    "check": "t/index.html link explorar.html",
+    "pass": true
+  },
+  {
+    "check": "t/index.html link seleccion.html",
+    "pass": true
+  },
+  {
+    "check": "t/index.html link explorar.html",
+    "pass": true
+  },
+  {
+    "check": "t/index.html link explorar.html?forma=0",
+    "pass": true
+  },
+  {
+    "check": "t/index.html link explorar.html?forma=1",
+    "pass": true
+  },
+  {
+    "check": "t/index.html link explorar.html?forma=2",
+    "pass": true
+  },
+  {
+    "check": "t/index.html link explorar.html?forma=3",
+    "pass": true
+  },
+  {
+    "check": "t/index.html link ../index.html",
+    "pass": true
+  },
+  {
+    "check": "t/index.html aria-controls nav",
+    "pass": true
+  },
+  {
+    "check": "t/index.html no meta demo language",
+    "pass": true
+  },
+  {
+    "check": "t/seleccion.html single h1",
+    "pass": true
+  },
+  {
+    "check": "t/seleccion.html current navigation",
+    "pass": true
+  },
+  {
+    "check": "t/seleccion.html main landmark",
+    "pass": true
+  },
+  {
+    "check": "t/seleccion.html no native fields",
+    "pass": true
+  },
+  {
+    "check": "t/seleccion.html all IDs unique",
+    "pass": true
+  },
+  {
+    "check": "t/seleccion.html link ../style.css",
+    "pass": true
+  },
+  {
+    "check": "t/seleccion.html link ../app.js",
+    "pass": true
+  },
+  {
+    "check": "t/seleccion.html fragment #main",
+    "pass": true
+  },
+  {
+    "check": "t/seleccion.html link index.html",
+    "pass": true
+  },
+  {
+    "check": "t/seleccion.html link index.html",
+    "pass": true
+  },
+  {
+    "check": "t/seleccion.html link explorar.html",
+    "pass": true
+  },
+  {
+    "check": "t/seleccion.html link seleccion.html",
+    "pass": true
+  },
+  {
+    "check": "t/seleccion.html link explorar.html",
+    "pass": true
+  },
+  {
+    "check": "t/seleccion.html link ../index.html",
+    "pass": true
+  },
+  {
+    "check": "t/seleccion.html aria-controls nav",
+    "pass": true
+  },
+  {
+    "check": "t/seleccion.html no meta demo language",
+    "pass": true
+  },
+  {
+    "check": "u/explorar.html single h1",
+    "pass": true
+  },
+  {
+    "check": "u/explorar.html current navigation",
+    "pass": true
+  },
+  {
+    "check": "u/explorar.html main landmark",
+    "pass": true
+  },
+  {
+    "check": "u/explorar.html no native fields",
+    "pass": true
+  },
+  {
+    "check": "u/explorar.html all IDs unique",
+    "pass": true
+  },
+  {
+    "check": "u/explorar.html link ../style.css",
+    "pass": true
+  },
+  {
+    "check": "u/explorar.html link ../app.js",
+    "pass": true
+  },
+  {
+    "check": "u/explorar.html fragment #main",
+    "pass": true
+  },
+  {
+    "check": "u/explorar.html link index.html",
+    "pass": true
+  },
+  {
+    "check": "u/explorar.html link index.html",
+    "pass": true
+  },
+  {
+    "check": "u/explorar.html link explorar.html",
+    "pass": true
+  },
+  {
+    "check": "u/explorar.html link seleccion.html",
+    "pass": true
+  },
+  {
+    "check": "u/explorar.html link seleccion.html",
+    "pass": true
+  },
+  {
+    "check": "u/explorar.html link ../index.html",
+    "pass": true
+  },
+  {
+    "check": "u/explorar.html aria-controls nav",
+    "pass": true
+  },
+  {
+    "check": "u/explorar.html aria-controls choices",
+    "pass": true
+  },
+  {
+    "check": "u/explorar.html no meta demo language",
+    "pass": true
+  },
+  {
+    "check": "u/index.html single h1",
+    "pass": true
+  },
+  {
+    "check": "u/index.html current navigation",
+    "pass": true
+  },
+  {
+    "check": "u/index.html main landmark",
+    "pass": true
+  },
+  {
+    "check": "u/index.html no native fields",
+    "pass": true
+  },
+  {
+    "check": "u/index.html all IDs unique",
+    "pass": true
+  },
+  {
+    "check": "u/index.html link ../style.css",
+    "pass": true
+  },
+  {
+    "check": "u/index.html link ../app.js",
+    "pass": true
+  },
+  {
+    "check": "u/index.html fragment #main",
+    "pass": true
+  },
+  {
+    "check": "u/index.html link index.html",
+    "pass": true
+  },
+  {
+    "check": "u/index.html link index.html",
+    "pass": true
+  },
+  {
+    "check": "u/index.html link explorar.html",
+    "pass": true
+  },
+  {
+    "check": "u/index.html link seleccion.html",
+    "pass": true
+  },
+  {
+    "check": "u/index.html link explorar.html",
+    "pass": true
+  },
+  {
+    "check": "u/index.html link explorar.html?forma=0",
+    "pass": true
+  },
+  {
+    "check": "u/index.html link explorar.html?forma=1",
+    "pass": true
+  },
+  {
+    "check": "u/index.html link explorar.html?forma=2",
+    "pass": true
+  },
+  {
+    "check": "u/index.html link explorar.html?forma=3",
+    "pass": true
+  },
+  {
+    "check": "u/index.html link ../index.html",
+    "pass": true
+  },
+  {
+    "check": "u/index.html aria-controls nav",
+    "pass": true
+  },
+  {
+    "check": "u/index.html no meta demo language",
+    "pass": true
+  },
+  {
+    "check": "u/seleccion.html single h1",
+    "pass": true
+  },
+  {
+    "check": "u/seleccion.html current navigation",
+    "pass": true
+  },
+  {
+    "check": "u/seleccion.html main landmark",
+    "pass": true
+  },
+  {
+    "check": "u/seleccion.html no native fields",
+    "pass": true
+  },
+  {
+    "check": "u/seleccion.html all IDs unique",
+    "pass": true
+  },
+  {
+    "check": "u/seleccion.html link ../style.css",
+    "pass": true
+  },
+  {
+    "check": "u/seleccion.html link ../app.js",
+    "pass": true
+  },
+  {
+    "check": "u/seleccion.html fragment #main",
+    "pass": true
+  },
+  {
+    "check": "u/seleccion.html link index.html",
+    "pass": true
+  },
+  {
+    "check": "u/seleccion.html link index.html",
+    "pass": true
+  },
+  {
+    "check": "u/seleccion.html link explorar.html",
+    "pass": true
+  },
+  {
+    "check": "u/seleccion.html link seleccion.html",
+    "pass": true
+  },
+  {
+    "check": "u/seleccion.html link explorar.html",
+    "pass": true
+  },
+  {
+    "check": "u/seleccion.html link ../index.html",
+    "pass": true
+  },
+  {
+    "check": "u/seleccion.html aria-controls nav",
+    "pass": true
+  },
+  {
+    "check": "u/seleccion.html no meta demo language",
+    "pass": true
+  },
+  {
+    "check": "v/explorar.html single h1",
+    "pass": true
+  },
+  {
+    "check": "v/explorar.html current navigation",
+    "pass": true
+  },
+  {
+    "check": "v/explorar.html main landmark",
+    "pass": true
+  },
+  {
+    "check": "v/explorar.html no native fields",
+    "pass": true
+  },
+  {
+    "check": "v/explorar.html all IDs unique",
+    "pass": true
+  },
+  {
+    "check": "v/explorar.html link ../style.css",
+    "pass": true
+  },
+  {
+    "check": "v/explorar.html link ../app.js",
+    "pass": true
+  },
+  {
+    "check": "v/explorar.html fragment #main",
+    "pass": true
+  },
+  {
+    "check": "v/explorar.html link index.html",
+    "pass": true
+  },
+  {
+    "check": "v/explorar.html link index.html",
+    "pass": true
+  },
+  {
+    "check": "v/explorar.html link explorar.html",
+    "pass": true
+  },
+  {
+    "check": "v/explorar.html link seleccion.html",
+    "pass": true
+  },
+  {
+    "check": "v/explorar.html link seleccion.html",
+    "pass": true
+  },
+  {
+    "check": "v/explorar.html link ../index.html",
+    "pass": true
+  },
+  {
+    "check": "v/explorar.html aria-controls nav",
+    "pass": true
+  },
+  {
+    "check": "v/explorar.html aria-controls choices",
+    "pass": true
+  },
+  {
+    "check": "v/explorar.html no meta demo language",
+    "pass": true
+  },
+  {
+    "check": "v/index.html single h1",
+    "pass": true
+  },
+  {
+    "check": "v/index.html current navigation",
+    "pass": true
+  },
+  {
+    "check": "v/index.html main landmark",
+    "pass": true
+  },
+  {
+    "check": "v/index.html no native fields",
+    "pass": true
+  },
+  {
+    "check": "v/index.html all IDs unique",
+    "pass": true
+  },
+  {
+    "check": "v/index.html link ../style.css",
+    "pass": true
+  },
+  {
+    "check": "v/index.html link ../app.js",
+    "pass": true
+  },
+  {
+    "check": "v/index.html fragment #main",
+    "pass": true
+  },
+  {
+    "check": "v/index.html link index.html",
+    "pass": true
+  },
+  {
+    "check": "v/index.html link index.html",
+    "pass": true
+  },
+  {
+    "check": "v/index.html link explorar.html",
+    "pass": true
+  },
+  {
+    "check": "v/index.html link seleccion.html",
+    "pass": true
+  },
+  {
+    "check": "v/index.html link explorar.html",
+    "pass": true
+  },
+  {
+    "check": "v/index.html link explorar.html?forma=0",
+    "pass": true
+  },
+  {
+    "check": "v/index.html link explorar.html?forma=1",
+    "pass": true
+  },
+  {
+    "check": "v/index.html link explorar.html?forma=2",
+    "pass": true
+  },
+  {
+    "check": "v/index.html link explorar.html?forma=3",
+    "pass": true
+  },
+  {
+    "check": "v/index.html link ../index.html",
+    "pass": true
+  },
+  {
+    "check": "v/index.html aria-controls nav",
+    "pass": true
+  },
+  {
+    "check": "v/index.html no meta demo language",
+    "pass": true
+  },
+  {
+    "check": "v/seleccion.html single h1",
+    "pass": true
+  },
+  {
+    "check": "v/seleccion.html current navigation",
+    "pass": true
+  },
+  {
+    "check": "v/seleccion.html main landmark",
+    "pass": true
+  },
+  {
+    "check": "v/seleccion.html no native fields",
+    "pass": true
+  },
+  {
+    "check": "v/seleccion.html all IDs unique",
+    "pass": true
+  },
+  {
+    "check": "v/seleccion.html link ../style.css",
+    "pass": true
+  },
+  {
+    "check": "v/seleccion.html link ../app.js",
+    "pass": true
+  },
+  {
+    "check": "v/seleccion.html fragment #main",
+    "pass": true
+  },
+  {
+    "check": "v/seleccion.html link index.html",
+    "pass": true
+  },
+  {
+    "check": "v/seleccion.html link index.html",
+    "pass": true
+  },
+  {
+    "check": "v/seleccion.html link explorar.html",
+    "pass": true
+  },
+  {
+    "check": "v/seleccion.html link seleccion.html",
+    "pass": true
+  },
+  {
+    "check": "v/seleccion.html link explorar.html",
+    "pass": true
+  },
+  {
+    "check": "v/seleccion.html link ../index.html",
+    "pass": true
+  },
+  {
+    "check": "v/seleccion.html aria-controls nav",
+    "pass": true
+  },
+  {
+    "check": "v/seleccion.html no meta demo language",
+    "pass": true
+  },
+  {
+    "check": "JS syntax node --check",
+    "pass": true
+  }
+]

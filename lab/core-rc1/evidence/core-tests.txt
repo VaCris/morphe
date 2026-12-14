@@ -1,0 +1,27 @@
+test_empty_evidence (__main__.Decision.test_empty_evidence) ... ok
+test_fail (__main__.Decision.test_fail) ... ok
+test_invalid_checks (__main__.Decision.test_invalid_checks) ... ok
+test_missing (__main__.Decision.test_missing) ... ok
+test_no_human (__main__.Decision.test_no_human) ... ok
+test_partial_human (__main__.Decision.test_partial_human) ... ok
+test_pending (__main__.Decision.test_pending) ... ok
+test_ready (__main__.Decision.test_ready) ... ok
+test_reject (__main__.Decision.test_reject) ... ok
+test_broken_ref (__main__.Structure.test_broken_ref) ... ok
+test_cosmetic (__main__.Structure.test_cosmetic) ... ok
+test_dup_id (__main__.Structure.test_dup_id) ... ok
+test_empty (__main__.Structure.test_empty) ... ok
+test_meta (__main__.Structure.test_meta) ... ok
+test_native_warning (__main__.Structure.test_native_warning) ... ok
+test_near (__main__.Structure.test_near) ... ok
+test_repeated_entry (__main__.Structure.test_repeated_entry) ... ok
+test_s04 (__main__.Structure.test_s04) ... ok
+test_s05 (__main__.Structure.test_s05) ... ok
+test_s06 (__main__.Structure.test_s06) ... ok
+test_traversal (__main__.Structure.test_traversal) ... ok
+test_unnamed (__main__.Structure.test_unnamed) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.052s
+
+OK

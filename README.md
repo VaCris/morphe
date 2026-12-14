@@ -4,7 +4,7 @@
 
 MORPHÉ is an open-source research project for a web design agent skill that learns from real websites, adapts to individual workflows, challenges design decisions, and builds reusable knowledge through controlled experiments.
 
-> Status: foundation / pre-alpha. A local experimental skill candidate and initial ATLAS library are available; production promotion, automated research and persistent learning are pending. Exploratory benchmark results are documented in lab/.
+> Status: first beta candidate (v0.1.0-beta.1). Experimental Agent Skill for local installation. Not production-certified.
 
 ## The approach
 
@@ -33,7 +33,7 @@ The modules are conceptual responsibilities, not separate agents. Initial implem
 - [Security](SECURITY.md)
 - [Changelog](CHANGELOG.md)
 
-Try the [local experimental pnpm installation](experimental/README.md). There is no published package or production release yet. Contributions to the evaluation protocol and design are welcome.
+Try the [local experimental pnpm installation](experimental/README.md). Distribution is through GitHub pre-releases; the npm package remains private. Contributions to the evaluation protocol and design are welcome.
 
 ## License
 

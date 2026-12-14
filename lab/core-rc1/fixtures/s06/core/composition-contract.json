@@ -1,0 +1,9 @@
+{
+  "status": "candidate",
+  "task": "Explorar y guardar cuatro formas",
+  "directions": [
+    {"id":"Z","entry":"z.html","unit":"forma","access":"indice_expandible","work":"detalle_documento","closure":"coleccion_dialogo","hero":"indice_operativo","motion":"espaciado_por_estado; transicion_entre_documentos_opcional","fallback":"enlace_HTML"},
+    {"id":"AA","entry":"aa.html","unit":"forma","access":"selector_de_estudio","work":"visor_multimedia","closure":"coleccion_dialogo","hero":"escena_centrada","motion":"parallax_decorativo; video_manual","fallback":"imagen_fija"},
+    {"id":"AB","entry":"ab.html","unit":"par_de_formas","access":"seleccion_independiente","work":"comparacion_simultanea","closure":"coleccion_dialogo","hero":"comparador_operativo","motion":"sin_movimiento_necesario","fallback":"comparacion_estatica"}
+  ]
+}

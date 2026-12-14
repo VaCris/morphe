@@ -1,0 +1,16 @@
+{
+  "state": "candidate",
+  "missing": [
+    "canon",
+    "visual_review",
+    "real_navigation",
+    "storage",
+    "accessibility_review",
+    "performance",
+    "reviewed_product_transfer"
+  ],
+  "failed": [],
+  "human_approval_recorded": false,
+  "human_rejection_recorded": false,
+  "auto_promote": false
+}

@@ -1,11 +1,15 @@
 {
   "name": "morphe-alpha",
-  "version": "0.1.0-alpha.17.1",
+  "version": "0.1.0-beta.1",
   "private": true,
-  "description": "Experimental MORPHÉ Agent Skill installer",
+  "description": "MORPHÉ Adaptive Design Intelligence — beta Agent Skill installer",
   "license": "Apache-2.0",
-  "engines": { "node": ">=20" },
-  "bin": { "morphe-alpha": "scripts/morphe-alpha.mjs" },
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "morphe-alpha": "scripts/morphe-alpha.mjs"
+  },
   "scripts": {
     "lab:headless": "node adapters/kilo/morphe-headless.mjs",
     "lab:inspect": "node adapters/kilo/morphe-inspect.mjs",
@@ -42,6 +46,9 @@
     "atlas/visual-observations.jsonl",
     "atlas/ART-DIRECTION.md",
     "atlas/SOURCES.md",
-    "atlas/VISUAL-TAXONOMY.md"
+    "atlas/VISUAL-TAXONOMY.md",
+    "experimental/morphe-alpha/references/RC1-COMPOSITION.md",
+    "experimental/morphe-alpha/references/RC1-INTERACTION.md",
+    "experimental/morphe-alpha/references/RC1-VALIDATION.md"
   ]
 }

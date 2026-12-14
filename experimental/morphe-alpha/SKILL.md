@@ -3,7 +3,7 @@ name: morphe-alpha
 description: Use when designing, redesigning, implementing or reviewing web interfaces, particularly when generic visual patterns, irrelevant copy, sector fit or preservation of existing functionality matter.
 ---
 
-# MORPHÉ — experimental 0.1.0-alpha.12
+# MORPHÉ — 0.1.0-beta.1
 
 This is a candidate for local experiments, not a validated production skill. Deliver the requested outcome; do not stop at research or a plan. Respect user scope and runtime permissions.
 
@@ -48,3 +48,37 @@ Use the exact candidate list from morphe_synthesis_template or morphe_plan_templ
 For advice, return the concrete direction and main trade-off. For implementation, read `references/VISUAL-QA.md` from this skill directory. Create or edit actual authorized target files, read them back or inspect the diff. In native write content, use real line breaks (JSON encoding once), not literal backslash-n sequences as file formatting. Inspect actual entry links for declared executable scripts and styles, especially required_links in status. For dynamic pages inspect initial state, exact control/data value matching, empty-state handling and actual event updates; no static pass proves these. Run appropriate source checks, then inspect and repair the rendered result when a browser is available. Use the bundled `scripts/qa.py` for a static HTML entry only; for frameworks use the existing project build/tests and rendered output. Keep browser, functional and accessibility checks pending when not executed. Never imply a real reservation or transaction succeeded when it was only simulated. Use available tests and deterministic calculations for material numeric claims. Distinguish bookings, demand or other signals from unsupported conclusions. Never invent statistics, testimonials, research, completed checks or measured outcomes. If rendering or a check is unavailable, state what remains pending.
 
 Before finalizing, review the actual deliverable: contextual fit, originality, content relevance, primary action, functional preservation and evidence integrity. Fix in-scope issues where authorized; report outside-scope risks without changing them. Give the user the result, material decisions, actual checks and remaining limitations. Do not persist private preferences or feedback, modify this skill, or publish anything automatically. PROFILE, EVOLUTION and automatic research remain experimental work outside this installer.
+
+## Composition, interaction and adversarial review
+
+For substantial design work, read:
+
+- `references/RC1-COMPOSITION.md`
+- `references/RC1-INTERACTION.md`
+- `references/RC1-VALIDATION.md`
+
+Apply these guides within the existing authorized workflow,
+registered blueprint and capability boundaries. They do not
+authorize new operations or replace CORE state transitions.
+
+Derive composition from actual content, task hierarchy,
+interaction, identity and responsive behavior.
+
+Compare materially distinct directions when justified.
+Do not confuse cosmetic variation or semantic HTML
+differences with demonstrated design originality.
+
+Use contextual typography, functional motion,
+accessible custom controls and progressive enhancement.
+
+Remove unnecessary metanarrative copy without concealing
+functional instructions or required disclosures.
+
+Treat structural heuristics as review signals, not proof
+of aesthetic quality or accessibility compliance.
+
+Experimental RC1 validators remain laboratory tools.
+They are not mandatory runtime dependencies.
+
+Never claim human approval or production readiness
+from automated tests alone.

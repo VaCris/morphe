@@ -1,0 +1,60 @@
+{
+  "scope": "RC1, laboratorio histórico S04–S06",
+  "checks": {
+    "canon": {
+      "status": "pending",
+      "evidence": "Repositorio original no inspeccionado en esta ronda"
+    },
+    "task": {
+      "status": "pass",
+      "evidence": "fixtures/s06/README.md: explorar y guardar cuatro formas"
+    },
+    "structure_review": {
+      "status": "pass",
+      "evidence": "evidence/s04-audit.json, s05-audit.json, s06-audit.json; revisión heurística"
+    },
+    "responsive": {
+      "status": "pass",
+      "evidence": "fixtures/s06/evidence/qa.json; cuatro anchos, alcance laboratorio"
+    },
+    "critical_flow": {
+      "status": "pass",
+      "evidence": "fixtures/s06/evidence/qa.json; guardado, selección y eliminación embebidos"
+    },
+    "keyboard": {
+      "status": "pass",
+      "evidence": "fixtures/s06/evidence/qa.json; rutas concretas, no auditoría exhaustiva"
+    },
+    "reduced_motion": {
+      "status": "pass",
+      "evidence": "fixtures/s06/evidence/qa.json; modos normal y reducido"
+    },
+    "visual_review": {
+      "status": "pending",
+      "evidence": "Capturas existentes, evaluación estética humana sin registrar"
+    },
+    "real_navigation": {
+      "status": "pending",
+      "evidence": "Chromium bloquea navegación HTTP y origen simulado (ERR_BLOCKED_BY_ADMINISTRATOR)"
+    },
+    "storage": {
+      "status": "pending",
+      "evidence": "Persistencia entre recargas no validada"
+    },
+    "accessibility_review": {
+      "status": "pending",
+      "evidence": "Sin lector de pantalla ni contraste exhaustivo"
+    },
+    "performance": {
+      "status": "pending",
+      "evidence": "Sin mediciones reales de animación"
+    },
+    "reviewed_product_transfer": {
+      "status": "pending",
+      "evidence": "Sin transferencia a casos sectoriales previamente revisados"
+    }
+  },
+  "human": {
+    "decision": "pending"
+  }
+}

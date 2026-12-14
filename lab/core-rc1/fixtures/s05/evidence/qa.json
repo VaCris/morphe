@@ -1,0 +1,806 @@
+[
+  {
+    "check": "w/1440/reduce/h1",
+    "pass": true
+  },
+  {
+    "check": "w/1440/reduce/width",
+    "pass": true
+  },
+  {
+    "check": "w/1440/reduce/buttons width",
+    "pass": true
+  },
+  {
+    "check": "w/1440/reduce/save",
+    "pass": true
+  },
+  {
+    "check": "w/1440/reduce/unique",
+    "pass": true
+  },
+  {
+    "check": "w/1440/reduce/remove",
+    "pass": true
+  },
+  {
+    "check": "w/1440/reduce/no exceptions",
+    "pass": true
+  },
+  {
+    "check": "w/1440/reduce/reduced motion",
+    "pass": true
+  },
+  {
+    "check": "w/1440/reduce/storage fallback",
+    "pass": true
+  },
+  {
+    "check": "w/1440/no-preference/h1",
+    "pass": true
+  },
+  {
+    "check": "w/1440/no-preference/width",
+    "pass": true
+  },
+  {
+    "check": "w/1440/no-preference/buttons width",
+    "pass": true
+  },
+  {
+    "check": "w/1440/no-preference/save",
+    "pass": true
+  },
+  {
+    "check": "w/1440/no-preference/unique",
+    "pass": true
+  },
+  {
+    "check": "w/1440/no-preference/remove",
+    "pass": true
+  },
+  {
+    "check": "w/1440/no-preference/no exceptions",
+    "pass": true
+  },
+  {
+    "check": "w/1440/no-preference/storage fallback",
+    "pass": true
+  },
+  {
+    "check": "w/390/reduce/h1",
+    "pass": true
+  },
+  {
+    "check": "w/390/reduce/width",
+    "pass": true
+  },
+  {
+    "check": "w/390/reduce/buttons width",
+    "pass": true
+  },
+  {
+    "check": "w/390/reduce/save",
+    "pass": true
+  },
+  {
+    "check": "w/390/reduce/unique",
+    "pass": true
+  },
+  {
+    "check": "w/390/reduce/remove",
+    "pass": true
+  },
+  {
+    "check": "w/390/reduce/no exceptions",
+    "pass": true
+  },
+  {
+    "check": "w/390/reduce/reduced motion",
+    "pass": true
+  },
+  {
+    "check": "w/390/reduce/storage fallback",
+    "pass": true
+  },
+  {
+    "check": "w/390/no-preference/h1",
+    "pass": true
+  },
+  {
+    "check": "w/390/no-preference/width",
+    "pass": true
+  },
+  {
+    "check": "w/390/no-preference/buttons width",
+    "pass": true
+  },
+  {
+    "check": "w/390/no-preference/save",
+    "pass": true
+  },
+  {
+    "check": "w/390/no-preference/unique",
+    "pass": true
+  },
+  {
+    "check": "w/390/no-preference/remove",
+    "pass": true
+  },
+  {
+    "check": "w/390/no-preference/no exceptions",
+    "pass": true
+  },
+  {
+    "check": "w/390/no-preference/storage fallback",
+    "pass": true
+  },
+  {
+    "check": "w/320/reduce/h1",
+    "pass": true
+  },
+  {
+    "check": "w/320/reduce/width",
+    "pass": true
+  },
+  {
+    "check": "w/320/reduce/buttons width",
+    "pass": true
+  },
+  {
+    "check": "w/320/reduce/save",
+    "pass": true
+  },
+  {
+    "check": "w/320/reduce/unique",
+    "pass": true
+  },
+  {
+    "check": "w/320/reduce/remove",
+    "pass": true
+  },
+  {
+    "check": "w/320/reduce/no exceptions",
+    "pass": true
+  },
+  {
+    "check": "w/320/reduce/reduced motion",
+    "pass": true
+  },
+  {
+    "check": "w/320/reduce/storage fallback",
+    "pass": true
+  },
+  {
+    "check": "w/320/no-preference/h1",
+    "pass": true
+  },
+  {
+    "check": "w/320/no-preference/width",
+    "pass": true
+  },
+  {
+    "check": "w/320/no-preference/buttons width",
+    "pass": true
+  },
+  {
+    "check": "w/320/no-preference/save",
+    "pass": true
+  },
+  {
+    "check": "w/320/no-preference/unique",
+    "pass": true
+  },
+  {
+    "check": "w/320/no-preference/remove",
+    "pass": true
+  },
+  {
+    "check": "w/320/no-preference/no exceptions",
+    "pass": true
+  },
+  {
+    "check": "w/320/no-preference/storage fallback",
+    "pass": true
+  },
+  {
+    "check": "x/1440/reduce/h1",
+    "pass": true
+  },
+  {
+    "check": "x/1440/reduce/width",
+    "pass": true
+  },
+  {
+    "check": "x/1440/reduce/buttons width",
+    "pass": true
+  },
+  {
+    "check": "x/1440/reduce/choose",
+    "pass": true
+  },
+  {
+    "check": "x/1440/reduce/keyboard",
+    "pass": true
+  },
+  {
+    "check": "x/1440/reduce/unique",
+    "pass": true
+  },
+  {
+    "check": "x/1440/reduce/dialog",
+    "pass": true
+  },
+  {
+    "check": "x/1440/reduce/escape",
+    "pass": true
+  },
+  {
+    "check": "x/1440/reduce/remove",
+    "pass": true
+  },
+  {
+    "check": "x/1440/reduce/no exceptions",
+    "pass": true
+  },
+  {
+    "check": "x/1440/reduce/reduced motion",
+    "pass": true
+  },
+  {
+    "check": "x/1440/reduce/storage fallback",
+    "pass": true
+  },
+  {
+    "check": "x/1440/no-preference/h1",
+    "pass": true
+  },
+  {
+    "check": "x/1440/no-preference/width",
+    "pass": true
+  },
+  {
+    "check": "x/1440/no-preference/buttons width",
+    "pass": true
+  },
+  {
+    "check": "x/1440/no-preference/choose",
+    "pass": true
+  },
+  {
+    "check": "x/1440/no-preference/keyboard",
+    "pass": true
+  },
+  {
+    "check": "x/1440/no-preference/unique",
+    "pass": true
+  },
+  {
+    "check": "x/1440/no-preference/dialog",
+    "pass": true
+  },
+  {
+    "check": "x/1440/no-preference/escape",
+    "pass": true
+  },
+  {
+    "check": "x/1440/no-preference/remove",
+    "pass": true
+  },
+  {
+    "check": "x/1440/no-preference/no exceptions",
+    "pass": true
+  },
+  {
+    "check": "x/1440/no-preference/storage fallback",
+    "pass": true
+  },
+  {
+    "check": "x/390/reduce/h1",
+    "pass": true
+  },
+  {
+    "check": "x/390/reduce/width",
+    "pass": true
+  },
+  {
+    "check": "x/390/reduce/buttons width",
+    "pass": true
+  },
+  {
+    "check": "x/390/reduce/choose",
+    "pass": true
+  },
+  {
+    "check": "x/390/reduce/keyboard",
+    "pass": true
+  },
+  {
+    "check": "x/390/reduce/unique",
+    "pass": true
+  },
+  {
+    "check": "x/390/reduce/dialog",
+    "pass": true
+  },
+  {
+    "check": "x/390/reduce/escape",
+    "pass": true
+  },
+  {
+    "check": "x/390/reduce/remove",
+    "pass": true
+  },
+  {
+    "check": "x/390/reduce/no exceptions",
+    "pass": true
+  },
+  {
+    "check": "x/390/reduce/reduced motion",
+    "pass": true
+  },
+  {
+    "check": "x/390/reduce/storage fallback",
+    "pass": true
+  },
+  {
+    "check": "x/390/no-preference/h1",
+    "pass": true
+  },
+  {
+    "check": "x/390/no-preference/width",
+    "pass": true
+  },
+  {
+    "check": "x/390/no-preference/buttons width",
+    "pass": true
+  },
+  {
+    "check": "x/390/no-preference/choose",
+    "pass": true
+  },
+  {
+    "check": "x/390/no-preference/keyboard",
+    "pass": true
+  },
+  {
+    "check": "x/390/no-preference/unique",
+    "pass": true
+  },
+  {
+    "check": "x/390/no-preference/dialog",
+    "pass": true
+  },
+  {
+    "check": "x/390/no-preference/escape",
+    "pass": true
+  },
+  {
+    "check": "x/390/no-preference/remove",
+    "pass": true
+  },
+  {
+    "check": "x/390/no-preference/no exceptions",
+    "pass": true
+  },
+  {
+    "check": "x/390/no-preference/storage fallback",
+    "pass": true
+  },
+  {
+    "check": "x/320/reduce/h1",
+    "pass": true
+  },
+  {
+    "check": "x/320/reduce/width",
+    "pass": true
+  },
+  {
+    "check": "x/320/reduce/buttons width",
+    "pass": true
+  },
+  {
+    "check": "x/320/reduce/choose",
+    "pass": true
+  },
+  {
+    "check": "x/320/reduce/keyboard",
+    "pass": true
+  },
+  {
+    "check": "x/320/reduce/unique",
+    "pass": true
+  },
+  {
+    "check": "x/320/reduce/dialog",
+    "pass": true
+  },
+  {
+    "check": "x/320/reduce/escape",
+    "pass": true
+  },
+  {
+    "check": "x/320/reduce/remove",
+    "pass": true
+  },
+  {
+    "check": "x/320/reduce/no exceptions",
+    "pass": true
+  },
+  {
+    "check": "x/320/reduce/reduced motion",
+    "pass": true
+  },
+  {
+    "check": "x/320/reduce/storage fallback",
+    "pass": true
+  },
+  {
+    "check": "x/320/no-preference/h1",
+    "pass": true
+  },
+  {
+    "check": "x/320/no-preference/width",
+    "pass": true
+  },
+  {
+    "check": "x/320/no-preference/buttons width",
+    "pass": true
+  },
+  {
+    "check": "x/320/no-preference/choose",
+    "pass": true
+  },
+  {
+    "check": "x/320/no-preference/keyboard",
+    "pass": true
+  },
+  {
+    "check": "x/320/no-preference/unique",
+    "pass": true
+  },
+  {
+    "check": "x/320/no-preference/dialog",
+    "pass": true
+  },
+  {
+    "check": "x/320/no-preference/escape",
+    "pass": true
+  },
+  {
+    "check": "x/320/no-preference/remove",
+    "pass": true
+  },
+  {
+    "check": "x/320/no-preference/no exceptions",
+    "pass": true
+  },
+  {
+    "check": "x/320/no-preference/storage fallback",
+    "pass": true
+  },
+  {
+    "check": "y/1440/reduce/h1",
+    "pass": true
+  },
+  {
+    "check": "y/1440/reduce/width",
+    "pass": true
+  },
+  {
+    "check": "y/1440/reduce/buttons width",
+    "pass": true
+  },
+  {
+    "check": "y/1440/reduce/initial bound",
+    "pass": true
+  },
+  {
+    "check": "y/1440/reduce/next",
+    "pass": true
+  },
+  {
+    "check": "y/1440/reduce/last bound",
+    "pass": true
+  },
+  {
+    "check": "y/1440/reduce/keyboard",
+    "pass": true
+  },
+  {
+    "check": "y/1440/reduce/unique",
+    "pass": true
+  },
+  {
+    "check": "y/1440/reduce/drawer",
+    "pass": true
+  },
+  {
+    "check": "y/1440/reduce/remove",
+    "pass": true
+  },
+  {
+    "check": "y/1440/reduce/escape",
+    "pass": true
+  },
+  {
+    "check": "y/1440/reduce/no exceptions",
+    "pass": true
+  },
+  {
+    "check": "y/1440/reduce/reduced motion",
+    "pass": true
+  },
+  {
+    "check": "y/1440/reduce/storage fallback",
+    "pass": true
+  },
+  {
+    "check": "y/1440/no-preference/h1",
+    "pass": true
+  },
+  {
+    "check": "y/1440/no-preference/width",
+    "pass": true
+  },
+  {
+    "check": "y/1440/no-preference/buttons width",
+    "pass": true
+  },
+  {
+    "check": "y/1440/no-preference/initial bound",
+    "pass": true
+  },
+  {
+    "check": "y/1440/no-preference/next",
+    "pass": true
+  },
+  {
+    "check": "y/1440/no-preference/last bound",
+    "pass": true
+  },
+  {
+    "check": "y/1440/no-preference/keyboard",
+    "pass": true
+  },
+  {
+    "check": "y/1440/no-preference/unique",
+    "pass": true
+  },
+  {
+    "check": "y/1440/no-preference/drawer",
+    "pass": true
+  },
+  {
+    "check": "y/1440/no-preference/remove",
+    "pass": true
+  },
+  {
+    "check": "y/1440/no-preference/escape",
+    "pass": true
+  },
+  {
+    "check": "y/1440/no-preference/no exceptions",
+    "pass": true
+  },
+  {
+    "check": "y/1440/no-preference/storage fallback",
+    "pass": true
+  },
+  {
+    "check": "y/390/reduce/h1",
+    "pass": true
+  },
+  {
+    "check": "y/390/reduce/width",
+    "pass": true
+  },
+  {
+    "check": "y/390/reduce/buttons width",
+    "pass": true
+  },
+  {
+    "check": "y/390/reduce/initial bound",
+    "pass": true
+  },
+  {
+    "check": "y/390/reduce/next",
+    "pass": true
+  },
+  {
+    "check": "y/390/reduce/last bound",
+    "pass": true
+  },
+  {
+    "check": "y/390/reduce/keyboard",
+    "pass": true
+  },
+  {
+    "check": "y/390/reduce/unique",
+    "pass": true
+  },
+  {
+    "check": "y/390/reduce/drawer",
+    "pass": true
+  },
+  {
+    "check": "y/390/reduce/remove",
+    "pass": true
+  },
+  {
+    "check": "y/390/reduce/escape",
+    "pass": true
+  },
+  {
+    "check": "y/390/reduce/no exceptions",
+    "pass": true
+  },
+  {
+    "check": "y/390/reduce/reduced motion",
+    "pass": true
+  },
+  {
+    "check": "y/390/reduce/storage fallback",
+    "pass": true
+  },
+  {
+    "check": "y/390/no-preference/h1",
+    "pass": true
+  },
+  {
+    "check": "y/390/no-preference/width",
+    "pass": true
+  },
+  {
+    "check": "y/390/no-preference/buttons width",
+    "pass": true
+  },
+  {
+    "check": "y/390/no-preference/initial bound",
+    "pass": true
+  },
+  {
+    "check": "y/390/no-preference/next",
+    "pass": true
+  },
+  {
+    "check": "y/390/no-preference/last bound",
+    "pass": true
+  },
+  {
+    "check": "y/390/no-preference/keyboard",
+    "pass": true
+  },
+  {
+    "check": "y/390/no-preference/unique",
+    "pass": true
+  },
+  {
+    "check": "y/390/no-preference/drawer",
+    "pass": true
+  },
+  {
+    "check": "y/390/no-preference/remove",
+    "pass": true
+  },
+  {
+    "check": "y/390/no-preference/escape",
+    "pass": true
+  },
+  {
+    "check": "y/390/no-preference/no exceptions",
+    "pass": true
+  },
+  {
+    "check": "y/390/no-preference/storage fallback",
+    "pass": true
+  },
+  {
+    "check": "y/320/reduce/h1",
+    "pass": true
+  },
+  {
+    "check": "y/320/reduce/width",
+    "pass": true
+  },
+  {
+    "check": "y/320/reduce/buttons width",
+    "pass": true
+  },
+  {
+    "check": "y/320/reduce/initial bound",
+    "pass": true
+  },
+  {
+    "check": "y/320/reduce/next",
+    "pass": true
+  },
+  {
+    "check": "y/320/reduce/last bound",
+    "pass": true
+  },
+  {
+    "check": "y/320/reduce/keyboard",
+    "pass": true
+  },
+  {
+    "check": "y/320/reduce/unique",
+    "pass": true
+  },
+  {
+    "check": "y/320/reduce/drawer",
+    "pass": true
+  },
+  {
+    "check": "y/320/reduce/remove",
+    "pass": true
+  },
+  {
+    "check": "y/320/reduce/escape",
+    "pass": true
+  },
+  {
+    "check": "y/320/reduce/no exceptions",
+    "pass": true
+  },
+  {
+    "check": "y/320/reduce/reduced motion",
+    "pass": true
+  },
+  {
+    "check": "y/320/reduce/storage fallback",
+    "pass": true
+  },
+  {
+    "check": "y/320/no-preference/h1",
+    "pass": true
+  },
+  {
+    "check": "y/320/no-preference/width",
+    "pass": true
+  },
+  {
+    "check": "y/320/no-preference/buttons width",
+    "pass": true
+  },
+  {
+    "check": "y/320/no-preference/initial bound",
+    "pass": true
+  },
+  {
+    "check": "y/320/no-preference/next",
+    "pass": true
+  },
+  {
+    "check": "y/320/no-preference/last bound",
+    "pass": true
+  },
+  {
+    "check": "y/320/no-preference/keyboard",
+    "pass": true
+  },
+  {
+    "check": "y/320/no-preference/unique",
+    "pass": true
+  },
+  {
+    "check": "y/320/no-preference/drawer",
+    "pass": true
+  },
+  {
+    "check": "y/320/no-preference/remove",
+    "pass": true
+  },
+  {
+    "check": "y/320/no-preference/escape",
+    "pass": true
+  },
+  {
+    "check": "y/320/no-preference/no exceptions",
+    "pass": true
+  },
+  {
+    "check": "y/320/no-preference/storage fallback",
+    "pass": true
+  }
+]
