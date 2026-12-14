@@ -1,9 +1,10 @@
-name: ATLAS private-history candidate checks
+name: ATLAS history and creative candidate checks
 
 on:
   push:
     branches:
       - lab/atlas-history-store-v1
+      - lab/creative-synthesis-v1
     paths:
       - 'lab/chatgpt/v0.3.0-atlas-integration/**'
       - '.github/workflows/atlas-history.yml'
