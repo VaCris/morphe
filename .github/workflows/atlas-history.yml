@@ -5,6 +5,7 @@ on:
     branches:
       - lab/atlas-history-store-v1
       - lab/creative-synthesis-v1
+      - lab/visual-rhythm-type-v1
     paths:
       - 'lab/chatgpt/v0.3.0-atlas-integration/**'
       - '.github/workflows/atlas-history.yml'
