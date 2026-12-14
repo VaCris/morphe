@@ -1,8 +1,6 @@
 <p align="center">
   <img src="assets/brand/morphe-logo.png" alt="MORPHÉ — Adaptive Design Intelligence" width="680">
 </p>
-
-<p align="center"><strong>Adaptive Design Intelligence by Vidal.</strong></p>
 <p align="center">English · <a href="README.es.md">Español</a></p>
 <p align="center">
   <a href="https://github.com/VaCris/morphe/releases/tag/v0.1.0-beta.1"><img alt="Release: v0.1.0-beta.1" src="https://img.shields.io/badge/release-v0.1.0--beta.1-008b80"></a>
