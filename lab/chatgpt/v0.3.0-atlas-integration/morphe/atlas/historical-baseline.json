@@ -1,0 +1,48 @@
+{
+  "source_commit": "e370c68694b9358cb00fce3ed2dd58b97a3f1343",
+  "source_path": "lab/chatgpt/v0.3.0-candidate/evidence/evaluations-09-15.json",
+  "source_blob": "b43c17897a93e56b27f208f73c1468c53905dda9",
+  "scope": "first-presented R1, EXP-09–15, full evaluations only",
+  "first_deliveries": [
+    {
+      "experiment": "EXP-09",
+      "mean": 2.375
+    },
+    {
+      "experiment": "EXP-10",
+      "mean": 2.375
+    },
+    {
+      "experiment": "EXP-11",
+      "mean": 1.25
+    },
+    {
+      "experiment": "EXP-12",
+      "mean": 3
+    },
+    {
+      "experiment": "EXP-13",
+      "mean": 2.125
+    },
+    {
+      "experiment": "EXP-14",
+      "mean": 3.75
+    },
+    {
+      "experiment": "EXP-15",
+      "mean": 2
+    }
+  ],
+  "mean": 2.4107142857142856,
+  "axis_means": {
+    "originalidad": 2.2857142857142856,
+    "identidad_visual": 2.4285714285714284,
+    "composicion": 2.4285714285714284,
+    "experiencia_usuario": 2.5714285714285716,
+    "adaptacion_sector": 2.7142857142857144,
+    "tipografia": 2.142857142857143,
+    "economia_textual": 2.142857142857143,
+    "componentes": 2.5714285714285716
+  },
+  "limits": "Descriptive historical data from one evaluator; no matched ATLAS control, causal attribution or inferred approval."
+}

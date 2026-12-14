@@ -1,0 +1,33 @@
+name: ATLAS candidate checks
+
+on:
+  push:
+    branches:
+      - lab/chatgpt-v0.3.0-candidate
+    paths:
+      - 'lab/chatgpt/v0.3.0-atlas-integration/**'
+      - '.github/workflows/atlas-candidate.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  atlas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch exact public commit without credentials
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          git init .
+          git fetch --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" "${GITHUB_SHA}"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Run complete portable ATLAS suite
+        shell: bash
+        working-directory: lab/chatgpt/v0.3.0-atlas-integration/morphe
+        run: |
+          set -Eeuo pipefail
+          python3 --version
+          python3 -B -m unittest discover -s tests -v

@@ -1,0 +1,438 @@
+{
+  "axes": [
+    "originalidad",
+    "identidad_visual",
+    "composicion",
+    "experiencia_usuario",
+    "adaptacion_sector",
+    "tipografia",
+    "economia_textual",
+    "componentes"
+  ],
+  "records": [
+    {
+      "experiment": "EXP-09",
+      "version": "R1",
+      "ratings": {
+        "originalidad": 3,
+        "identidad_visual": 3,
+        "composicion": 2,
+        "experiencia_usuario": 2,
+        "adaptacion_sector": 3,
+        "tipografia": 1,
+        "economia_textual": 1,
+        "componentes": 4
+      },
+      "global_mean": 2.375,
+      "scope": "full",
+      "source": "user evaluation in this conversation",
+      "approval": "not inferred"
+    },
+    {
+      "experiment": "EXP-09",
+      "version": "R2",
+      "ratings": {
+        "originalidad": 5,
+        "identidad_visual": 5,
+        "composicion": 4,
+        "experiencia_usuario": 2,
+        "adaptacion_sector": 4,
+        "tipografia": 4,
+        "economia_textual": 4,
+        "componentes": 4
+      },
+      "global_mean": 4,
+      "scope": "full",
+      "source": "user evaluation in this conversation",
+      "approval": "not inferred"
+    },
+    {
+      "experiment": "EXP-09",
+      "version": "R2.1",
+      "ratings": {
+        "experiencia_usuario": 5,
+        "componentes": 5,
+        "visualizacion_prendas": 5
+      },
+      "global_mean": null,
+      "scope": "partial",
+      "source": "user evaluation in this conversation",
+      "approval": "not inferred"
+    },
+    {
+      "experiment": "EXP-10",
+      "version": "R1",
+      "ratings": {
+        "originalidad": 3,
+        "identidad_visual": 3,
+        "composicion": 3,
+        "experiencia_usuario": 2,
+        "adaptacion_sector": 2,
+        "tipografia": 2,
+        "economia_textual": 2,
+        "componentes": 2
+      },
+      "global_mean": 2.375,
+      "scope": "full",
+      "source": "user evaluation in this conversation",
+      "approval": "not inferred"
+    },
+    {
+      "experiment": "EXP-10",
+      "version": "R2",
+      "ratings": {
+        "originalidad": 3,
+        "identidad_visual": 3,
+        "composicion": 3,
+        "experiencia_usuario": 3,
+        "adaptacion_sector": 3,
+        "tipografia": 3,
+        "economia_textual": 4,
+        "componentes": 2
+      },
+      "global_mean": 3,
+      "scope": "full",
+      "source": "user evaluation in this conversation",
+      "approval": "not inferred"
+    },
+    {
+      "experiment": "EXP-10",
+      "version": "R3",
+      "ratings": {
+        "originalidad": 2,
+        "identidad_visual": 4,
+        "composicion": 4,
+        "experiencia_usuario": 5,
+        "adaptacion_sector": 4,
+        "tipografia": 4,
+        "economia_textual": 4,
+        "componentes": 4
+      },
+      "global_mean": 3.875,
+      "scope": "full",
+      "source": "user evaluation in this conversation",
+      "approval": "not inferred"
+    },
+    {
+      "experiment": "EXP-10",
+      "version": "R4",
+      "ratings": {
+        "originalidad": 2,
+        "identidad_visual": 5,
+        "composicion": 3,
+        "experiencia_usuario": 4
+      },
+      "global_mean": null,
+      "scope": "partial",
+      "source": "user evaluation in this conversation",
+      "approval": "not inferred"
+    },
+    {
+      "experiment": "EXP-10",
+      "version": "R5",
+      "ratings": {
+        "originalidad": 4,
+        "identidad_visual": 5,
+        "composicion": 5,
+        "experiencia_usuario": 5
+      },
+      "global_mean": null,
+      "scope": "partial",
+      "source": "user evaluation in this conversation",
+      "approval": "not inferred"
+    },
+    {
+      "experiment": "EXP-11",
+      "version": "R1",
+      "ratings": {
+        "originalidad": 1,
+        "identidad_visual": 1,
+        "composicion": 1,
+        "experiencia_usuario": 2,
+        "adaptacion_sector": 2,
+        "tipografia": 1,
+        "economia_textual": 1,
+        "componentes": 1
+      },
+      "global_mean": 1.25,
+      "scope": "full",
+      "source": "user evaluation in this conversation",
+      "approval": "not inferred"
+    },
+    {
+      "experiment": "EXP-11",
+      "version": "R2",
+      "ratings": {
+        "originalidad": 1,
+        "identidad_visual": 1,
+        "composicion": 1,
+        "experiencia_usuario": 2,
+        "adaptacion_sector": 1,
+        "tipografia": 1,
+        "economia_textual": 1,
+        "componentes": 1
+      },
+      "global_mean": 1.125,
+      "scope": "full",
+      "source": "user evaluation in this conversation",
+      "approval": "not inferred"
+    },
+    {
+      "experiment": "EXP-11",
+      "version": "R3",
+      "ratings": {
+        "originalidad": 4,
+        "identidad_visual": 3,
+        "composicion": 3,
+        "experiencia_usuario": 4,
+        "adaptacion_sector": 3,
+        "tipografia": 3,
+        "economia_textual": 3,
+        "componentes": 3
+      },
+      "global_mean": 3.25,
+      "scope": "full",
+      "source": "user evaluation in this conversation",
+      "approval": "not inferred"
+    },
+    {
+      "experiment": "EXP-11",
+      "version": "R3.1",
+      "ratings": {
+        "identidad_visual": 2,
+        "composicion": 2,
+        "experiencia_usuario": 2,
+        "tipografia": 2,
+        "componentes": 2
+      },
+      "global_mean": null,
+      "scope": "partial",
+      "source": "user evaluation in this conversation",
+      "approval": "not inferred"
+    },
+    {
+      "experiment": "EXP-11",
+      "version": "R3.2",
+      "ratings": {
+        "gestion_servicios": 4
+      },
+      "global_mean": null,
+      "scope": "partial",
+      "source": "user evaluation in this conversation",
+      "approval": "not inferred"
+    },
+    {
+      "experiment": "EXP-12",
+      "version": "R1",
+      "ratings": {
+        "originalidad": 2,
+        "identidad_visual": 3,
+        "composicion": 4,
+        "experiencia_usuario": 3,
+        "adaptacion_sector": 3,
+        "tipografia": 3,
+        "economia_textual": 3,
+        "componentes": 3
+      },
+      "global_mean": 3,
+      "scope": "full",
+      "source": "user evaluation in this conversation",
+      "approval": "not inferred"
+    },
+    {
+      "experiment": "EXP-12",
+      "version": "R2",
+      "ratings": {
+        "identidad_visual": 4,
+        "experiencia_usuario": 4,
+        "componentes": 4,
+        "calidad_cartografica": 2
+      },
+      "global_mean": null,
+      "scope": "partial",
+      "source": "user evaluation in this conversation",
+      "approval": "not inferred"
+    },
+    {
+      "experiment": "EXP-12",
+      "version": "R2.1",
+      "ratings": {
+        "calidad_cartografica": 1
+      },
+      "global_mean": null,
+      "scope": "partial",
+      "source": "user evaluation in this conversation",
+      "approval": "not inferred"
+    },
+    {
+      "experiment": "EXP-12",
+      "version": "R2.2",
+      "ratings": {
+        "calidad_cartografica": 2
+      },
+      "global_mean": null,
+      "scope": "partial",
+      "source": "user evaluation in this conversation",
+      "approval": "not inferred"
+    },
+    {
+      "experiment": "EXP-12",
+      "version": "R2.3",
+      "ratings": {
+        "calidad_cartografica": 3
+      },
+      "global_mean": null,
+      "scope": "partial",
+      "source": "user evaluation in this conversation",
+      "approval": "not inferred"
+    },
+    {
+      "experiment": "EXP-13",
+      "version": "R1",
+      "ratings": {
+        "originalidad": 2,
+        "identidad_visual": 2,
+        "composicion": 2,
+        "experiencia_usuario": 3,
+        "adaptacion_sector": 2,
+        "tipografia": 2,
+        "economia_textual": 2,
+        "componentes": 2
+      },
+      "global_mean": 2.125,
+      "scope": "full",
+      "source": "user evaluation in this conversation",
+      "approval": "not inferred"
+    },
+    {
+      "experiment": "EXP-13",
+      "version": "R2",
+      "ratings": {
+        "originalidad": 2,
+        "identidad_visual": 2,
+        "composicion": 2,
+        "experiencia_usuario": 3,
+        "adaptacion_sector": 2,
+        "tipografia": 2,
+        "economia_textual": 2,
+        "componentes": 2
+      },
+      "global_mean": 2.125,
+      "scope": "full",
+      "source": "user evaluation in this conversation",
+      "approval": "not inferred"
+    },
+    {
+      "experiment": "EXP-13",
+      "version": "R3",
+      "ratings": {
+        "originalidad": 3,
+        "identidad_visual": 3,
+        "composicion": 3,
+        "experiencia_usuario": 4,
+        "adaptacion_sector": 3,
+        "tipografia": 3,
+        "economia_textual": 3,
+        "componentes": 3
+      },
+      "global_mean": 3.125,
+      "scope": "full",
+      "source": "user evaluation in this conversation",
+      "approval": "not inferred"
+    },
+    {
+      "experiment": "EXP-13",
+      "version": "R3.1",
+      "ratings": {
+        "originalidad": 2,
+        "experiencia_usuario": 3,
+        "componentes": 3
+      },
+      "global_mean": null,
+      "scope": "partial",
+      "source": "user evaluation in this conversation",
+      "approval": "not inferred"
+    },
+    {
+      "experiment": "EXP-13",
+      "version": "R3.2",
+      "ratings": {
+        "experiencia_usuario": 5,
+        "componentes": 5
+      },
+      "global_mean": null,
+      "scope": "partial",
+      "source": "user evaluation in this conversation",
+      "approval": "not inferred"
+    },
+    {
+      "experiment": "EXP-14",
+      "version": "R1",
+      "ratings": {
+        "originalidad": 3,
+        "identidad_visual": 3,
+        "composicion": 3,
+        "experiencia_usuario": 4,
+        "adaptacion_sector": 5,
+        "tipografia": 4,
+        "economia_textual": 4,
+        "componentes": 4
+      },
+      "global_mean": 3.75,
+      "scope": "full",
+      "source": "user evaluation in this conversation",
+      "approval": "not inferred"
+    },
+    {
+      "experiment": "EXP-14",
+      "version": "R2",
+      "ratings": {
+        "originalidad": 5,
+        "identidad_visual": 5,
+        "composicion": 5,
+        "experiencia_usuario": 5
+      },
+      "global_mean": null,
+      "scope": "partial",
+      "source": "user evaluation in this conversation",
+      "approval": "not inferred"
+    },
+    {
+      "experiment": "EXP-15",
+      "version": "R1",
+      "ratings": {
+        "originalidad": 2,
+        "identidad_visual": 2,
+        "composicion": 2,
+        "experiencia_usuario": 2,
+        "adaptacion_sector": 2,
+        "tipografia": 2,
+        "economia_textual": 2,
+        "componentes": 2
+      },
+      "global_mean": 2,
+      "scope": "full",
+      "source": "user evaluation in this conversation",
+      "approval": "not inferred"
+    },
+    {
+      "experiment": "EXP-15",
+      "version": "R2",
+      "ratings": {
+        "originalidad": 4,
+        "identidad_visual": 4,
+        "composicion": 4,
+        "experiencia_usuario": 4,
+        "adaptacion_sector": 4,
+        "tipografia": 4,
+        "economia_textual": 4,
+        "componentes": 4
+      },
+      "global_mean": 4,
+      "scope": "full",
+      "source": "user evaluation in this conversation",
+      "approval": "not inferred"
+    }
+  ],
+  "limitations": "Single human evaluator; no external or controlled A/B testing. Partial evaluations not imputed."
+}
