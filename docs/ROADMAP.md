@@ -1,6 +1,8 @@
 # Roadmap
 
-Status: proposed, no release dates committed.
+Status: proposed, no future release dates committed.
+
+The first public experimental beta (v0.1.0-beta.1) was published on 2026-12-14, with verified package installation and reported local release checks. This does not establish that every milestone below met its research or promotion criterion. Priorities remain independent design evaluation, bounded runtime compatibility, privacy and reproducible transfer.
 
 | Milestone | Deliverable | Exit criterion |
 | --- | --- | --- |

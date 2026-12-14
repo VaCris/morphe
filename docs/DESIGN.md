@@ -2,6 +2,8 @@
 
 Author: Vidal. Status: proposed architecture, pre-alpha. Date: 2026-12-02.
 
+**Current status (2026-12-14):** the first public experimental beta is available. This document preserves original architectural decisions and historical alpha notes. See the [README](../README.md) for the current distribution. Laboratory capabilities remain distinct from runtime promotion.
+
 ## Purpose
 
 An open-source web design skill that consults multisector references, adapts its reasoning to the user, critiques proposals, anticipates risks and converts verified results into reusable knowledge. It does not enforce a fixed aesthetic or retrain model weights.
