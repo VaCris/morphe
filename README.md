@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="assets/brand/morphe-logo.png" alt="MORPHÉ — Adaptive Design Intelligence" width="680">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/morphe-logo-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/brand/morphe-logo.png">
+    <img src="assets/brand/morphe-logo.png" alt="MORPHÉ — Adaptive Design Intelligence" width="680">
+  </picture>
 </p>
 <p align="center">English · <a href="README.es.md">Español</a></p>
 <p align="center">
