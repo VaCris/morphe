@@ -1,0 +1,34 @@
+name: ATLAS private-history candidate checks
+
+on:
+  push:
+    branches:
+      - lab/atlas-history-store-v1
+    paths:
+      - 'lab/chatgpt/v0.3.0-atlas-integration/**'
+      - '.github/workflows/atlas-history.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch exact public commit without credentials
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          git init .
+          git fetch --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" "${GITHUB_SHA}"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Verify original local tool bytes
+        working-directory: lab/chatgpt/v0.3.0-atlas-integration/morphe/atlas/history
+        run: |
+          echo '2051e658cafffc0ac7617c9eaf30ab4369d347fd421a56239b1eb33cc6d1a9d3  MORPHE-EXPERIMENT-STORE.py' | sha256sum -c -
+          echo '4d2a2a08483569250368908802ed4c3dc25216f9cd16c0757801cfd325b87f2a  MORPHE-ATLAS-HISTORY.py' | sha256sum -c -
+      - name: Run portable ATLAS suite plus history integration
+        working-directory: lab/chatgpt/v0.3.0-atlas-integration/morphe
+        run: python3 -B -m unittest discover -s tests -v

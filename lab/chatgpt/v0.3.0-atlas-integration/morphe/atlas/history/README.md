@@ -1,0 +1,8 @@
+# Local experiment history candidate (not promoted)
+
+This directory contains byte-identical copies of the v1 Experiment Store and History Bridge. The adjacent history_workflow.py invokes the actual ATLAS packet CLI and combines it with an already initialized private store. Python 3.11+ on Linux is required. No real archive, evaluation, customer resource or private catalog belongs in Git or Actions.
+
+- Prepare: run atlas/history_workflow.py with --store PATH prepare --experiment EXP-NN --revision RN, optional --related EXP-NN, then -- followed by packet.py arguments. Redirect stdout to a private context JSON outside the checkout, with umask 077.
+- Deliver: pass the same target to deliver, plus --prototype, --evidence, --research (the exact private context), --desktop, --mobile and optional --extra. Evidence must bind both artifact_sha256 and history_context_sha256. The command checks current context before immutable registration and checks the archived gate afterward. A changed catalog requires preparing again before delivery.
+- Record feedback with the original Experiment Store evaluate command and verify the store before reuse. A new candidate is not an approved design. Do not infer missing ratings or replace lost prototypes with reconstructed bytes.
+- The default store remains local to the operator. CI uses a temporary synthetic archive and the real checked-in ATLAS catalog. It never reads an operator's workstation. This is a candidate workflow, not proof of automatic model consumption, actual screenshot validity, visual quality, or installation in a native skill runtime.
