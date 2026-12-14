@@ -2,8 +2,6 @@
   <img src="assets/brand/morphe-logo.png" alt="MORPHÉ — Adaptive Design Intelligence" width="680">
 </p>
 
-<h1 align="center">MORPHÉ</h1>
-
 <p align="center"><strong>Adaptive Design Intelligence by Vidal.</strong></p>
 <p align="center">English · <a href="README.es.md">Español</a></p>
 <p align="center">
