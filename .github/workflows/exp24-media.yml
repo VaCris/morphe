@@ -1,0 +1,28 @@
+name: EXP-24 archival media
+on:
+  push:
+    branches: [lab/exp24-audio-archive]
+    paths: ['.github/workflows/exp24-media.yml', 'lab/exp24/import.py']
+permissions:
+  contents: read
+jobs:
+  media:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch pinned script
+        env:
+          REV: ${{ github.sha }}
+        run: |
+          curl --fail --location --max-time 30 "https://raw.githubusercontent.com/VaCris/morphe/$REV/lab/exp24/import.py" -o import.py
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --disable-pip-version-check Pillow==12.0.0
+      - name: Acquire archival media
+        run: .venv/bin/python import.py
+      - name: Upload bounded assets
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: EXP24-MEDIA
+          path: media/
+          retention-days: 7
+          if-no-files-found: error
