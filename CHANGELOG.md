@@ -10,6 +10,9 @@
 - F2: maintainer opt-in contextual transfer gate for structured synthesis, validating exact section patterns, reference evidence kinds, viewport provenance and explicit gaps. Preserve prior runs and SC01.
 - F2: barrera opt-in del mantenedor para transferencias contextuales en síntesis; validar patrones de sección, tipos de evidencia, procedencia de viewport y brechas explícitas. Preservar ejecuciones previas y SC01.
 
+- F3: generate deterministic skills-only candidate from the pinned published ZIP; extend manual contextual discovery and transfer guidance, and expose opt-in read-only transfer validation in the portable packet. No runtime enforcement or installed account update is claimed.
+- F3: generar candidato reproducible skills-only desde el ZIP publicado verificado; extender recuperación y síntesis manuales y validación opt-in de solo lectura en el paquete portable. Sin afirmar enforcement ni actualización de la cuenta instalada.
+
 ## 0.1.0-beta.2 — published 2026-12-22 / publicada 2026-12-22
 
 ### Added / Añadido

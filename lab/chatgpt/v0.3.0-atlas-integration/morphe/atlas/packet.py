@@ -11,11 +11,12 @@ from source_router import CATEGORIES, TOPICS, load_sources, route
 from section_evidence import load_notes, select_notes
 from visual_comparison import load_comparisons, select_comparisons
 from evolution import related, cautions, research_plan
+import contextual_synthesis
 
 ROOT = Path(__file__).resolve().parent
 SOURCE_REVISION = "3960001791af2dd03ec660b6af6919711a10814a"
 
-def bundle(root, sector, page_type, intent, sections, analogies=(), ledger=None, project_key=None, topics=(), query="", categories=()):
+def bundle(root, sector, page_type, intent, sections, analogies=(), ledger=None, project_key=None, topics=(), query="", categories=(), contextual_transfers=False, transfer_proposal=None):
     if (ledger is None) != (project_key is None):
         raise ValueError("ledger and project key must be supplied together")
     if not sections or any(s not in SECTIONS for s in sections):
@@ -52,7 +53,7 @@ def bundle(root, sector, page_type, intent, sections, analogies=(), ledger=None,
     if ledger is not None:
         feedback = select_learning(load_learning(ledger, project_key), sector, page_type, intent, sections)
     matched_comparisons = select_comparisons(visual_comparisons, sector, page_type, intent, sections)
-    return {
+    result = {
         "schema": "morphe.atlas.packet/1",
         "source_revision": SOURCE_REVISION,
         "inventory": {"references": len(refs), "visual_observations": len(visuals), "patterns": len(patterns), "sources": discovery["source_count"]},
@@ -76,6 +77,26 @@ def bundle(root, sector, page_type, intent, sections, analogies=(), ledger=None,
                    "No design ranking, verified outcome or promotion is performed."]
     }
 
+    if transfer_proposal is not None and not contextual_transfers:
+        raise ValueError("transfer proposal requires --contextual-transfers")
+    if contextual_transfers:
+        state = {"packet": {"context": exact["context"], "patterns": exact["sections"]},
+                 "candidates": sorted({p["id"] for group in exact["sections"].values() for p in group["patterns"]})}
+        result["contextual_transfer_contract"] = contextual_synthesis.transfer_inventory(state)
+        if transfer_proposal is not None:
+            # Validate the complete same synthesis shape before the transfer gate.
+            # No CORE state, native commands or writes are performed here.
+            if not isinstance(transfer_proposal, dict) or "evidence_transfers" not in transfer_proposal:
+                raise ValueError("transfer proposal requires evidence_transfers")
+            payload = {k: v for k,v in transfer_proposal.items() if k != "evidence_transfers"}
+            contextual_synthesis.validate(payload, state["candidates"])
+            result["contextual_transfer_review"] = contextual_synthesis.validate_contextual_transfers(
+                state, payload["pattern_decisions"], transfer_proposal["evidence_transfers"])
+            result["contextual_transfer_runtime_limit"] = (
+                "Read-only decision-shape and transfer checks; technical commitments, CORE authorization, "
+                "implementation, browser behavior and aesthetic quality are not verified.")
+    return result
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("sector", "page-type", "intent"):
@@ -87,10 +108,17 @@ def main():
     parser.add_argument("--query", default="", help="Optional bilingual design-mechanism search")
     parser.add_argument("--ledger", type=Path)
     parser.add_argument("--project-key")
+    parser.add_argument("--contextual-transfers", action="store_true", help="Expose the exact F2 transfer contract without writing state")
+    parser.add_argument("--transfer-proposal", type=Path, help="Explicit local synthesis JSON file, read-only; requires --contextual-transfers")
     args = parser.parse_args()
     try:
+        if args.transfer_proposal and not args.contextual_transfers:
+            raise ValueError("transfer proposal requires --contextual-transfers")
+        proposal = json.loads(args.transfer_proposal.read_text(encoding="utf-8")) if args.transfer_proposal else None
+        if args.transfer_proposal and proposal is None:
+            raise ValueError("transfer proposal must be a JSON object")
         result = bundle(ROOT, args.sector, args.page_type, args.intent, args.section,
-                        args.analogy, args.ledger, args.project_key, args.topic, args.query, args.category)
+                        args.analogy, args.ledger, args.project_key, args.topic, args.query, args.category, args.contextual_transfers, proposal)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, indent=2, ensure_ascii=False))

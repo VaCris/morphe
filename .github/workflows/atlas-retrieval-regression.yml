@@ -95,6 +95,19 @@ jobs:
           python3 "$skill/core/workflow.py" --run-dir "$temp/f2-run" synthesize < "$temp/f2-valid.json" > "$temp/f2-result.json"
           python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); q=d["contextual_transfer_review"]; assert d["state"]=="planned"; assert q["status"]=="structural_checks_passed"; assert q["quality_verified"] is False; assert q["sections"][0]["missing_recorded_viewport_classes"]==["wide","narrow"]; assert d["completion_allowed"] is False' "$temp/f2-result.json"
 
+      - name: Build and verify skills-only F3 candidate from published beta.2
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          temp=$(mktemp -d)
+          trap 'rm -rf "$temp"' EXIT
+          # Read-only public immutable asset; no credentials or release mutations.
+          curl --fail --location --silent --show-error --retry 2 --max-time 90 \
+            "https://github.com/VaCris/morphe/releases/download/v0.1.0-beta.2/MORPHE-ChatGPT-v0.1.0-beta.2.zip" \
+            --output "$temp/beta2.zip"
+          echo "5d38fbe7697bd3f1af32901b951aa52813c49c90e1f71f4cc8829089539b36fa  $temp/beta2.zip" | sha256sum -c -
+          python3 -B tests/test_f3_runtime_parity.py "$temp/beta2.zip" "$temp"
+
   portable:
     name: Complete portable ATLAS and history suite
     runs-on: ubuntu-24.04

@@ -13,3 +13,22 @@ python3 -B lab/chatgpt/browser-plugin-update/build_candidate.py \
 The builder refuses an altered baseline, unexpected files, an existing output, or an unsupported version. It only reads the original and creates a separate candidate v0.1.0-beta.2. It generates a Markdown discovery index with all 59 sources, seven primary categories and 35 ordered topics, deriving entries directly from the same validated registry used by CORE. It adds manual discovery lookup to the original skill and explicitly preserves the historical REF/VIS/PAT evidence boundary. No executable scripts, remote services, native tools, private data or automated knowledge writes are added to the candidate plugin.
 
 For upload, ZIP the candidate contents with plugin.json at the root, excluding .codex-plugin/plugin.json if present (generated at install). On 2026-12-22 the beta.2 ZIP import was verified: 17/17 archive files and 10/10 cloud resources matched; three independent synthetic briefs (creative portfolio, restaurant dashboard and mobile app with no exact evidence) retrieved correct contextual leads across all seven categories. Historical REF/VIS/PAT evidence is unchanged. Keep the original package for rollback. External websites, actual product implementations and human aesthetic approval remain outside these checks.
+
+## F3 development candidate (beta.3 preparation)
+
+The original beta.1→beta.2 builder remains unchanged. Use the separate F3 builder with the immutable
+published beta.2 ZIP (SHA-256 pinned), not an installed or modified folder:
+
+```sh
+python3 -B lab/chatgpt/browser-plugin-update/build_f3.py \
+  --base-zip /path/to/MORPHE-ChatGPT-v0.1.0-beta.2.zip \
+  --output /path/to/new-MORPHE-ChatGPT-F3-candidate.zip
+```
+
+The deterministic ZIP has 19 files, preserves the plugin identity, icons, license, notices, exact
+historical catalog and legacy design guides, and adds two generated static resources for F1 routing
+and F2 transfer decisions. No executable scripts, external services or native runtime gate are shipped.
+The candidate manifest is beta.3 for development testing only; the published release and repository
+package version remain beta.2. Never overwrite a baseline or candidate. Roll back by retaining the
+original beta.2 ZIP; no session data is migrated. Import and independent fresh-chat behavior tests
+of this candidate are still pending, and publishing requires explicit maintainer review.
