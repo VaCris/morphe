@@ -1,0 +1,426 @@
+{
+  "baseline_commit": "b95f3aebf952fae7058e5da9e5096ee477421cf1",
+  "cases": [
+    {
+      "id": "explicit-design-system",
+      "query": {
+        "sector": "software",
+        "page_type": "operations-dashboard",
+        "intent": "review-records",
+        "sections": [
+          "dashboard"
+        ],
+        "topics": [
+          "design-system"
+        ],
+        "categories": [
+          "ui-components"
+        ]
+      },
+      "expected_first": "SRC-041",
+      "baseline": {
+        "legacy_sha256": "b194b5a287f19e944b54910873e6bab0e1bfab958ce918f51eb515d01167a647",
+        "occurrences": 38,
+        "unique": 14,
+        "first": "SRC-041",
+        "top_three": [
+          "SRC-041",
+          "SRC-043",
+          "SRC-042"
+        ]
+      }
+    },
+    {
+      "id": "explicit-app-prototyping",
+      "query": {
+        "sector": "software",
+        "page_type": "operations-dashboard",
+        "intent": "compare-locations",
+        "sections": [
+          "dashboard"
+        ],
+        "topics": [
+          "app-prototyping"
+        ],
+        "categories": [
+          "ux-product"
+        ]
+      },
+      "expected_first": "SRC-059",
+      "baseline": {
+        "legacy_sha256": "daa93b7133c3c6de8ed9f886bc9b048ca71b301e6cb591b48309b1f51a0bafa4",
+        "occurrences": 26,
+        "unique": 12,
+        "first": "SRC-059",
+        "top_three": [
+          "SRC-059",
+          "SRC-008",
+          "SRC-004"
+        ]
+      }
+    },
+    {
+      "id": "booking",
+      "query": {
+        "sector": "hospitality",
+        "page_type": "marketing-homepage",
+        "intent": "reserve",
+        "sections": [
+          "hero"
+        ],
+        "topics": [],
+        "categories": []
+      },
+      "expected_first": "SRC-008",
+      "baseline": {
+        "legacy_sha256": "baba859c827ddba4a784ba0deaacc6a951d4b979f515b6efc21ef74ef9c43a4f",
+        "occurrences": 34,
+        "unique": 25,
+        "first": "SRC-013",
+        "top_three": [
+          "SRC-013",
+          "SRC-025",
+          "SRC-026"
+        ]
+      }
+    },
+    {
+      "id": "portfolio-browse",
+      "query": {
+        "sector": "interior-design",
+        "page_type": "portfolio-homepage",
+        "intent": "browse-projects",
+        "sections": [
+          "hero"
+        ],
+        "topics": [],
+        "categories": []
+      },
+      "expected_first": "SRC-026",
+      "baseline": {
+        "legacy_sha256": "3af50b679701237b1d16559d0a883c4b0f3651c989469707a8842c092cde89fb",
+        "occurrences": 34,
+        "unique": 25,
+        "first": "SRC-013",
+        "top_three": [
+          "SRC-013",
+          "SRC-025",
+          "SRC-026"
+        ]
+      }
+    },
+    {
+      "id": "mobile-microinteraction",
+      "query": {
+        "sector": "software",
+        "page_type": "onboarding",
+        "intent": "microinteracciones",
+        "sections": [
+          "forms"
+        ],
+        "topics": [],
+        "categories": [
+          "motion"
+        ]
+      },
+      "expected_first": "SRC-036",
+      "baseline": {
+        "legacy_sha256": "cb8f96575163c05d6bb59e2f18c3768af561b6f658b37c3409add2ad19fe13a2",
+        "occurrences": 37,
+        "unique": 26,
+        "first": "SRC-008",
+        "top_three": [
+          "SRC-008",
+          "SRC-004",
+          "SRC-012"
+        ]
+      }
+    },
+    {
+      "id": "font-discovery",
+      "query": {
+        "sector": "creative-services",
+        "page_type": "portfolio-homepage",
+        "intent": "fuentes",
+        "sections": [
+          "hero"
+        ],
+        "topics": [],
+        "categories": [
+          "typography"
+        ]
+      },
+      "expected_first": "SRC-048",
+      "baseline": {
+        "legacy_sha256": "2bf338659221ebb9dab72fcf4e8efd614210a1c9dcc84d319d3c90cc518e5e1a",
+        "occurrences": 36,
+        "unique": 27,
+        "first": "SRC-013",
+        "top_three": [
+          "SRC-013",
+          "SRC-025",
+          "SRC-026"
+        ]
+      }
+    },
+    {
+      "id": "store-assets",
+      "query": {
+        "sector": "software",
+        "page_type": "unknown-page",
+        "intent": "capturas de app store",
+        "sections": [],
+        "topics": [],
+        "categories": []
+      },
+      "expected_first": "SRC-047",
+      "baseline": {
+        "legacy_sha256": "34fdcfc95443d6d94e1a4c58c5881240328a937552830a738529e959be4fe2a9",
+        "occurrences": 0,
+        "unique": 0,
+        "first": null,
+        "top_three": []
+      }
+    },
+    {
+      "id": "dark-mode",
+      "query": {
+        "sector": "creative-services",
+        "page_type": "portfolio-homepage",
+        "intent": "modo oscuro",
+        "sections": [
+          "hero"
+        ],
+        "topics": [],
+        "categories": []
+      },
+      "expected_first": "SRC-056",
+      "baseline": {
+        "legacy_sha256": "b64ae85a58bffcd8e6fee9cce6722a23c500d7fe0f728c77e768acdd908eb0c4",
+        "occurrences": 34,
+        "unique": 25,
+        "first": "SRC-013",
+        "top_three": [
+          "SRC-013",
+          "SRC-025",
+          "SRC-026"
+        ]
+      }
+    },
+    {
+      "id": "minimalism",
+      "query": {
+        "sector": "creative-services",
+        "page_type": "portfolio-homepage",
+        "intent": "minimalismo",
+        "sections": [
+          "hero"
+        ],
+        "topics": [],
+        "categories": []
+      },
+      "expected_first": "SRC-055",
+      "baseline": {
+        "legacy_sha256": "1f1ba876fafeadd4ee8f62bf14819435d0e3273f04fdd264b3cded48469c90a4",
+        "occurrences": 34,
+        "unique": 25,
+        "first": "SRC-013",
+        "top_three": [
+          "SRC-013",
+          "SRC-025",
+          "SRC-026"
+        ]
+      }
+    },
+    {
+      "id": "explicit-topic-over-category",
+      "query": {
+        "sector": "software",
+        "page_type": "onboarding",
+        "intent": "review-records",
+        "sections": [
+          "forms"
+        ],
+        "topics": [
+          "app-prototyping"
+        ],
+        "categories": [
+          "motion"
+        ]
+      },
+      "expected_first": "SRC-059",
+      "baseline": {
+        "legacy_sha256": "c82182ba89c7f855d259bab2424567c2dcf98408b082fd0849648b5f399f5a20",
+        "occurrences": 38,
+        "unique": 26,
+        "first": "SRC-059",
+        "top_three": [
+          "SRC-059",
+          "SRC-008",
+          "SRC-004"
+        ]
+      }
+    },
+    {
+      "id": "unknown",
+      "query": {
+        "sector": "unknown-sector",
+        "page_type": "unknown-page",
+        "intent": "unknown-task",
+        "sections": [],
+        "topics": [],
+        "categories": []
+      },
+      "expected_first": null,
+      "baseline": {
+        "legacy_sha256": "50a7b48e9dd57a920500bb3de9ef0740e31d5602084d87cf5f553481e49978e2",
+        "occurrences": 0,
+        "unique": 0,
+        "first": null,
+        "top_three": []
+      }
+    },
+    {
+      "id": "operational-table",
+      "query": {
+        "sector": "commerce-operations",
+        "page_type": "operations-table",
+        "intent": "compare-records",
+        "sections": [
+          "table"
+        ],
+        "topics": [],
+        "categories": []
+      },
+      "expected_first": "SRC-008",
+      "baseline": {
+        "legacy_sha256": "ad64b3eba20461305ace0f6c59a39b9f7c9b53627c8981b7ab35dd54b4f6816f",
+        "occurrences": 20,
+        "unique": 12,
+        "first": "SRC-008",
+        "top_three": [
+          "SRC-008",
+          "SRC-004",
+          "SRC-012"
+        ]
+      }
+    },
+    {
+      "id": "sector-portfolio",
+      "query": {
+        "sector": "interior-design",
+        "page_type": "portfolio-homepage",
+        "intent": "unknown-task",
+        "sections": [],
+        "topics": [],
+        "categories": []
+      },
+      "expected_first": "SRC-026",
+      "baseline": {
+        "legacy_sha256": "52dd8c62735ff929979216c9c6a1c00992fa05d56f597b7ed5f507444a8fb7b7",
+        "occurrences": 18,
+        "unique": 18,
+        "first": "SRC-020",
+        "top_three": [
+          "SRC-020",
+          "SRC-028",
+          "SRC-002"
+        ]
+      }
+    },
+    {
+      "id": "sector-hospitality",
+      "query": {
+        "sector": "hospitality",
+        "page_type": "marketing-homepage",
+        "intent": "unknown-task",
+        "sections": [],
+        "topics": [],
+        "categories": []
+      },
+      "expected_first": "SRC-025",
+      "baseline": {
+        "legacy_sha256": "53b1f4b64b9dcd482ecb5d64a46970ce7425b4a7b247aed3e9c78f9e92ddb35b",
+        "occurrences": 18,
+        "unique": 18,
+        "first": "SRC-020",
+        "top_three": [
+          "SRC-020",
+          "SRC-028",
+          "SRC-002"
+        ]
+      }
+    }
+  ],
+  "packet_baselines": [
+    {
+      "query": {
+        "sector": "hospitality",
+        "page_type": "marketing-homepage",
+        "intent": "reserve",
+        "sections": [
+          "hero",
+          "forms"
+        ]
+      },
+      "sha256": "27352a70d801d730a7f3043bc0bfcc8b7dc1decf8f1cf8e8531c229e63b171cc"
+    },
+    {
+      "query": {
+        "sector": "interior-design",
+        "page_type": "portfolio-homepage",
+        "intent": "browse-projects",
+        "sections": [
+          "gallery",
+          "editorial"
+        ]
+      },
+      "sha256": "10fff84f78b53fbdd1834ff154008c1f2f7d9af684a5c2d9320423af22aa93ef"
+    },
+    {
+      "query": {
+        "sector": "furniture",
+        "page_type": "catalog-homepage",
+        "intent": "browse-products",
+        "sections": [
+          "catalog"
+        ]
+      },
+      "sha256": "892671a8f5c1f10522c92f734e558e7ccc8193fdbe08c9969ad146f5ff1c2eae"
+    },
+    {
+      "query": {
+        "sector": "infrastructure-monitoring",
+        "page_type": "operations-dashboard",
+        "intent": "monitor-health",
+        "sections": [
+          "dashboard",
+          "table"
+        ]
+      },
+      "sha256": "43f9348bac94fec12d83c2ef05a4cfe0dafafc3a8a702d87fd55bf1e352a4d83"
+    },
+    {
+      "query": {
+        "sector": "commerce-operations",
+        "page_type": "operations-table",
+        "intent": "compare-records",
+        "sections": [
+          "table"
+        ]
+      },
+      "sha256": "a555ed934cb8ea5ba64f142c282cc414db4f1a50724eb88a99afdb586b0c819f"
+    },
+    {
+      "query": {
+        "sector": "unknown-sector",
+        "page_type": "unknown-page",
+        "intent": "unknown-intent",
+        "sections": [
+          "forms"
+        ]
+      },
+      "sha256": "2f9e1535ee1683662fd64dfeea051412fc660668490b65f4a67d827d0a7406cd"
+    }
+  ]
+}

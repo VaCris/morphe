@@ -63,7 +63,7 @@ jobs:
           cmp atlas/sources.jsonl "$skill/atlas/sources.jsonl"
           cmp atlas/source_router.py "$skill/atlas/source_router.py"
           python3 "$skill/atlas/source_router.py" --sector software --page-type operations-dashboard --intent compare-locations --section dashboard --category ux-product --topic app-prototyping > "$temp/data.json"
-          python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["source_count"] == 59; assert d["topics"]["app-prototyping"]["sources"][0]["id"] == "SRC-059"; assert all(x["status"]=="discovery_lead" for x in d["categories"]["ux-product"]["sources"])' "$temp/data.json"
+          python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["source_count"] == 59; assert d["topics"]["app-prototyping"]["sources"][0]["id"] == "SRC-059"; assert all(x["status"]=="discovery_lead" for x in d["categories"]["ux-product"]["sources"]); q=d["research_queue"]; assert q["recommended_ids"][0]=="SRC-059"; assert len(q["sources"])==len({x["id"] for x in q["sources"]}); assert all(x["status"]=="discovery_lead" for x in q["sources"])' "$temp/data.json"
           if node "$temp/package/scripts/morphe-alpha.mjs" install --project "$temp/project"; then
             echo "Existing installation incorrectly overwritten"; exit 1
           fi

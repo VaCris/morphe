@@ -4,7 +4,9 @@
 
 - F0: synchronize the integration branch, consolidate legacy workflows and exercise the same full regression suites on PRs and integration pushes. Add a stable aggregate gate and versioned beta.2 coverage floor, with explicit opt-in browser coverage.
 - F0: sincronizar la rama de integración, consolidar workflows anteriores y ejecutar las mismas suites completas en PR y pushes de integración. Añadir una barrera agregada estable y una línea base de cobertura versionada, con navegador opt-in explícito.
-- No runtime, source catalog, package version or released artifact changes / Sin cambios en runtime, catálogo, versión del paquete ni artefactos publicados.
+- No runtime, source catalog, package version or released artifact changes / Sin cambios en runtime, catálogo, versión del paquete ni artefactos publicados. (F0 only / solo F0).
+- F1: add a deterministic, deduplicated research queue for new discovery packets; preserve legacy groups, exact evidence and the source inventory. Contextual topic hints are bounded and unverified.
+- F1: añadir una cola determinista de investigación sin duplicados en nuevos paquetes; preservar grupos anteriores, evidencia exacta e inventario. Las sugerencias contextuales son acotadas y no verificadas.
 
 ## 0.1.0-beta.2 — published 2026-12-22 / publicada 2026-12-22
 

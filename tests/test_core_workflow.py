@@ -80,10 +80,19 @@ class CoreTests(unittest.TestCase):
         discovery = result['packet']['discovery']
         self.assertEqual(discovery['topics']['app-prototyping']['sources'][0]['id'], 'SRC-059')
         self.assertIn('SRC-059', {r['id'] for r in discovery['categories']['ux-product']['sources']})
+        queue = discovery['research_queue']
+        self.assertEqual(queue['recommended_ids'][0], 'SRC-059')
+        self.assertEqual(len(queue['sources']), len({r['id'] for r in queue['sources']}))
         self.assertEqual(self.call('packet', '--part', 'discovery')['data'], discovery)
         self.assertEqual(result['packet']['patterns']['dashboard']['patterns'], [])
         state_path = self.run / 'state.json'
         state = json.loads(state_path.read_text())
+        # Prepared beta.2 packets have discovery groups but no research queue.
+        del state['packet']['discovery']['research_queue']
+        state_path.write_text(json.dumps(state))
+        before = state_path.read_bytes()
+        self.assertEqual(self.call('packet', '--part', 'discovery')['data'], state['packet']['discovery'])
+        self.assertEqual(state_path.read_bytes(), before)
         del state['packet']['discovery']
         state_path.write_text(json.dumps(state))
         before = state_path.read_bytes()

@@ -20,6 +20,8 @@ python3 atlas/source_router.py --sector creative-services --page-type portfolio-
 ```
 59 public resource URLs, seven primary categories and 35 discovery topics. Earlier topic ranks remain stable; new focused topics provide specialized routes. Category groups are ID-ordered, not quality rankings. All results are discovery leads; they do not resolve exact-context evidence gaps. Run with `--help` for available categories/topics. The installer includes its Python router and JSONL; CORE's prepared packet exposes discovery separately from candidate patterns. The existing historical lab observations are preserved.
 
+Development F1 adds `research_queue` without changing any legacy group or schema identifier. Use `research_queue.recommended_ids` (at most six) and resolve each ID in `research_queue.sources`; each source appears once with provenance and all matching routes. Explicit topics take precedence, then selected categories, recognized intent, requested sections, bounded sector/page hints and broad page type. These are editorial discovery suggestions, not verified sector coverage. The entire queue remains available if more leads are needed. See [F1 retrieval evaluation](../docs/F1-ATLAS-RETRIEVAL.md) for the matched fixtures and limitations.
+
 ## Text query (unchanged)
 
 ```bash

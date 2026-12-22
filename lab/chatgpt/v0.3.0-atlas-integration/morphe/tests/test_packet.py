@@ -20,6 +20,10 @@ class PacketTests(unittest.TestCase):
         self.assertIn({"kind":"section", "section":"forms", "status":"no_matches"}, data["research_gaps"])
         self.assertEqual(data["discovery"]["sections"]["forms"]["sources"][0]["id"], "SRC-008")
         self.assertEqual(data["discovery"]["sections"]["forms"]["status"], "discovery_leads_only")
+        queue = data["discovery"]["research_queue"]
+        self.assertEqual(queue["recommended_ids"][0], "SRC-008")
+        self.assertEqual(len(queue["sources"]), len({row["id"] for row in queue["sources"]}))
+        self.assertEqual(queue["sector_coverage"], "unverified")
         self.assertEqual([r["id"] for r in data["section_evidence"]["matches"]["forms"]], ["SEC-005", "SEC-006", "SEC-008", "SEC-009"])
         self.assertTrue(all(r["match"] == "explicit_candidate_transfer" for r in data["section_evidence"]["matches"]["forms"]))
         self.assertEqual([r["id"] for r in data["visual_comparisons"]["matches"]["hero"]], ["CMP-002"])
