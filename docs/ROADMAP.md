@@ -26,6 +26,6 @@ Keep main and the beta.2 tag and assets unchanged during development. Each phase
 | F3 | Cross-runtime and ChatGPT skill parity | Independent prompts, resource integrity, rollback, limitations documented |
 | F4 | Release candidate verification | Reviewed regression results, reproducible packages, explicit maintainer release decision |
 
-See [F0 stabilization](F0-STABILIZATION.md). These are development priorities, not a claim of completed behavioral promotion.
+See [F0 stabilization](F0-STABILIZATION.md). See [F1 ATLAS retrieval](F1-ATLAS-RETRIEVAL.md) for its matched synthetic evaluation and additive contract. These are development priorities, not a claim of completed behavioral promotion.
 
 Start with Markdown, JSONL and Git; use Python standard library for local tooling, and browser tooling only when needed. Consider SQLite or MCP only after demonstrated constraints. Do not build speculative infrastructure before validating behavior.

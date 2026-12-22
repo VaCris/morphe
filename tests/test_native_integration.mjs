@@ -35,6 +35,10 @@ test('installed native bridge uses real bound CORE and rejects stale completion'
   assert.equal(verify().status,1);
   assert.equal(call('status').data.run_dir,run);
   assert.equal(call('retrieve',{part:'patterns',section:'hero'}).data.data.status,'matches_found');
+  const discovery=call('retrieve',{part:'discovery'}).data.data;
+  assert.equal(discovery.source_count,59);
+  assert.equal(discovery.research_queue.recommended_ids[0],'SRC-008');
+  assert.equal(new Set(discovery.research_queue.sources.map(r=>r.id)).size,discovery.research_queue.sources.length);
   const template=call('plan_template').template;
   assert.deepEqual(template.pattern_decisions.map(x=>x.id),['PAT-001','PAT-002']);
   const planned=call('plan',{direction:'Synthetic editorial demo',layout:'Bounded container',media:'No image in fixture',typography:'System',components:'Link',responsive:'Fluid block',content:'Demo only',pattern_decisions:[{id:'PAT-001',use:false,reason:'No image'},{id:'PAT-002',use:false,reason:'Minimal test fixture'}]});

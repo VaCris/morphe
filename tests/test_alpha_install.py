@@ -45,6 +45,9 @@ class AlphaInstallTests(unittest.TestCase):
             self.assertEqual(data["source_count"], 59)
             self.assertEqual(data["topics"]["design-system"]["sources"][0]["id"], "SRC-041")
             self.assertEqual(len(data["categories"]["ui-components"]["sources"]), 10)
+            queue = data["research_queue"]
+            self.assertEqual(queue["recommended_ids"][0], "SRC-041")
+            self.assertEqual(len(queue["sources"]), len({r["id"] for r in queue["sources"]}))
             self.assertFalse((skill / ".git").exists())
 
     def test_existing_install_is_preserved(self):
