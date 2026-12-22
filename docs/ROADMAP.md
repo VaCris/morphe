@@ -2,7 +2,7 @@
 
 Status: proposed, no future release dates committed.
 
-The first public experimental beta (v0.1.0-beta.1) was published on 2026-12-14, with verified package installation and reported local release checks. This does not establish that every milestone below met its research or promotion criterion. Priorities remain independent design evaluation, bounded runtime compatibility, privacy and reproducible transfer.
+The first public experimental beta (v0.1.0-beta.1) was published on 2026-12-14, with verified package installation and reported local release checks. This does not establish that every milestone below met its research or promotion criterion. Priorities remain independent design evaluation, bounded runtime compatibility, privacy and reproducible transfer. The beta.2 source candidate expands discovery routing to 59 resources, seven categories and 35 topics and includes a skills-only ChatGPT adaptation verified with three synthetic briefs. This is bounded integration evidence, not automatic promotion of laboratory rules.
 
 | Milestone | Deliverable | Exit criterion |
 | --- | --- | --- |

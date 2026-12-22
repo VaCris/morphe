@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - docs/atlas-source-catalog-20261222
+      - main
 
 permissions:
   contents: read
@@ -38,7 +39,9 @@ jobs:
           temp=$(mktemp -d)
           trap 'rm -rf "$temp"' EXIT
           npm pack --pack-destination "$temp" --ignore-scripts
-          tar -xzf "$temp/morphe-alpha-0.1.0-beta.1.tgz" -C "$temp"
+          version=$(node -p 'require("./package.json").version')
+          tar -xzf "$temp/morphe-alpha-$version.tgz" -C "$temp"
+          test "$(node -p "require('$temp/package/package.json').version")" = "$version"
           mkdir "$temp/project"
           node "$temp/package/scripts/morphe-alpha.mjs" install --project "$temp/project"
           skill="$temp/project/.agents/skills/morphe-alpha"
@@ -89,7 +92,7 @@ jobs:
       - name: Install pinned browser lab dependencies
         run: |
           python3 -m venv "$RUNNER_TEMP/morphe-venv"
-          "$RUNNER_TEMP/morphe-venv/bin/pip" install playwright==1.56.0 Pillow==11.3.0
+          "$RUNNER_TEMP/morphe-venv/bin/pip" install playwright==1.56.0 Pillow==11.3.0 beautifulsoup4==4.13.4
           "$RUNNER_TEMP/morphe-venv/bin/python" -m playwright install --with-deps chromium
       - name: Run opt-in CORE realization browser tests
         env:
@@ -97,6 +100,9 @@ jobs:
         run: |
           "$RUNNER_TEMP/morphe-venv/bin/python" -B -m unittest discover -s tests -p test_contract_realization.py -v
           "$RUNNER_TEMP/morphe-venv/bin/python" -B -m unittest discover -s tests -p test_realization_browser.py -v
+      - name: Run historical RC1 unit regression
+        working-directory: lab/core-rc1
+        run: '"$RUNNER_TEMP/morphe-venv/bin/python" -B scripts/test_core.py'
       - name: Run browser-enabled portable suite
         working-directory: lab/chatgpt/v0.3.0-atlas-integration/morphe
         env:

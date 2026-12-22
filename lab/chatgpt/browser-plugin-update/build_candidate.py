@@ -15,10 +15,22 @@ CANDIDATE_VERSION = '0.1.0-beta.2'
 SKILL = Path('skills/morphe/SKILL.md')
 REF = SKILL.parent / 'references'
 BASE_FILES = {
-    SKILL: 'dec091a4c7665a7fe96eca57539a5079d2f624b133e31f018d9ad2f586ae5191',
-    REF / 'ATLAS-CATALOG.md': '1d8d2a21e614c272f7fe020d0633f1ea6e41254f50b157ad79e06c994669c377',
-    REF / 'ATLAS-METHOD.md': '0b9d406675f43b59b9add4a2b120e4e5b0ee1eb9ed7d793c9766b9607c2954eb',
-    REF / 'RUNTIME.md': '06b15763e02d7185bfcb71023809f6303e2382898e0c848f844871ec15d26f58',
+    Path('LICENSE'): 'c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4',
+    Path('NOTICE'): '9e86c7571a1b4cd8e3a42436f7125b7ee45cee3072e187c27f32af3183b4cb7f',
+    Path('README.md'): 'c044784bbca807c283caf678f1269c47ee630c9cb674c5abc3e1049044e79ab2',
+    Path('SOURCE-MAP.md'): '2d2c4b371c1f3879fa8f93d92d58f6bad97bb3f16eb7a9c91c80aa931c02219e',
+    Path('assets/icon-dark.png'): '936db00d6a36671d853d4211eaf775a72fbd65223d9cf28fbeb10e7c4da0eb63',
+    Path('assets/icon.png'): 'd1af85ba4d9b60a9a8b81cf1d5da44bf1212acfc8fcd073794fa26696619cc12',
+    Path('plugin.json'): '214ecd8d89e4fc766be31f9708260c8eabc6670f198a72fb8e4e31d647973afe',
+    Path('skills/morphe/SKILL.md'): 'dec091a4c7665a7fe96eca57539a5079d2f624b133e31f018d9ad2f586ae5191',
+    Path('skills/morphe/references/ATLAS-CATALOG.md'): '1d8d2a21e614c272f7fe020d0633f1ea6e41254f50b157ad79e06c994669c377',
+    Path('skills/morphe/references/ATLAS-METHOD.md'): '0b9d406675f43b59b9add4a2b120e4e5b0ee1eb9ed7d793c9766b9607c2954eb',
+    Path('skills/morphe/references/COMPOSITION.md'): '9b07c2a7255085590a413bb7a48fd661a44d88e0c8c0719b0290c3c4948d38ec',
+    Path('skills/morphe/references/DESIGN-CONTRACT.md'): '5b6e4cc9f0bc8a4966bbd8586ad3693419a56b4d884b5ccdc959e239b4fa362f',
+    Path('skills/morphe/references/INTERACTION.md'): '398b49467925ea3f90a68e753f0b30d26b8f58b2ede250899e2a37e240cc3364',
+    Path('skills/morphe/references/RUNTIME.md'): '06b15763e02d7185bfcb71023809f6303e2382898e0c848f844871ec15d26f58',
+    Path('skills/morphe/references/VALIDATION.md'): '1cea6588c46e4f05d4a87a6160cf9d73b6c9e79477861057cf50ba303fd687dd',
+    Path('skills/morphe/references/VISUAL-QA.md'): 'b81d8c2c847a200a51cefce67509d1df86aca2766fd91c98dc1dc430675a6790',
 }
 MANIFESTS = [Path('plugin.json'), Path('.codex-plugin/plugin.json')]
 NEW_REF = REF / 'ATLAS-DISCOVERY.md'
@@ -70,29 +82,30 @@ def replace_exact(path, old, new):
         raise ValueError(f'unexpected baseline content: {path.name}')
     path.write_text(original.replace(old, new, 1), encoding='utf-8')
 
+def baseline_manifest_paths(found):
+    public = set(BASE_FILES)
+    generated = MANIFESTS[1]
+    if found not in (public, public | {generated}):
+        raise ValueError('unexpected beta package contents; do not overwrite or migrate unknown files')
+    return [p for p in MANIFESTS if p in found]
+
 def build(base, output):
     base, output = base.resolve(), output.resolve()
     if not base.is_dir() or output.exists() or output.is_relative_to(base):
         raise ValueError('provide the existing beta directory and a new external output directory')
     # Read the known beta only. Reject any unexpected/symlinked payload, preserving original bytes.
-    allowed = set(BASE_FILES) | set(MANIFESTS) | {
-        Path('LICENSE'), Path('NOTICE'), Path('README.md'), Path('SOURCE-MAP.md'),
-        Path('assets/icon.png'), Path('assets/icon-dark.png'),
-        *(REF / x for x in ['COMPOSITION.md', 'DESIGN-CONTRACT.md', 'INTERACTION.md',
-                            'VALIDATION.md', 'VISUAL-QA.md'])}
     found = set()
     for p in base.rglob('*'):
         if p.is_symlink():
             raise ValueError('symlinks are not permitted in the baseline package')
         if p.is_file():
             found.add(p.relative_to(base))
-    if found != allowed:
-        raise ValueError('unexpected beta package contents; do not overwrite or migrate unknown files')
+    manifest_paths = baseline_manifest_paths(found)
     for p, expected in BASE_FILES.items():
         if digest(base / p) != expected:
             raise ValueError(f'baseline changed: {p}')
     manifests = []
-    for p in MANIFESTS:
+    for p in manifest_paths:
         data = json.loads((base / p).read_text(encoding='utf-8'))
         if data.get('name') != 'morphe' or data.get('version') != BASE_VERSION:
             raise ValueError('not the supported original beta')
@@ -101,7 +114,7 @@ def build(base, output):
     records = load_sources(ROOT / 'atlas/sources.jsonl')
     output.mkdir(parents=True, exist_ok=False)
     try:
-        for p in sorted(allowed):
+        for p in sorted(found):
             (output / p).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(base / p, output / p)
         for p, data in manifests:

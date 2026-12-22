@@ -6,7 +6,7 @@
 
 ### Supported scope
 
-MORPHÉ v0.1.0-beta.1 is experimental. Reports against the public beta and current reviewed source are welcome on a best-effort basis. No production support, security certification or SLA is promised.
+MORPHÉ v0.1.0-beta.2 is an experimental source candidate. Reports against the latest published beta and current reviewed source are welcome on a best-effort basis. No production support, security certification or SLA is promised.
 
 ### Responsible disclosure
 
@@ -22,7 +22,7 @@ Priority risks: prompt injection in references, unauthorized writes or skill cha
 
 ### Alcance de soporte
 
-MORPHÉ v0.1.0-beta.1 es experimental. Se reciben reportes sobre la beta pública y código revisado vigente según disponibilidad. No se promete soporte de producción, certificación de seguridad ni SLA.
+MORPHÉ v0.1.0-beta.2 es un candidato experimental del código fuente. Se reciben reportes sobre la última beta publicada y código revisado vigente según disponibilidad. No se promete soporte de producción, certificación de seguridad ni SLA.
 
 ### Divulgación responsable
 

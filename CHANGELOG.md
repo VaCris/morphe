@@ -1,6 +1,26 @@
 # Changelog / Historial de cambios
 
-## Unreleased / Sin publicar
+## 0.1.0-beta.2 — prepared 2026-12-22 / preparada 2026-12-22
+
+### Added / Añadido
+
+- 59 unique discovery URLs (+28), seven categories and 35 topics, with canonical JSONL, Markdown and category indexes kept in parity.
+- Category/topic retrieval through local installer, CORE packet and optional Kilo native retrieval; exact evidence, research gaps and old runs preserved.
+- Skills-only ChatGPT ZIP: manual ATLAS discovery index, no executable runtime or external service. Verified installation, resource integrity and three independent synthetic use cases.
+- Branch and main regression CI, physical tarball install and historical RC1 tests. Candidate version metadata aligned; no npm publication.
+
+- 59 URLs únicas (+28), siete categorías y 35 temas; JSONL, Markdown e índices sincronizados.
+- Recuperación por categoría/tema en instalador local, CORE y Kilo opcional; evidencia exacta, brechas y ejecuciones previas preservadas.
+- ZIP de ChatGPT únicamente de skill: consulta manual del índice ATLAS, sin runtime ejecutable ni servicios externos. Instalación, integridad y tres casos sintéticos independientes verificados.
+- CI de regresión en rama y main, instalación desde tarball y pruebas históricas RC1. Metadatos de versión alineados; sin publicación npm.
+
+### Validation / Validación
+
+- [Retrieval CI 51176639684](https://github.com/VaCris/morphe/actions/runs/51176639684): 524 distinct cases passed. Release revision CI is tracked in [Actions](https://github.com/VaCris/morphe/actions).
+- ChatGPT package: 17/17 archive files matched; all 10 skill resources accessible; 59/59 sources, 7/7 categories, 35/35 topics, exact historical 14 REF, 17 VIS, 14 PAT preserved. Three independent brief-level tests passed.
+- Experimental only; no certification, live provider behavior, universal originality, performance or human aesthetic approval inferred. Drafting the release does not publish it.
+
+### Documentation / Documentación
 
 - Add complete English and Spanish READMEs, transparent project logo, bilingual community policies and attribution; align documentation with the public beta.
 - Añadir README completos en inglés y español, logo transparente, políticas comunitarias bilingües y atribución; alinear documentación con la beta pública.

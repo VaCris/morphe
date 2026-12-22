@@ -11,14 +11,14 @@
 <p align="center"><strong>Inteligencia de diseño adaptativa por Vidal.</strong></p>
 <p align="center"><a href="README.md">English</a> · Español</p>
 <p align="center">
-  <a href="https://github.com/VaCris/morphe/releases/tag/v0.1.0-beta.1"><img alt="Release: v0.1.0-beta.1" src="https://img.shields.io/badge/release-v0.1.0--beta.1-008b80"></a>
+  <a href="https://github.com/VaCris/morphe/releases"><img alt="Source: v0.1.0-beta.2" src="https://img.shields.io/badge/source-v0.1.0--beta.2-008b80"></a>
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-334155"></a>
   <img alt="Status: experimental beta" src="https://img.shields.io/badge/status-experimental%20beta-64748b">
 </p>
 
 MORPHÉ es una Agent Skill y un proyecto de investigación de código abierto para el diseño web basado en evidencia. Ayuda a agentes de programación compatibles a comprender el producto, sus usuarios, la tarea y su identidad antes de elegir una dirección visual. Combina investigación contextual, síntesis, crítica y evaluación reproducible, sin imponer una estética fija ni un catálogo de plantillas.
 
-> **Estado:** primera beta pública experimental, [v0.1.0-beta.1](https://github.com/VaCris/morphe/releases/tag/v0.1.0-beta.1), publicada el 14 de diciembre de 2026. No certificada para producción.
+> **Estado:** versión de código fuente **v0.1.0-beta.2**, preparada el 22 de diciembre de 2026; experimental, no certificada para producción. Consulta [Releases](https://github.com/VaCris/morphe/releases) para los artefactos publicados y [v0.1.0-beta.1](https://github.com/VaCris/morphe/releases/tag/v0.1.0-beta.1) para la primera beta y reversión.
 
 ## Principios
 
@@ -32,11 +32,11 @@ MORPHÉ es una Agent Skill y un proyecto de investigación de código abierto pa
 
 Requisitos: Node.js 20+, Python 3 y un runtime compatible con Agent Skills. El flujo del repositorio utiliza pnpm; el instalador no tiene dependencias Node de terceros.
 
-Descarga el tarball y SHA256SUMS de la [beta oficial](https://github.com/VaCris/morphe/releases/tag/v0.1.0-beta.1). Desde el directorio de descarga, en Linux u otra terminal con las utilidades correspondientes:
+Cuando beta.2 esté publicada, descarga su tarball y SHA256SUMS desde [Releases](https://github.com/VaCris/morphe/releases). Hasta entonces usa la instalación desde código de la revisión revisada o la beta.1 publicada. Desde el directorio de descarga:
 
 ```sh
 sha256sum -c SHA256SUMS
-tar -xzf morphe-alpha-0.1.0-beta.1.tgz
+tar -xzf morphe-alpha-0.1.0-beta.2.tgz
 node package/scripts/morphe-alpha.mjs install --project /ruta/a/proyecto/existente
 ```
 
@@ -45,7 +45,7 @@ Sustituye la ruta por un directorio real. Se crea `.agents/skills/morphe-alpha`;
 Instalación desde código fuente:
 
 ```sh
-git clone --branch v0.1.0-beta.1 https://github.com/VaCris/morphe.git
+git clone https://github.com/VaCris/morphe.git
 cd morphe
 pnpm run skill:install --project /ruta/a/proyecto/existente
 ```
@@ -55,6 +55,20 @@ Consulta la [guía de instalación](experimental/README.md) para descubrimiento,
 Ejemplo tras cargar la skill:
 
 > Revisa el producto existente y propón un rediseño contextual de su flujo principal. Preserva la marca y los contratos funcionales; compara alternativas sustanciales, justifica la composición elegida y distingue evidencia observada de comprobaciones no realizadas.
+
+## Recuperación ATLAS en beta.2
+
+El catálogo contiene **59 URLs, siete categorías principales y 35 temas**. Ejecuta el router instalado o el del repositorio:
+
+```sh
+python3 atlas/source_router.py --sector software --page-type operations-dashboard --intent compare-locations --section dashboard --category ui-components --topic design-system
+```
+
+CORE admite `--category` y `--topic` en prepare y expone `packet --part discovery`; las sesiones Kilo autorizadas exponen `morphe_retrieve` con parte `discovery`. Los candidatos exactos REF/VIS/PAT y las brechas de investigación permanecen separados; no se modifican ejecuciones previas. Consulta [ATLAS](atlas/README.md) para el catálogo completo.
+
+### ChatGPT
+
+El complemento de ChatGPT beta.2 es un ZIP independiente del tarball npm local. Se verificó la importación contra el paquete original; sus 59 fuentes, siete categorías y 35 temas son accesibles mediante consulta manual del índice Markdown. Tres briefs sintéticos independientes recuperaron referencias pertinentes sin afirmar evidencia en directo. El complemento no necesita CORE local, Python/Node, servicios remotos ni escrituras automáticas. Consulta la [guía del complemento](lab/chatgpt/browser-plugin-update/README.md). Conserva beta.1 para reversión.
 
 ## Arquitectura
 
@@ -88,7 +102,9 @@ El flujo CORE experimental admite implementaciones estáticas autorizadas, alcan
 
 ## Validación y limitaciones
 
-Resultados reportados durante la liberación, el 14 de diciembre de 2026:
+CI de recuperación beta.2: [ejecución 51176639684](https://github.com/VaCris/morphe/actions/runs/51176639684), 524 casos distintos superados (338 Python, 70 Node, 116 ATLAS portable, incluidas pruebas opt-in de navegador). Las comprobaciones de preparación se repiten en la rama de integración y main, incluyendo las pruebas unitarias históricas RC1. Consulta [CI](https://github.com/VaCris/morphe/actions) para la revisión exacta. Estos controles y los tres casos de ChatGPT no prueban calidad visual universal.
+
+Resultados históricos beta.1, 14 de diciembre de 2026:
 
 | Suite | Passed / Superadas |
 | --- | ---: |

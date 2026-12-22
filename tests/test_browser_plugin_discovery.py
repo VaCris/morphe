@@ -43,3 +43,14 @@ class BrowserPluginDiscoveryTests(unittest.TestCase):
                 builder.build(base, output)
             self.assertFalse(output.exists())
             self.assertEqual((base / 'private.txt').read_text(), 'synthetic unrelated file')
+
+    def test_public_archive_and_installed_layout(self):
+        public = set(builder.BASE_FILES)
+        generated = builder.MANIFESTS[1]
+        self.assertEqual(len(public), 16)
+        self.assertEqual(builder.baseline_manifest_paths(public), [builder.MANIFESTS[0]])
+        self.assertEqual(builder.baseline_manifest_paths(public | {generated}), builder.MANIFESTS)
+        with self.assertRaises(ValueError):
+            builder.baseline_manifest_paths(public - {builder.MANIFESTS[0]} | {generated})
+        with self.assertRaises(ValueError):
+            builder.baseline_manifest_paths(public | {Path('unknown.txt')})
