@@ -22,5 +22,6 @@
 | SRC-055 | [Minimal Gallery](https://minimal.gallery/) | Compare restrained compositions, editorial hierarchy, typography and sector peers |
 | SRC-056 | [Dark Mode Design](https://www.darkmodedesign.com/) | Explore dark-theme art direction and contrast strategies without assuming accessibility |
 | SRC-057 | [Httpster](https://httpster.net/) | Compare distinct art direction, layout, typography, navigation and sector/style filters |
+| SRC-058 | [Aceternity — Agency work](https://www.aceternity.com/) | Explore SaaS/startup agency portfolio composition and trace original client websites |
 
 Entry status and evidence limitations are recorded in the canonical registry; this view is not an independent evidence record.

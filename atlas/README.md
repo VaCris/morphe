@@ -2,8 +2,8 @@
 
 Status: public text and visual observations with offline exact-match retrieval. This is not a crawler, automated visual analysis engine, private profile store or production skill integration.
 
-- [SOURCES.md](SOURCES.md): discovery catalog (57 resource URLs).
-- [sources/](sources/README.md): repository-only categorized navigation for all 57 entries.
+- [SOURCES.md](SOURCES.md): discovery catalog (59 resource URLs).
+- [sources/](sources/README.md): repository-only categorized navigation for all 59 entries.
 - [ART-DIRECTION.md](ART-DIRECTION.md): candidate contextual art-direction guide.
 - references.jsonl: twelve public text observations across eight sector tags (including documentation of represented interfaces).
 - visual-observations.jsonl: eleven visual observations: six supplied captures and five indexed screenshot previews from other contexts.
