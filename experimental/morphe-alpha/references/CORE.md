@@ -118,6 +118,18 @@ SYNTHESIS validates shape, distinct normalized alternative names and layout desc
 
 The plan remains self-reported; a structurally distinct alternative can still be trivial, and a detailed reason can still be false. The system does not prove semantic relevance, blueprint implementation, initial-state behavior, visual quality or user outcomes. No new aesthetic templates, scoring, browser tooling, or external model calls. The blueprint is private run state, not visible page copy or new project deliverables. The external verifier also checks synthesis_recorded for synthesis-required runs, but cannot prevent the model from emitting premature final chat output.
 
+### F2 contextual transfers (development, maintainer opt-in)
+
+To evaluate structured reference transfer, prepare a **new** protocol-v8 implementation run with both `--synthesis --contextual-transfers`. Use the same project brief and evidence as a separate unflagged synthesis control. Existing runs, unflagged submissions and SC01 v7 keep their original contracts; this flag cannot be enabled by an agent or combined with SC01. Prior CORE versions reject v8 states; preserve old runs without editing or migrating their state. 
+
+The template adds `contextual_transfer_contract` and an `evidence_transfers` array. Complete one row per requested section: section, approach, evidence (an array of {id, use_as}), rationale, and verification (concrete future checks). Choose:
+- candidate_pattern: cite every selected exact PAT in its own section, with use_as pattern_candidate; rejected patterns cannot be cited.
+- contextual_hypothesis: use exact REF text_context or VIS visual_composition/recorded wide_viewport/narrow_viewport as permitted by the inventory. A preview never establishes a viewport; text does not establish visual composition.
+- original_hypothesis or research_pending: no evidence citations, with rationale and planned verification.
+
+SRC discovery results, unseen IDs, unsupported evidence uses and cross-section PATs are rejected. Missing section decisions and missing selected candidates are also rejected. The typed gate derives provenance from the prepared packet, not supplied URLs. Status records `contextual_transfer_review` only after a successful atomic SYNTHESIS; rejected submissions leave state unchanged. The review is structural, reports pattern and captured-viewport gaps, and expressly leaves quality and completion unverified. The native verifier requires this receipt in enabled runs, in addition to the existing checks. This capability does not certify semantics, screenshots of the new design, interaction or human aesthetic approval.
+
+
 
 ## Execution reliability (alpha.10.1)
 

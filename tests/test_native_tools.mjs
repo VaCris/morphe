@@ -169,6 +169,7 @@ test('native synthesis maps exact pattern decisions and default commitments', ()
   const data={alternatives:[alternative,{...alternative,name:'B',layout:'Split'}],selected:'A',selection_reason:'Task order',blueprint,pattern_decisions:[{id:'PAT-010',use:false,reason:'Task context'}]};
   const invoke=(command,args,payload)=>{assert.equal(command,'synthesize');assert.deepEqual(payload.pattern_decisions,{'PAT-010':{use:false,reason:'Task context'}});assert.deepEqual(payload.technical_commitments,[]);return {ok:true};};
   assert.equal(dispatch(invoke,'synthesize',data).ok,true);
+  assert.equal(dispatch(invoke,'synthesize',{...data,evidence_transfers:undefined}).ok,true);
   assert.equal(dispatch(invoke,'synthesize',{...data,pattern_decisions:[data.pattern_decisions[0],data.pattern_decisions[0]]}).ok,false);
 });
 test('native synthesis template returns exact candidates and respects restricted mode', () => {
@@ -258,4 +259,31 @@ test('native retrieve exposes prepared discovery without section or guide overri
   const invoke=(command,args)=>{assert.equal(command,'packet');assert.deepEqual(args,['--part','discovery']);return {ok:true,data:{data:{source_count:59}}};};
   assert.equal(dispatch(invoke,'retrieve',{part:'discovery'}).ok,true);
   assert.equal(dispatch(invoke,'retrieve',{part:'discovery',section:'hero'}).ok,false);
+});
+
+test('F2 native synthesis transports typed transfer rows and rejects malformed submissions', () => {
+  const blueprint=Object.fromEntries(['direction','layout','media','typography','components','responsive','content','visual_system','initial_state','verification'].map(k=>[k,'Concrete '+k]));
+  const alt={name:'A',layout:'Stack',benefit:'Flow',tradeoff:'Scroll'};
+  const row={section:'hero',approach:'contextual_hypothesis',evidence:[{id:'VIS-009',use_as:'visual_composition'}],rationale:'Fit task hierarchy',verification:'Inspect rendered content'};
+  const data={alternatives:[alt,{...alt,name:'B',layout:'Split'}],selected:'A',selection_reason:'Task order',blueprint,pattern_decisions:[],evidence_transfers:[row]};
+  let calls=0;
+  const invoke=(command,args,payload)=>{calls++;assert.equal(command,'synthesize');assert.deepEqual(payload.evidence_transfers,[row]);assert.deepEqual(payload.pattern_decisions,{});return {ok:true};};
+  assert.equal(dispatch(invoke,'synthesize',data).ok,true);
+  for(const invalid of [JSON.stringify([row]),[{...row,evidence:[{id:'VIS-009',use_as:'interaction_verified'}]}],[{...row,url:'https://example.org'}],null]){
+    assert.equal(dispatch(()=>{throw Error('Must not call CORE');},'synthesize',{...data,evidence_transfers:invalid}).ok,false);
+  }
+  assert.equal(calls,1);
+  const packet={candidate_ids:[],template:{pattern_decisions:{},evidence_transfers:[{section:'hero',approach:'',evidence:[],rationale:'',verification:''}]},contextual_transfer_contract:{schema:'morphe.synthesis.contextual-transfers/1'}};
+  const result=dispatch(()=>({ok:true,data:{state:'prepared',capability_mode:'implementation',synthesis_required:true,data:packet}}),'synthesis_template',{});
+  assert.deepEqual(result.template.evidence_transfers,packet.template.evidence_transfers);
+  assert.match(result.submission_rules.evidence_transfers,/Required for the authorized F2 run/);
+  assert.deepEqual(result.data.data.contextual_transfer_contract,packet.contextual_transfer_contract);
+});
+
+test('F2 native verifier cannot claim complete protocol without structural transfer receipt', () => {
+  const data={bound:true,capability_mode:'implementation',run_dir:'/synthetic/run',state:'candidate_pending_external_review',synthesis_required:true,synthesis_recorded:true,contextual_transfers_required:true,blockers:[],qa:{status:'no_static_errors'},review_evidence:'self_reported',completion_allowed:false};
+  assert.equal(verifyProtocol({ok:true,data},'/synthetic/run').protocol_complete,false);
+  const result=verifyProtocol({ok:true,data:{...data,contextual_transfer_review:{status:'structural_checks_passed',quality_verified:false}}},'/synthetic/run');
+  assert.equal(result.protocol_complete,true);
+  assert.equal(result.completion_allowed,false);
 });

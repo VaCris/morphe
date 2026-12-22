@@ -7,6 +7,8 @@
 - No runtime, source catalog, package version or released artifact changes / Sin cambios en runtime, catálogo, versión del paquete ni artefactos publicados. (F0 only / solo F0).
 - F1: add a deterministic, deduplicated research queue for new discovery packets; preserve legacy groups, exact evidence and the source inventory. Contextual topic hints are bounded and unverified.
 - F1: añadir una cola determinista de investigación sin duplicados en nuevos paquetes; preservar grupos anteriores, evidencia exacta e inventario. Las sugerencias contextuales son acotadas y no verificadas.
+- F2: maintainer opt-in contextual transfer gate for structured synthesis, validating exact section patterns, reference evidence kinds, viewport provenance and explicit gaps. Preserve prior runs and SC01.
+- F2: barrera opt-in del mantenedor para transferencias contextuales en síntesis; validar patrones de sección, tipos de evidencia, procedencia de viewport y brechas explícitas. Preservar ejecuciones previas y SC01.
 
 ## 0.1.0-beta.2 — published 2026-12-22 / publicada 2026-12-22
 

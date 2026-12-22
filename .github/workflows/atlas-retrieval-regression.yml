@@ -68,6 +68,32 @@ jobs:
             echo "Existing installation incorrectly overwritten"; exit 1
           fi
           cmp atlas/sources.jsonl "$skill/atlas/sources.jsonl"
+          cmp core/synthesis.py "$skill/core/synthesis.py"
+          cmp core/workflow.py "$skill/core/workflow.py"
+          cmp adapters/kilo/morphe-native.mjs "$skill/adapters/kilo/morphe-native.mjs"
+          mkdir -m 700 "$temp/f2-run"
+          export XDG_STATE_HOME="$temp/f2-state"
+          python3 "$skill/core/workflow.py" --run-dir "$temp/f2-run" prepare --project "$temp/project" --bind --compact --synthesis --contextual-transfers --sector furniture --page-type product-listing --intent compare-products --section catalog --brief 'Synthetic package transfer check'
+          python3 "$skill/core/workflow.py" --run-dir "$temp/f2-run" packet --part synthesis-template > "$temp/f2-template.json"
+          python3 - "$temp/f2-template.json" > "$temp/f2-valid.json" <<'PY'
+          import json, sys
+          packet = json.load(open(sys.argv[1]))["data"]
+          assert packet["contextual_transfer_contract"]["records"]["VIS-007"]["allowed_uses"] == ["visual_composition"]
+          data = packet["template"]
+          data["alternatives"] = [
+              dict(name="Compare first", layout="Product comparison grid", benefit="Scan", tradeoff="Less editorial context"),
+              dict(name="Details first", layout="Stacked specifications", benefit="Details", tradeoff="More scrolling")]
+          data["selected"] = "Compare first"
+          data["selection_reason"] = "Comparison is the primary task"
+          data["blueprint"] = {k: "Synthetic proposed " + k for k in data["blueprint"]}
+          data["pattern_decisions"] = {k: dict(use=False, reason="Compare mechanism independently") for k in data["pattern_decisions"]}
+          data["evidence_transfers"] = [dict(section="catalog", approach="contextual_hypothesis",
+              evidence=[dict(id="VIS-007", use_as="visual_composition")],
+              rationale="Compare composition", verification="Inspect actual viewports later")]
+          print(json.dumps(data))
+          PY
+          python3 "$skill/core/workflow.py" --run-dir "$temp/f2-run" synthesize < "$temp/f2-valid.json" > "$temp/f2-result.json"
+          python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); q=d["contextual_transfer_review"]; assert d["state"]=="planned"; assert q["status"]=="structural_checks_passed"; assert q["quality_verified"] is False; assert q["sections"][0]["missing_recorded_viewport_classes"]==["wide","narrow"]; assert d["completion_allowed"] is False' "$temp/f2-result.json"
 
   portable:
     name: Complete portable ATLAS and history suite
