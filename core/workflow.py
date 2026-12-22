@@ -23,6 +23,7 @@ REVIEW = ('composition', 'content', 'assets', 'interaction')
 GUIDES = ('DESIGN-CONTRACT.md', 'DESIGN-SYSTEM.md', 'VISUAL-QA.md')
 VERSION = 6
 CONTRACT_VERSION = 7
+CONTEXTUAL_VERSION = 8
 
 
 def contract_module():
@@ -114,6 +115,9 @@ def prepare(args, directory):
     require(not directory.is_relative_to(root) and not root.is_relative_to(directory), 'Run directory must be outside project')
     require(not directory.is_relative_to(ROOT), 'Run directory must be outside tool checkout')
     require(all(text(x) for x in (args.sector, args.page_type, args.intent, args.brief)), 'Context and brief are required')
+    if getattr(args, 'contextual_transfers', False):
+        require(args.synthesis and args.mode == 'implementation' and args.contract_floor is None,
+                'F2: --contextual-transfers requires --synthesis in implementation mode; SC01 remains separate')
     require(all(text(value) for value in args.require_text), 'Required text must not be empty')
     names = list(dict.fromkeys([args.entry, *args.require]))
     require(all(name in args.require and Path(name).suffix.lower() in ('.css','.js','.mjs','.cjs') for name in args.require_linked),
@@ -142,6 +146,12 @@ def prepare(args, directory):
              'baseline': before, 'protected_baseline': guard, 'candidates': candidates,
              'packet': {'context': context, 'patterns': patterns, 'guides': guides, 'discovery': discovery},
              'history': [], 'synthesis_required': args.synthesis, 'synthesis': None, 'plan': None, 'checked': None, 'qa': None, 'review': None, 'blockers': []}
+    if getattr(args, 'contextual_transfers', False):
+        state['version'] = CONTEXTUAL_VERSION
+        state['contextual_transfers_required'] = True
+        state['contextual_transfer_review'] = None
+        # Reject inconsistent prepared evidence before creating any state.
+        synthesis.transfer_inventory(state)
     if args.contract_floor is not None:
         require(args.bind and args.synthesis and args.mode == 'implementation',
                 'SC01 requires --bind --synthesis --mode implementation')
@@ -204,9 +214,15 @@ def synthesize(state, directory=None):
         cr.propose(state, directory, data, proposed, contract, selectors)
         transition(state, cr.PENDING)
         return
-    data = read_object(keys)
+    contextual = state.get('contextual_transfers_required') is True
+    data = read_object((*keys, 'evidence_transfers') if contextual else keys)
+    transfers = data.pop('evidence_transfers') if contextual else None
     proposed = synthesis.validate(data, state['candidates'])
     source_contract.validate(proposed['technical_commitments'], state['files'])
+    if contextual:
+        review = synthesis.validate_contextual_transfers(state, data['pattern_decisions'], transfers)
+        data['evidence_transfers'] = transfers
+        state['contextual_transfer_review'] = review
     state['synthesis'] = data
     transition(state, 'synthesized')
     state['plan'] = proposed
@@ -283,7 +299,7 @@ def finish(state):
 
 def report(state):
     stage = state['state']
-    return {'state': stage, 'completion_allowed': False, 'mode': state['mode'],
+    result = {'state': stage, 'completion_allowed': False, 'mode': state['mode'],
             'synthesis_required': state['synthesis_required'], 'synthesis_recorded': state['synthesis'] is not None,
             'selected_direction': state['synthesis']['selected'] if state['synthesis'] else None,
             'candidate_ids': state['candidates'], 'required_text': state['required_text'], 'required_links': state['required_links'], 'review_evidence': 'self_reported' if state['review'] is not None else None,
@@ -296,6 +312,11 @@ def report(state):
                 'Plan and critique are self-reported; retrieved guides are not proof of model comprehension.',
                 'Only declared deliverables and protected paths are fingerprinted.',
                 'Browser, independent review and functional validation remain outside this protocol.']}
+    if state.get('contextual_transfers_required') is True:
+        result['contextual_transfers_required'] = True
+        result['protocol_version'] = CONTEXTUAL_VERSION
+        result['contextual_transfer_review'] = state['contextual_transfer_review']
+    return result
 
 
 def main():
@@ -307,6 +328,7 @@ def main():
     start.add_argument('--bind', action='store_true', help='Maintainer: bind this project to the prepared run')
     start.add_argument('--mode', choices=policy.MODES, default='implementation', help='Maintainer-selected capability policy; restricted modes require --bind')
     start.add_argument('--synthesis', action='store_true', help='Require structured synthesis before PLAN; experimental opt-in')
+    start.add_argument('--contextual-transfers', action='store_true', help='F2: require typed evidence transfers with --synthesis for a new implementation run')
     start.add_argument('--contract-floor', type=Path, help='SC01 maintainer-only task floor (checkout-only v7)')
     start.add_argument('--compact', action='store_true', help='Return summary, not the entire packet')
     for name in ('sector', 'page-type', 'intent', 'brief'):
@@ -363,7 +385,15 @@ def main():
             else:
                 require(path.is_file() and not path.is_symlink() and path.stat().st_mode & 0o077 == 0, 'Private run state is missing')
                 state = json.loads(path.read_text(encoding='utf-8'))
-                require(state['version'] == VERSION or (state['version'] == CONTRACT_VERSION and INSTALLED_PROJECT is None), 'Unsupported protocol version; preserve the old run and prepare a new project/run')
+                require(state['version'] in (VERSION, CONTEXTUAL_VERSION) or (state['version'] == CONTRACT_VERSION and INSTALLED_PROJECT is None), 'Unsupported protocol version; preserve the old run and prepare a new project/run')
+                require((state['version'] == CONTEXTUAL_VERSION) == (state.get('contextual_transfers_required') is True), 'F2: inconsistent protocol version and opt-in flag')
+                if state['version'] == CONTEXTUAL_VERSION:
+                    require(state['synthesis_required'] is True and state['capability_mode'] == 'implementation', 'F2: incompatible run mode')
+                    if state['state'] == 'prepared':
+                        require(state['contextual_transfer_review'] is None and state['synthesis'] is None and state['plan'] is None, 'F2: inconsistent prepared state')
+                    else:
+                        transfer_receipt = state.get('contextual_transfer_review')
+                        require(isinstance(transfer_receipt, dict) and transfer_receipt.get('status') == 'structural_checks_passed', 'F2: missing structural transfer receipt')
                 project = Path(state['project'])
                 require(project.is_dir() and project.resolve() == project, 'Project moved or no longer exists')
                 require(INSTALLED_PROJECT is None or INSTALLED_PROJECT == project, 'Installed CORE belongs to another project')

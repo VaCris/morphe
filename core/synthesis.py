@@ -101,7 +101,7 @@ def template(state):
         for p in group['patterns']:
             candidates.append({k: p[k] for k in ('id', 'section', 'purpose', 'wide', 'narrow', 'implementation', 'contraindications', 'checks', 'missing_viewports', 'limits', 'evidence')})
     context = state['packet']['context']
-    return {'brief': state['brief'], 'context': context['query'], 'reference_context': reference_context(context, candidates), 'candidate_ids': state['candidates'],
+    result = {'brief': state['brief'], 'context': context['query'], 'reference_context': reference_context(context, candidates), 'candidate_ids': state['candidates'],
             'protected_inputs': protected_inputs(state), 'composition_guidance': composition_guidance(),
             'declared_files': state['files'], 'required_text': state['required_text'], 'required_links': state.get('required_links', []), 'candidates': candidates, 'sections_without_matches': gaps,
             'direction_guidance': [
@@ -116,3 +116,156 @@ def template(state):
             'template': {'alternatives': [{k: '' for k in ALTERNATIVE_FIELDS} for _ in range(2)], 'selected': '', 'selection_reason': '',
                          'blueprint': {k: '' for k in BLUEPRINT_FIELDS}, 'pattern_decisions': {ident: {'use': None, 'reason': ''} for ident in state['candidates']}, 'technical_commitments': []},
             'limits': ['Alternative distinction and placeholder screening are structural only.', 'No aesthetic, semantic or rendered quality is verified.']}
+    if state.get('contextual_transfers_required') is True:
+        result['contextual_transfer_contract'] = transfer_inventory(state)
+        result['template']['evidence_transfers'] = [
+            {'section': section, 'approach': '', 'evidence': [],
+             'rationale': '', 'verification': ''} for section in state['packet']['patterns']]
+    return result
+
+
+# F2: opt-in structured transfer proposals. The existing synthesis schema is
+# retained for non-F2 and historical runs; no source is promoted to evidence.
+TRANSFER_APPROACHES = ('candidate_pattern', 'contextual_hypothesis',
+                       'original_hypothesis', 'research_pending')
+TRANSFER_USES = ('pattern_candidate', 'text_context', 'visual_composition',
+                 'wide_viewport', 'narrow_viewport')
+TRANSFER_FIELDS = {'section', 'approach', 'evidence', 'rationale', 'verification'}
+
+
+def transfer_inventory(state):
+    """Build an allowlist solely from the prepared exact-context packet."""
+    packet = state['packet']
+    context = packet['context']
+    query = context['query']
+    records = {}
+    sections = {}
+
+    def exact(row):
+        return (row.get('sector') == query['sector']
+                and row.get('page_type') == query['page_type']
+                and query['intent'] in row.get('intents', ()))
+
+    def register(ident, kind, uses, urls, viewports, limits, section=None):
+        require(ident not in records, 'F2: duplicate prepared evidence ID')
+        records[ident] = {'id': ident, 'kind': kind, 'section': section,
+                          'allowed_uses': list(uses), 'source_urls': sorted(set(urls)),
+                          'recorded_viewports': [v for v in ('wide', 'narrow') if v in viewports],
+                          'limits': limits}
+
+    for source in context['sources']:
+        row = source['text_observation']
+        if row is not None:
+            require(exact(row) and row['id'] == source['reference_id'],
+                    'F2: non-exact prepared text reference')
+            require(row['evidence'] == 'text_extract', 'F2: unknown text evidence kind')
+            register(row['id'], 'text_extract', ('text_context',), [row['source_url']], (), row['limits'])
+        for row in source['visual_observations']:
+            require(exact(row) and row['source_reference_id'] == source['reference_id'],
+                    'F2: non-exact prepared visual reference')
+            kind = row['evidence']
+            require(kind in ('screenshot', 'screenshot_preview'), 'F2: unknown visual evidence kind')
+            viewport = row['viewport']
+            require((kind == 'screenshot' and viewport in ('wide', 'narrow'))
+                    or (kind == 'screenshot_preview' and viewport == 'unknown'),
+                    'F2: inconsistent prepared viewport provenance')
+            captured = (viewport,) if kind == 'screenshot' else ()
+            uses = ('visual_composition', *(v + '_viewport' for v in captured))
+            register(row['id'], kind, uses, [row['source_url']], captured, row['limits'])
+
+    for section, group in packet['patterns'].items():
+        ids = []
+        for row in group['patterns']:
+            require(exact(row) and row['section'] == section,
+                    'F2: non-exact prepared pattern')
+            backing_ids = row['evidence_ids']
+            require(bool(backing_ids) and all(ident in records and records[ident]['kind'] in
+                    ('screenshot', 'screenshot_preview') for ident in backing_ids),
+                    'F2: prepared pattern lacks exact visual provenance')
+            backing = [records[ident] for ident in backing_ids]
+            register(row['id'], 'candidate_pattern', ('pattern_candidate',),
+                     [url for item in backing for url in item['source_urls']],
+                     {v for item in backing for v in item['recorded_viewports']},
+                     row['limits'], section)
+            ids.append(row['id'])
+        sections[section] = {'candidate_ids': sorted(ids), 'pattern_gap': not ids}
+    require(sorted(ident for group in sections.values() for ident in group['candidate_ids'])
+            == sorted(state['candidates']), 'F2: prepared candidate IDs do not match sections')
+    return {'schema': 'morphe.synthesis.contextual-transfers/1',
+            'query': query, 'sections': sections,
+            'records': {ident: records[ident] for ident in sorted(records)},
+            'approaches': list(TRANSFER_APPROACHES),
+            'limits': [
+                'Only prepared exact REF/VIS and section-specific PAT IDs are allowed. SRC discovery leads and other contexts are not evidence.',
+                'REF supports text context only. VIS previews support composition hypotheses only; actual screenshots may support their recorded viewport class.',
+                'Context observations are not section patterns. All transfers are proposed adaptations, not verified design outcomes.',
+                'No recorded viewport class proves responsiveness, interaction, accessibility, source availability or visual quality.',
+            ]}
+
+
+def validate_contextual_transfers(state, decisions, transfers):
+    """Validate typed citations and explicit gap handling, not semantic quality."""
+    inventory = transfer_inventory(state)
+    sections, records = inventory['sections'], inventory['records']
+    require(isinstance(transfers, list), 'F2: evidence_transfers must be an array')
+    seen = set()
+    cited_patterns = set()
+    assessed = {}
+    for item in transfers:
+        require(isinstance(item, dict) and set(item) == TRANSFER_FIELDS,
+                'F2: each transfer requires section, approach, evidence, rationale and verification')
+        section = item['section']
+        require(isinstance(section, str) and section in sections and section not in seen,
+                'F2: use each requested section exactly once')
+        seen.add(section)
+        approach = item['approach']
+        require(approach in TRANSFER_APPROACHES, 'F2: unknown approach')
+        require(concrete(item['rationale']) and concrete(item['verification']),
+                'F2: concrete rationale and planned verification required')
+        evidence = item['evidence']
+        require(isinstance(evidence, list), 'F2: evidence must be an array')
+        refs = []
+        ids = set()
+        viewports = set()
+        local_patterns = set()
+        for citation in evidence:
+            require(isinstance(citation, dict) and set(citation) == {'id', 'use_as'},
+                    'F2: citations require only id and use_as')
+            ident = citation['id']
+            use = citation['use_as']
+            require(isinstance(ident, str) and ident in records,
+                    'F2: evidence ID not retrieved in exact context')
+            require(ident not in ids, 'F2: duplicate citation in section')
+            ids.add(ident)
+            record = records[ident]
+            require(use in record['allowed_uses'], 'F2: unsupported use_as for ' + ident)
+            if record['kind'] == 'candidate_pattern':
+                require(record['section'] == section, 'F2: pattern belongs to another section')
+                require(decisions[ident]['use'] is True, 'F2: pattern is not selected')
+                cited_patterns.add(ident)
+                local_patterns.add(ident)
+            viewports.update(record['recorded_viewports'])
+            refs.append({'id': ident, 'use_as': use, 'kind': record['kind'],
+                         'source_urls': record['source_urls'],
+                         'recorded_viewports': record['recorded_viewports']})
+        if approach in ('original_hypothesis', 'research_pending'):
+            require(not refs, 'F2: original or pending approaches must not claim evidence')
+        elif approach == 'candidate_pattern':
+            require(bool(local_patterns), 'F2: candidate approach requires a selected section pattern')
+        else:
+            require(bool(refs) and not local_patterns,
+                    'F2: contextual hypothesis requires REF/VIS, not a section pattern')
+        assessed[section] = {
+            'section': section, 'approach': approach, 'citations': refs,
+            'pattern_gap': sections[section]['pattern_gap'],
+            'selected_pattern_ids': sorted(local_patterns),
+            'missing_recorded_viewport_classes': [v for v in ('wide', 'narrow') if v not in viewports],
+            'verification_status': 'planned_not_executed',
+        }
+    require(seen == set(sections), 'F2: decide every requested section')
+    require(cited_patterns == {ident for ident, row in decisions.items() if row['use']},
+            'F2: cite every selected candidate in its exact section')
+    return {'schema': inventory['schema'], 'status': 'structural_checks_passed',
+            'query': inventory['query'], 'sections': [assessed[s] for s in sections],
+            'quality_verified': False, 'completion_allowed': False,
+            'limits': inventory['limits']}

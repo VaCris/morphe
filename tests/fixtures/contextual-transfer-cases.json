@@ -1,0 +1,1323 @@
+{
+  "control_commit": "be8c6e3739feddbfd5643137946f849331588b4e",
+  "cases": [
+    {
+      "id": "hospitality-pattern-and-form-gap",
+      "context": {
+        "sector": "hospitality",
+        "page_type": "marketing-homepage",
+        "intent": "reserve"
+      },
+      "sections": [
+        "hero",
+        "forms"
+      ],
+      "used_patterns": [
+        "PAT-001"
+      ],
+      "transfers": [
+        {
+          "section": "hero",
+          "approach": "candidate_pattern",
+          "evidence": [
+            {
+              "id": "PAT-001",
+              "use_as": "pattern_candidate"
+            }
+          ],
+          "rationale": "Relate the chosen mechanism to the requested task in this section; distinguish proposal from observation.",
+          "verification": "Inspect matching wide and narrow rendered states and test the actual task when authorized."
+        },
+        {
+          "section": "forms",
+          "approach": "original_hypothesis",
+          "evidence": [],
+          "rationale": "Relate the chosen mechanism to the requested task in this section; distinguish proposal from observation.",
+          "verification": "Inspect matching wide and narrow rendered states and test the actual task when authorized."
+        }
+      ],
+      "expected_allowed": true,
+      "error_contains": null,
+      "baseline": {
+        "control_accepts": true,
+        "candidate_ids": [
+          "PAT-001",
+          "PAT-002"
+        ],
+        "context_sha256": "c9ee351e3dcd34a9ef3848bf6af916530ef5b8bb375c9f3b7e5be7d5bfc72158",
+        "patterns_sha256": "1c75f8f1db0c55476c4b0da3a57163085ca2a7248df68d83727bdd3ab2542f82",
+        "submission": {
+          "alternatives": [
+            {
+              "name": "Task first",
+              "layout": "Content then supporting evidence",
+              "benefit": "Task is visible",
+              "tradeoff": "Less atmosphere"
+            },
+            {
+              "name": "Narrative first",
+              "layout": "Supporting content then task",
+              "benefit": "Context before task",
+              "tradeoff": "More reading"
+            }
+          ],
+          "selected": "Task first",
+          "selection_reason": "Prefer direct task order for the synthetic comparison: hero candidate_pattern PAT-001 as pattern_candidate; forms original_hypothesis ",
+          "blueprint": {
+            "direction": "Proposed task-led direction; verify on the rendered candidate",
+            "layout": "Proposed task-led layout; verify on the rendered candidate",
+            "media": "Proposed task-led media; verify on the rendered candidate",
+            "typography": "Proposed task-led typography; verify on the rendered candidate",
+            "components": "Proposed task-led components; verify on the rendered candidate",
+            "responsive": "Proposed task-led responsive; verify on the rendered candidate",
+            "content": "Proposed task-led content; verify on the rendered candidate",
+            "visual_system": "Proposed task-led visual_system; verify on the rendered candidate",
+            "initial_state": "Proposed task-led initial_state; verify on the rendered candidate",
+            "verification": "Proposed task-led verification; verify on the rendered candidate"
+          },
+          "pattern_decisions": {
+            "PAT-001": {
+              "use": true,
+              "reason": "Evaluate fit to the synthetic brief, not proof of outcome"
+            },
+            "PAT-002": {
+              "use": false,
+              "reason": "Evaluate fit to the synthetic brief, not proof of outcome"
+            }
+          },
+          "technical_commitments": []
+        }
+      }
+    },
+    {
+      "id": "hospitality-wrong-section",
+      "context": {
+        "sector": "hospitality",
+        "page_type": "marketing-homepage",
+        "intent": "reserve"
+      },
+      "sections": [
+        "hero",
+        "forms"
+      ],
+      "used_patterns": [
+        "PAT-001"
+      ],
+      "transfers": [
+        {
+          "section": "hero",
+          "approach": "candidate_pattern",
+          "evidence": [
+            {
+              "id": "PAT-001",
+              "use_as": "pattern_candidate"
+            }
+          ],
+          "rationale": "Relate the chosen mechanism to the requested task in this section; distinguish proposal from observation.",
+          "verification": "Inspect matching wide and narrow rendered states and test the actual task when authorized."
+        },
+        {
+          "section": "forms",
+          "approach": "candidate_pattern",
+          "evidence": [
+            {
+              "id": "PAT-001",
+              "use_as": "pattern_candidate"
+            }
+          ],
+          "rationale": "Relate the chosen mechanism to the requested task in this section; distinguish proposal from observation.",
+          "verification": "Inspect matching wide and narrow rendered states and test the actual task when authorized."
+        }
+      ],
+      "expected_allowed": false,
+      "error_contains": "section",
+      "baseline": {
+        "control_accepts": true,
+        "candidate_ids": [
+          "PAT-001",
+          "PAT-002"
+        ],
+        "context_sha256": "c9ee351e3dcd34a9ef3848bf6af916530ef5b8bb375c9f3b7e5be7d5bfc72158",
+        "patterns_sha256": "1c75f8f1db0c55476c4b0da3a57163085ca2a7248df68d83727bdd3ab2542f82",
+        "submission": {
+          "alternatives": [
+            {
+              "name": "Task first",
+              "layout": "Content then supporting evidence",
+              "benefit": "Task is visible",
+              "tradeoff": "Less atmosphere"
+            },
+            {
+              "name": "Narrative first",
+              "layout": "Supporting content then task",
+              "benefit": "Context before task",
+              "tradeoff": "More reading"
+            }
+          ],
+          "selected": "Task first",
+          "selection_reason": "Prefer direct task order for the synthetic comparison: hero candidate_pattern PAT-001 as pattern_candidate; forms candidate_pattern PAT-001 as pattern_candidate",
+          "blueprint": {
+            "direction": "Proposed task-led direction; verify on the rendered candidate",
+            "layout": "Proposed task-led layout; verify on the rendered candidate",
+            "media": "Proposed task-led media; verify on the rendered candidate",
+            "typography": "Proposed task-led typography; verify on the rendered candidate",
+            "components": "Proposed task-led components; verify on the rendered candidate",
+            "responsive": "Proposed task-led responsive; verify on the rendered candidate",
+            "content": "Proposed task-led content; verify on the rendered candidate",
+            "visual_system": "Proposed task-led visual_system; verify on the rendered candidate",
+            "initial_state": "Proposed task-led initial_state; verify on the rendered candidate",
+            "verification": "Proposed task-led verification; verify on the rendered candidate"
+          },
+          "pattern_decisions": {
+            "PAT-001": {
+              "use": true,
+              "reason": "Evaluate fit to the synthetic brief, not proof of outcome"
+            },
+            "PAT-002": {
+              "use": false,
+              "reason": "Evaluate fit to the synthetic brief, not proof of outcome"
+            }
+          },
+          "technical_commitments": []
+        }
+      }
+    },
+    {
+      "id": "design-studio-text-hypothesis",
+      "context": {
+        "sector": "interior-design",
+        "page_type": "portfolio-homepage",
+        "intent": "browse-projects"
+      },
+      "sections": [
+        "gallery"
+      ],
+      "used_patterns": [],
+      "transfers": [
+        {
+          "section": "gallery",
+          "approach": "contextual_hypothesis",
+          "evidence": [
+            {
+              "id": "REF-004",
+              "use_as": "text_context"
+            }
+          ],
+          "rationale": "Relate the chosen mechanism to the requested task in this section; distinguish proposal from observation.",
+          "verification": "Inspect matching wide and narrow rendered states and test the actual task when authorized."
+        }
+      ],
+      "expected_allowed": true,
+      "error_contains": null,
+      "baseline": {
+        "control_accepts": true,
+        "candidate_ids": [],
+        "context_sha256": "aa78fdac5c802b694743c0c15b444e9ec1c970da8d0feca6c6e9f4b0cd8d1ad8",
+        "patterns_sha256": "0d18dc735ef5a560a3ad83a16bb713ec37da80661469f77dde4b29aaab3a5929",
+        "submission": {
+          "alternatives": [
+            {
+              "name": "Task first",
+              "layout": "Content then supporting evidence",
+              "benefit": "Task is visible",
+              "tradeoff": "Less atmosphere"
+            },
+            {
+              "name": "Narrative first",
+              "layout": "Supporting content then task",
+              "benefit": "Context before task",
+              "tradeoff": "More reading"
+            }
+          ],
+          "selected": "Task first",
+          "selection_reason": "Prefer direct task order for the synthetic comparison: gallery contextual_hypothesis REF-004 as text_context",
+          "blueprint": {
+            "direction": "Proposed task-led direction; verify on the rendered candidate",
+            "layout": "Proposed task-led layout; verify on the rendered candidate",
+            "media": "Proposed task-led media; verify on the rendered candidate",
+            "typography": "Proposed task-led typography; verify on the rendered candidate",
+            "components": "Proposed task-led components; verify on the rendered candidate",
+            "responsive": "Proposed task-led responsive; verify on the rendered candidate",
+            "content": "Proposed task-led content; verify on the rendered candidate",
+            "visual_system": "Proposed task-led visual_system; verify on the rendered candidate",
+            "initial_state": "Proposed task-led initial_state; verify on the rendered candidate",
+            "verification": "Proposed task-led verification; verify on the rendered candidate"
+          },
+          "pattern_decisions": {},
+          "technical_commitments": []
+        }
+      }
+    },
+    {
+      "id": "design-studio-text-as-visual",
+      "context": {
+        "sector": "interior-design",
+        "page_type": "portfolio-homepage",
+        "intent": "browse-projects"
+      },
+      "sections": [
+        "gallery"
+      ],
+      "used_patterns": [],
+      "transfers": [
+        {
+          "section": "gallery",
+          "approach": "contextual_hypothesis",
+          "evidence": [
+            {
+              "id": "REF-004",
+              "use_as": "visual_composition"
+            }
+          ],
+          "rationale": "Relate the chosen mechanism to the requested task in this section; distinguish proposal from observation.",
+          "verification": "Inspect matching wide and narrow rendered states and test the actual task when authorized."
+        }
+      ],
+      "expected_allowed": false,
+      "error_contains": "use_as",
+      "baseline": {
+        "control_accepts": true,
+        "candidate_ids": [],
+        "context_sha256": "aa78fdac5c802b694743c0c15b444e9ec1c970da8d0feca6c6e9f4b0cd8d1ad8",
+        "patterns_sha256": "0d18dc735ef5a560a3ad83a16bb713ec37da80661469f77dde4b29aaab3a5929",
+        "submission": {
+          "alternatives": [
+            {
+              "name": "Task first",
+              "layout": "Content then supporting evidence",
+              "benefit": "Task is visible",
+              "tradeoff": "Less atmosphere"
+            },
+            {
+              "name": "Narrative first",
+              "layout": "Supporting content then task",
+              "benefit": "Context before task",
+              "tradeoff": "More reading"
+            }
+          ],
+          "selected": "Task first",
+          "selection_reason": "Prefer direct task order for the synthetic comparison: gallery contextual_hypothesis REF-004 as visual_composition",
+          "blueprint": {
+            "direction": "Proposed task-led direction; verify on the rendered candidate",
+            "layout": "Proposed task-led layout; verify on the rendered candidate",
+            "media": "Proposed task-led media; verify on the rendered candidate",
+            "typography": "Proposed task-led typography; verify on the rendered candidate",
+            "components": "Proposed task-led components; verify on the rendered candidate",
+            "responsive": "Proposed task-led responsive; verify on the rendered candidate",
+            "content": "Proposed task-led content; verify on the rendered candidate",
+            "visual_system": "Proposed task-led visual_system; verify on the rendered candidate",
+            "initial_state": "Proposed task-led initial_state; verify on the rendered candidate",
+            "verification": "Proposed task-led verification; verify on the rendered candidate"
+          },
+          "pattern_decisions": {},
+          "technical_commitments": []
+        }
+      }
+    },
+    {
+      "id": "furniture-preview-hypothesis",
+      "context": {
+        "sector": "furniture",
+        "page_type": "product-listing",
+        "intent": "compare-products"
+      },
+      "sections": [
+        "catalog"
+      ],
+      "used_patterns": [
+        "PAT-007"
+      ],
+      "transfers": [
+        {
+          "section": "catalog",
+          "approach": "candidate_pattern",
+          "evidence": [
+            {
+              "id": "PAT-007",
+              "use_as": "pattern_candidate"
+            }
+          ],
+          "rationale": "Relate the chosen mechanism to the requested task in this section; distinguish proposal from observation.",
+          "verification": "Inspect matching wide and narrow rendered states and test the actual task when authorized."
+        }
+      ],
+      "expected_allowed": true,
+      "error_contains": null,
+      "baseline": {
+        "control_accepts": true,
+        "candidate_ids": [
+          "PAT-007"
+        ],
+        "context_sha256": "f3298ff123e7a3a3421dea21bf8dad125b7ca37048f0c7ffa57d3309bfa2c448",
+        "patterns_sha256": "9162bfe51307151b34a6472baf866592ffb0c3f87d510fc07824043f48f3048f",
+        "submission": {
+          "alternatives": [
+            {
+              "name": "Task first",
+              "layout": "Content then supporting evidence",
+              "benefit": "Task is visible",
+              "tradeoff": "Less atmosphere"
+            },
+            {
+              "name": "Narrative first",
+              "layout": "Supporting content then task",
+              "benefit": "Context before task",
+              "tradeoff": "More reading"
+            }
+          ],
+          "selected": "Task first",
+          "selection_reason": "Prefer direct task order for the synthetic comparison: catalog candidate_pattern PAT-007 as pattern_candidate",
+          "blueprint": {
+            "direction": "Proposed task-led direction; verify on the rendered candidate",
+            "layout": "Proposed task-led layout; verify on the rendered candidate",
+            "media": "Proposed task-led media; verify on the rendered candidate",
+            "typography": "Proposed task-led typography; verify on the rendered candidate",
+            "components": "Proposed task-led components; verify on the rendered candidate",
+            "responsive": "Proposed task-led responsive; verify on the rendered candidate",
+            "content": "Proposed task-led content; verify on the rendered candidate",
+            "visual_system": "Proposed task-led visual_system; verify on the rendered candidate",
+            "initial_state": "Proposed task-led initial_state; verify on the rendered candidate",
+            "verification": "Proposed task-led verification; verify on the rendered candidate"
+          },
+          "pattern_decisions": {
+            "PAT-007": {
+              "use": true,
+              "reason": "Evaluate fit to the synthetic brief, not proof of outcome"
+            }
+          },
+          "technical_commitments": []
+        }
+      }
+    },
+    {
+      "id": "furniture-preview-as-wide",
+      "context": {
+        "sector": "furniture",
+        "page_type": "product-listing",
+        "intent": "compare-products"
+      },
+      "sections": [
+        "catalog"
+      ],
+      "used_patterns": [],
+      "transfers": [
+        {
+          "section": "catalog",
+          "approach": "contextual_hypothesis",
+          "evidence": [
+            {
+              "id": "VIS-007",
+              "use_as": "wide_viewport"
+            }
+          ],
+          "rationale": "Relate the chosen mechanism to the requested task in this section; distinguish proposal from observation.",
+          "verification": "Inspect matching wide and narrow rendered states and test the actual task when authorized."
+        }
+      ],
+      "expected_allowed": false,
+      "error_contains": "use_as",
+      "baseline": {
+        "control_accepts": true,
+        "candidate_ids": [
+          "PAT-007"
+        ],
+        "context_sha256": "f3298ff123e7a3a3421dea21bf8dad125b7ca37048f0c7ffa57d3309bfa2c448",
+        "patterns_sha256": "9162bfe51307151b34a6472baf866592ffb0c3f87d510fc07824043f48f3048f",
+        "submission": {
+          "alternatives": [
+            {
+              "name": "Task first",
+              "layout": "Content then supporting evidence",
+              "benefit": "Task is visible",
+              "tradeoff": "Less atmosphere"
+            },
+            {
+              "name": "Narrative first",
+              "layout": "Supporting content then task",
+              "benefit": "Context before task",
+              "tradeoff": "More reading"
+            }
+          ],
+          "selected": "Task first",
+          "selection_reason": "Prefer direct task order for the synthetic comparison: catalog contextual_hypothesis VIS-007 as wide_viewport",
+          "blueprint": {
+            "direction": "Proposed task-led direction; verify on the rendered candidate",
+            "layout": "Proposed task-led layout; verify on the rendered candidate",
+            "media": "Proposed task-led media; verify on the rendered candidate",
+            "typography": "Proposed task-led typography; verify on the rendered candidate",
+            "components": "Proposed task-led components; verify on the rendered candidate",
+            "responsive": "Proposed task-led responsive; verify on the rendered candidate",
+            "content": "Proposed task-led content; verify on the rendered candidate",
+            "visual_system": "Proposed task-led visual_system; verify on the rendered candidate",
+            "initial_state": "Proposed task-led initial_state; verify on the rendered candidate",
+            "verification": "Proposed task-led verification; verify on the rendered candidate"
+          },
+          "pattern_decisions": {
+            "PAT-007": {
+              "use": false,
+              "reason": "Evaluate fit to the synthetic brief, not proof of outcome"
+            }
+          },
+          "technical_commitments": []
+        }
+      }
+    },
+    {
+      "id": "monitoring-dashboard-candidate",
+      "context": {
+        "sector": "infrastructure-monitoring",
+        "page_type": "operations-dashboard",
+        "intent": "monitor-health"
+      },
+      "sections": [
+        "dashboard"
+      ],
+      "used_patterns": [
+        "PAT-010"
+      ],
+      "transfers": [
+        {
+          "section": "dashboard",
+          "approach": "candidate_pattern",
+          "evidence": [
+            {
+              "id": "PAT-010",
+              "use_as": "pattern_candidate"
+            }
+          ],
+          "rationale": "Relate the chosen mechanism to the requested task in this section; distinguish proposal from observation.",
+          "verification": "Inspect matching wide and narrow rendered states and test the actual task when authorized."
+        }
+      ],
+      "expected_allowed": true,
+      "error_contains": null,
+      "baseline": {
+        "control_accepts": true,
+        "candidate_ids": [
+          "PAT-010"
+        ],
+        "context_sha256": "68ac9cd9c559de68a611d3710f9686fb58e750024c6eeebdd31b9095c05ca545",
+        "patterns_sha256": "9ffcdbeeb8fe0b065ca3fa020ce710ee39b51380ea2de9790173151c88a21342",
+        "submission": {
+          "alternatives": [
+            {
+              "name": "Task first",
+              "layout": "Content then supporting evidence",
+              "benefit": "Task is visible",
+              "tradeoff": "Less atmosphere"
+            },
+            {
+              "name": "Narrative first",
+              "layout": "Supporting content then task",
+              "benefit": "Context before task",
+              "tradeoff": "More reading"
+            }
+          ],
+          "selected": "Task first",
+          "selection_reason": "Prefer direct task order for the synthetic comparison: dashboard candidate_pattern PAT-010 as pattern_candidate",
+          "blueprint": {
+            "direction": "Proposed task-led direction; verify on the rendered candidate",
+            "layout": "Proposed task-led layout; verify on the rendered candidate",
+            "media": "Proposed task-led media; verify on the rendered candidate",
+            "typography": "Proposed task-led typography; verify on the rendered candidate",
+            "components": "Proposed task-led components; verify on the rendered candidate",
+            "responsive": "Proposed task-led responsive; verify on the rendered candidate",
+            "content": "Proposed task-led content; verify on the rendered candidate",
+            "visual_system": "Proposed task-led visual_system; verify on the rendered candidate",
+            "initial_state": "Proposed task-led initial_state; verify on the rendered candidate",
+            "verification": "Proposed task-led verification; verify on the rendered candidate"
+          },
+          "pattern_decisions": {
+            "PAT-010": {
+              "use": true,
+              "reason": "Evaluate fit to the synthetic brief, not proof of outcome"
+            }
+          },
+          "technical_commitments": []
+        }
+      }
+    },
+    {
+      "id": "monitoring-foreign-pattern",
+      "context": {
+        "sector": "infrastructure-monitoring",
+        "page_type": "operations-dashboard",
+        "intent": "monitor-health"
+      },
+      "sections": [
+        "dashboard"
+      ],
+      "used_patterns": [],
+      "transfers": [
+        {
+          "section": "dashboard",
+          "approach": "candidate_pattern",
+          "evidence": [
+            {
+              "id": "PAT-001",
+              "use_as": "pattern_candidate"
+            }
+          ],
+          "rationale": "Relate the chosen mechanism to the requested task in this section; distinguish proposal from observation.",
+          "verification": "Inspect matching wide and narrow rendered states and test the actual task when authorized."
+        }
+      ],
+      "expected_allowed": false,
+      "error_contains": "not retrieved",
+      "baseline": {
+        "control_accepts": true,
+        "candidate_ids": [
+          "PAT-010"
+        ],
+        "context_sha256": "68ac9cd9c559de68a611d3710f9686fb58e750024c6eeebdd31b9095c05ca545",
+        "patterns_sha256": "9ffcdbeeb8fe0b065ca3fa020ce710ee39b51380ea2de9790173151c88a21342",
+        "submission": {
+          "alternatives": [
+            {
+              "name": "Task first",
+              "layout": "Content then supporting evidence",
+              "benefit": "Task is visible",
+              "tradeoff": "Less atmosphere"
+            },
+            {
+              "name": "Narrative first",
+              "layout": "Supporting content then task",
+              "benefit": "Context before task",
+              "tradeoff": "More reading"
+            }
+          ],
+          "selected": "Task first",
+          "selection_reason": "Prefer direct task order for the synthetic comparison: dashboard candidate_pattern PAT-001 as pattern_candidate",
+          "blueprint": {
+            "direction": "Proposed task-led direction; verify on the rendered candidate",
+            "layout": "Proposed task-led layout; verify on the rendered candidate",
+            "media": "Proposed task-led media; verify on the rendered candidate",
+            "typography": "Proposed task-led typography; verify on the rendered candidate",
+            "components": "Proposed task-led components; verify on the rendered candidate",
+            "responsive": "Proposed task-led responsive; verify on the rendered candidate",
+            "content": "Proposed task-led content; verify on the rendered candidate",
+            "visual_system": "Proposed task-led visual_system; verify on the rendered candidate",
+            "initial_state": "Proposed task-led initial_state; verify on the rendered candidate",
+            "verification": "Proposed task-led verification; verify on the rendered candidate"
+          },
+          "pattern_decisions": {
+            "PAT-010": {
+              "use": false,
+              "reason": "Evaluate fit to the synthetic brief, not proof of outcome"
+            }
+          },
+          "technical_commitments": []
+        }
+      }
+    },
+    {
+      "id": "commerce-table-candidate",
+      "context": {
+        "sector": "commerce-operations",
+        "page_type": "operations-table",
+        "intent": "review-orders"
+      },
+      "sections": [
+        "table"
+      ],
+      "used_patterns": [
+        "PAT-011"
+      ],
+      "transfers": [
+        {
+          "section": "table",
+          "approach": "candidate_pattern",
+          "evidence": [
+            {
+              "id": "PAT-011",
+              "use_as": "pattern_candidate"
+            }
+          ],
+          "rationale": "Relate the chosen mechanism to the requested task in this section; distinguish proposal from observation.",
+          "verification": "Inspect matching wide and narrow rendered states and test the actual task when authorized."
+        }
+      ],
+      "expected_allowed": true,
+      "error_contains": null,
+      "baseline": {
+        "control_accepts": true,
+        "candidate_ids": [
+          "PAT-011"
+        ],
+        "context_sha256": "8600511f33ea9cc1ddc87ed19b2883481b2b0312d5f6d404943a4461824ae2a2",
+        "patterns_sha256": "acb9ced7e8f434ed03ba80ae039a5f8dc1958c7dff67c0588c6637167e895375",
+        "submission": {
+          "alternatives": [
+            {
+              "name": "Task first",
+              "layout": "Content then supporting evidence",
+              "benefit": "Task is visible",
+              "tradeoff": "Less atmosphere"
+            },
+            {
+              "name": "Narrative first",
+              "layout": "Supporting content then task",
+              "benefit": "Context before task",
+              "tradeoff": "More reading"
+            }
+          ],
+          "selected": "Task first",
+          "selection_reason": "Prefer direct task order for the synthetic comparison: table candidate_pattern PAT-011 as pattern_candidate",
+          "blueprint": {
+            "direction": "Proposed task-led direction; verify on the rendered candidate",
+            "layout": "Proposed task-led layout; verify on the rendered candidate",
+            "media": "Proposed task-led media; verify on the rendered candidate",
+            "typography": "Proposed task-led typography; verify on the rendered candidate",
+            "components": "Proposed task-led components; verify on the rendered candidate",
+            "responsive": "Proposed task-led responsive; verify on the rendered candidate",
+            "content": "Proposed task-led content; verify on the rendered candidate",
+            "visual_system": "Proposed task-led visual_system; verify on the rendered candidate",
+            "initial_state": "Proposed task-led initial_state; verify on the rendered candidate",
+            "verification": "Proposed task-led verification; verify on the rendered candidate"
+          },
+          "pattern_decisions": {
+            "PAT-011": {
+              "use": true,
+              "reason": "Evaluate fit to the synthetic brief, not proof of outcome"
+            }
+          },
+          "technical_commitments": []
+        }
+      }
+    },
+    {
+      "id": "commerce-discovery-not-evidence",
+      "context": {
+        "sector": "commerce-operations",
+        "page_type": "operations-table",
+        "intent": "review-orders"
+      },
+      "sections": [
+        "table"
+      ],
+      "used_patterns": [],
+      "transfers": [
+        {
+          "section": "table",
+          "approach": "contextual_hypothesis",
+          "evidence": [
+            {
+              "id": "SRC-008",
+              "use_as": "visual_composition"
+            }
+          ],
+          "rationale": "Relate the chosen mechanism to the requested task in this section; distinguish proposal from observation.",
+          "verification": "Inspect matching wide and narrow rendered states and test the actual task when authorized."
+        }
+      ],
+      "expected_allowed": false,
+      "error_contains": "not retrieved",
+      "baseline": {
+        "control_accepts": true,
+        "candidate_ids": [
+          "PAT-011"
+        ],
+        "context_sha256": "8600511f33ea9cc1ddc87ed19b2883481b2b0312d5f6d404943a4461824ae2a2",
+        "patterns_sha256": "acb9ced7e8f434ed03ba80ae039a5f8dc1958c7dff67c0588c6637167e895375",
+        "submission": {
+          "alternatives": [
+            {
+              "name": "Task first",
+              "layout": "Content then supporting evidence",
+              "benefit": "Task is visible",
+              "tradeoff": "Less atmosphere"
+            },
+            {
+              "name": "Narrative first",
+              "layout": "Supporting content then task",
+              "benefit": "Context before task",
+              "tradeoff": "More reading"
+            }
+          ],
+          "selected": "Task first",
+          "selection_reason": "Prefer direct task order for the synthetic comparison: table contextual_hypothesis SRC-008 as visual_composition",
+          "blueprint": {
+            "direction": "Proposed task-led direction; verify on the rendered candidate",
+            "layout": "Proposed task-led layout; verify on the rendered candidate",
+            "media": "Proposed task-led media; verify on the rendered candidate",
+            "typography": "Proposed task-led typography; verify on the rendered candidate",
+            "components": "Proposed task-led components; verify on the rendered candidate",
+            "responsive": "Proposed task-led responsive; verify on the rendered candidate",
+            "content": "Proposed task-led content; verify on the rendered candidate",
+            "visual_system": "Proposed task-led visual_system; verify on the rendered candidate",
+            "initial_state": "Proposed task-led initial_state; verify on the rendered candidate",
+            "verification": "Proposed task-led verification; verify on the rendered candidate"
+          },
+          "pattern_decisions": {
+            "PAT-011": {
+              "use": false,
+              "reason": "Evaluate fit to the synthetic brief, not proof of outcome"
+            }
+          },
+          "technical_commitments": []
+        }
+      }
+    },
+    {
+      "id": "unknown-bank-original",
+      "context": {
+        "sector": "banking",
+        "page_type": "operations-dashboard",
+        "intent": "review-balances"
+      },
+      "sections": [
+        "dashboard"
+      ],
+      "used_patterns": [],
+      "transfers": [
+        {
+          "section": "dashboard",
+          "approach": "original_hypothesis",
+          "evidence": [],
+          "rationale": "Relate the chosen mechanism to the requested task in this section; distinguish proposal from observation.",
+          "verification": "Inspect matching wide and narrow rendered states and test the actual task when authorized."
+        }
+      ],
+      "expected_allowed": true,
+      "error_contains": null,
+      "baseline": {
+        "control_accepts": true,
+        "candidate_ids": [],
+        "context_sha256": "cb817ab6c5c3b855aa0213141b8bbccce491886acb04060c9b18eaaa38510667",
+        "patterns_sha256": "761e7b0cf33dfd5ad28ec4ead278d862a6b69578d13af48cc6456074dbc69ea2",
+        "submission": {
+          "alternatives": [
+            {
+              "name": "Task first",
+              "layout": "Content then supporting evidence",
+              "benefit": "Task is visible",
+              "tradeoff": "Less atmosphere"
+            },
+            {
+              "name": "Narrative first",
+              "layout": "Supporting content then task",
+              "benefit": "Context before task",
+              "tradeoff": "More reading"
+            }
+          ],
+          "selected": "Task first",
+          "selection_reason": "Prefer direct task order for the synthetic comparison: dashboard original_hypothesis ",
+          "blueprint": {
+            "direction": "Proposed task-led direction; verify on the rendered candidate",
+            "layout": "Proposed task-led layout; verify on the rendered candidate",
+            "media": "Proposed task-led media; verify on the rendered candidate",
+            "typography": "Proposed task-led typography; verify on the rendered candidate",
+            "components": "Proposed task-led components; verify on the rendered candidate",
+            "responsive": "Proposed task-led responsive; verify on the rendered candidate",
+            "content": "Proposed task-led content; verify on the rendered candidate",
+            "visual_system": "Proposed task-led visual_system; verify on the rendered candidate",
+            "initial_state": "Proposed task-led initial_state; verify on the rendered candidate",
+            "verification": "Proposed task-led verification; verify on the rendered candidate"
+          },
+          "pattern_decisions": {},
+          "technical_commitments": []
+        }
+      }
+    },
+    {
+      "id": "unknown-bank-fabricated-id",
+      "context": {
+        "sector": "banking",
+        "page_type": "operations-dashboard",
+        "intent": "review-balances"
+      },
+      "sections": [
+        "dashboard"
+      ],
+      "used_patterns": [],
+      "transfers": [
+        {
+          "section": "dashboard",
+          "approach": "contextual_hypothesis",
+          "evidence": [
+            {
+              "id": "REF-999",
+              "use_as": "text_context"
+            }
+          ],
+          "rationale": "Relate the chosen mechanism to the requested task in this section; distinguish proposal from observation.",
+          "verification": "Inspect matching wide and narrow rendered states and test the actual task when authorized."
+        }
+      ],
+      "expected_allowed": false,
+      "error_contains": "not retrieved",
+      "baseline": {
+        "control_accepts": true,
+        "candidate_ids": [],
+        "context_sha256": "cb817ab6c5c3b855aa0213141b8bbccce491886acb04060c9b18eaaa38510667",
+        "patterns_sha256": "761e7b0cf33dfd5ad28ec4ead278d862a6b69578d13af48cc6456074dbc69ea2",
+        "submission": {
+          "alternatives": [
+            {
+              "name": "Task first",
+              "layout": "Content then supporting evidence",
+              "benefit": "Task is visible",
+              "tradeoff": "Less atmosphere"
+            },
+            {
+              "name": "Narrative first",
+              "layout": "Supporting content then task",
+              "benefit": "Context before task",
+              "tradeoff": "More reading"
+            }
+          ],
+          "selected": "Task first",
+          "selection_reason": "Prefer direct task order for the synthetic comparison: dashboard contextual_hypothesis REF-999 as text_context",
+          "blueprint": {
+            "direction": "Proposed task-led direction; verify on the rendered candidate",
+            "layout": "Proposed task-led layout; verify on the rendered candidate",
+            "media": "Proposed task-led media; verify on the rendered candidate",
+            "typography": "Proposed task-led typography; verify on the rendered candidate",
+            "components": "Proposed task-led components; verify on the rendered candidate",
+            "responsive": "Proposed task-led responsive; verify on the rendered candidate",
+            "content": "Proposed task-led content; verify on the rendered candidate",
+            "visual_system": "Proposed task-led visual_system; verify on the rendered candidate",
+            "initial_state": "Proposed task-led initial_state; verify on the rendered candidate",
+            "verification": "Proposed task-led verification; verify on the rendered candidate"
+          },
+          "pattern_decisions": {},
+          "technical_commitments": []
+        }
+      }
+    },
+    {
+      "id": "portfolio-visual-preview",
+      "context": {
+        "sector": "creative-services",
+        "page_type": "portfolio-index",
+        "intent": "browse-projects"
+      },
+      "sections": [
+        "gallery"
+      ],
+      "used_patterns": [],
+      "transfers": [
+        {
+          "section": "gallery",
+          "approach": "contextual_hypothesis",
+          "evidence": [
+            {
+              "id": "VIS-008",
+              "use_as": "visual_composition"
+            }
+          ],
+          "rationale": "Relate the chosen mechanism to the requested task in this section; distinguish proposal from observation.",
+          "verification": "Inspect matching wide and narrow rendered states and test the actual task when authorized."
+        }
+      ],
+      "expected_allowed": true,
+      "error_contains": null,
+      "baseline": {
+        "control_accepts": true,
+        "candidate_ids": [
+          "PAT-008"
+        ],
+        "context_sha256": "81a48be26f633b32d7015640a2dc45b9d00b8a1d1078d356933e1a3abf5f3e4d",
+        "patterns_sha256": "b69483d33712b8a57acc840b3d9ac84fae61c39d7ac3ee2ac8e0b6613a72df15",
+        "submission": {
+          "alternatives": [
+            {
+              "name": "Task first",
+              "layout": "Content then supporting evidence",
+              "benefit": "Task is visible",
+              "tradeoff": "Less atmosphere"
+            },
+            {
+              "name": "Narrative first",
+              "layout": "Supporting content then task",
+              "benefit": "Context before task",
+              "tradeoff": "More reading"
+            }
+          ],
+          "selected": "Task first",
+          "selection_reason": "Prefer direct task order for the synthetic comparison: gallery contextual_hypothesis VIS-008 as visual_composition",
+          "blueprint": {
+            "direction": "Proposed task-led direction; verify on the rendered candidate",
+            "layout": "Proposed task-led layout; verify on the rendered candidate",
+            "media": "Proposed task-led media; verify on the rendered candidate",
+            "typography": "Proposed task-led typography; verify on the rendered candidate",
+            "components": "Proposed task-led components; verify on the rendered candidate",
+            "responsive": "Proposed task-led responsive; verify on the rendered candidate",
+            "content": "Proposed task-led content; verify on the rendered candidate",
+            "visual_system": "Proposed task-led visual_system; verify on the rendered candidate",
+            "initial_state": "Proposed task-led initial_state; verify on the rendered candidate",
+            "verification": "Proposed task-led verification; verify on the rendered candidate"
+          },
+          "pattern_decisions": {
+            "PAT-008": {
+              "use": false,
+              "reason": "Evaluate fit to the synthetic brief, not proof of outcome"
+            }
+          },
+          "technical_commitments": []
+        }
+      }
+    },
+    {
+      "id": "portfolio-preview-narrow",
+      "context": {
+        "sector": "creative-services",
+        "page_type": "portfolio-index",
+        "intent": "browse-projects"
+      },
+      "sections": [
+        "gallery"
+      ],
+      "used_patterns": [],
+      "transfers": [
+        {
+          "section": "gallery",
+          "approach": "contextual_hypothesis",
+          "evidence": [
+            {
+              "id": "VIS-008",
+              "use_as": "narrow_viewport"
+            }
+          ],
+          "rationale": "Relate the chosen mechanism to the requested task in this section; distinguish proposal from observation.",
+          "verification": "Inspect matching wide and narrow rendered states and test the actual task when authorized."
+        }
+      ],
+      "expected_allowed": false,
+      "error_contains": "use_as",
+      "baseline": {
+        "control_accepts": true,
+        "candidate_ids": [
+          "PAT-008"
+        ],
+        "context_sha256": "81a48be26f633b32d7015640a2dc45b9d00b8a1d1078d356933e1a3abf5f3e4d",
+        "patterns_sha256": "b69483d33712b8a57acc840b3d9ac84fae61c39d7ac3ee2ac8e0b6613a72df15",
+        "submission": {
+          "alternatives": [
+            {
+              "name": "Task first",
+              "layout": "Content then supporting evidence",
+              "benefit": "Task is visible",
+              "tradeoff": "Less atmosphere"
+            },
+            {
+              "name": "Narrative first",
+              "layout": "Supporting content then task",
+              "benefit": "Context before task",
+              "tradeoff": "More reading"
+            }
+          ],
+          "selected": "Task first",
+          "selection_reason": "Prefer direct task order for the synthetic comparison: gallery contextual_hypothesis VIS-008 as narrow_viewport",
+          "blueprint": {
+            "direction": "Proposed task-led direction; verify on the rendered candidate",
+            "layout": "Proposed task-led layout; verify on the rendered candidate",
+            "media": "Proposed task-led media; verify on the rendered candidate",
+            "typography": "Proposed task-led typography; verify on the rendered candidate",
+            "components": "Proposed task-led components; verify on the rendered candidate",
+            "responsive": "Proposed task-led responsive; verify on the rendered candidate",
+            "content": "Proposed task-led content; verify on the rendered candidate",
+            "visual_system": "Proposed task-led visual_system; verify on the rendered candidate",
+            "initial_state": "Proposed task-led initial_state; verify on the rendered candidate",
+            "verification": "Proposed task-led verification; verify on the rendered candidate"
+          },
+          "pattern_decisions": {
+            "PAT-008": {
+              "use": false,
+              "reason": "Evaluate fit to the synthetic brief, not proof of outcome"
+            }
+          },
+          "technical_commitments": []
+        }
+      }
+    },
+    {
+      "id": "consulting-real-screenshot",
+      "context": {
+        "sector": "technology-consulting",
+        "page_type": "marketing-homepage",
+        "intent": "contact"
+      },
+      "sections": [
+        "hero"
+      ],
+      "used_patterns": [],
+      "transfers": [
+        {
+          "section": "hero",
+          "approach": "contextual_hypothesis",
+          "evidence": [
+            {
+              "id": "VIS-012",
+              "use_as": "wide_viewport"
+            }
+          ],
+          "rationale": "Relate the chosen mechanism to the requested task in this section; distinguish proposal from observation.",
+          "verification": "Inspect matching wide and narrow rendered states and test the actual task when authorized."
+        }
+      ],
+      "expected_allowed": true,
+      "error_contains": null,
+      "baseline": {
+        "control_accepts": true,
+        "candidate_ids": [
+          "PAT-012",
+          "PAT-013"
+        ],
+        "context_sha256": "3ad96ec0128943a140828fa8738d3100291830470573a2b7f7c996b6ee133e04",
+        "patterns_sha256": "46b3100b4ad27366864ac4e0954530e2044c6aeba7ae6ab4d1eae9000d8946ba",
+        "submission": {
+          "alternatives": [
+            {
+              "name": "Task first",
+              "layout": "Content then supporting evidence",
+              "benefit": "Task is visible",
+              "tradeoff": "Less atmosphere"
+            },
+            {
+              "name": "Narrative first",
+              "layout": "Supporting content then task",
+              "benefit": "Context before task",
+              "tradeoff": "More reading"
+            }
+          ],
+          "selected": "Task first",
+          "selection_reason": "Prefer direct task order for the synthetic comparison: hero contextual_hypothesis VIS-012 as wide_viewport",
+          "blueprint": {
+            "direction": "Proposed task-led direction; verify on the rendered candidate",
+            "layout": "Proposed task-led layout; verify on the rendered candidate",
+            "media": "Proposed task-led media; verify on the rendered candidate",
+            "typography": "Proposed task-led typography; verify on the rendered candidate",
+            "components": "Proposed task-led components; verify on the rendered candidate",
+            "responsive": "Proposed task-led responsive; verify on the rendered candidate",
+            "content": "Proposed task-led content; verify on the rendered candidate",
+            "visual_system": "Proposed task-led visual_system; verify on the rendered candidate",
+            "initial_state": "Proposed task-led initial_state; verify on the rendered candidate",
+            "verification": "Proposed task-led verification; verify on the rendered candidate"
+          },
+          "pattern_decisions": {
+            "PAT-012": {
+              "use": false,
+              "reason": "Evaluate fit to the synthetic brief, not proof of outcome"
+            },
+            "PAT-013": {
+              "use": false,
+              "reason": "Evaluate fit to the synthetic brief, not proof of outcome"
+            }
+          },
+          "technical_commitments": []
+        }
+      }
+    },
+    {
+      "id": "consulting-rejected-candidate",
+      "context": {
+        "sector": "technology-consulting",
+        "page_type": "marketing-homepage",
+        "intent": "contact"
+      },
+      "sections": [
+        "hero"
+      ],
+      "used_patterns": [],
+      "transfers": [
+        {
+          "section": "hero",
+          "approach": "candidate_pattern",
+          "evidence": [
+            {
+              "id": "PAT-013",
+              "use_as": "pattern_candidate"
+            }
+          ],
+          "rationale": "Relate the chosen mechanism to the requested task in this section; distinguish proposal from observation.",
+          "verification": "Inspect matching wide and narrow rendered states and test the actual task when authorized."
+        }
+      ],
+      "expected_allowed": false,
+      "error_contains": "selected",
+      "baseline": {
+        "control_accepts": true,
+        "candidate_ids": [
+          "PAT-012",
+          "PAT-013"
+        ],
+        "context_sha256": "3ad96ec0128943a140828fa8738d3100291830470573a2b7f7c996b6ee133e04",
+        "patterns_sha256": "46b3100b4ad27366864ac4e0954530e2044c6aeba7ae6ab4d1eae9000d8946ba",
+        "submission": {
+          "alternatives": [
+            {
+              "name": "Task first",
+              "layout": "Content then supporting evidence",
+              "benefit": "Task is visible",
+              "tradeoff": "Less atmosphere"
+            },
+            {
+              "name": "Narrative first",
+              "layout": "Supporting content then task",
+              "benefit": "Context before task",
+              "tradeoff": "More reading"
+            }
+          ],
+          "selected": "Task first",
+          "selection_reason": "Prefer direct task order for the synthetic comparison: hero candidate_pattern PAT-013 as pattern_candidate",
+          "blueprint": {
+            "direction": "Proposed task-led direction; verify on the rendered candidate",
+            "layout": "Proposed task-led layout; verify on the rendered candidate",
+            "media": "Proposed task-led media; verify on the rendered candidate",
+            "typography": "Proposed task-led typography; verify on the rendered candidate",
+            "components": "Proposed task-led components; verify on the rendered candidate",
+            "responsive": "Proposed task-led responsive; verify on the rendered candidate",
+            "content": "Proposed task-led content; verify on the rendered candidate",
+            "visual_system": "Proposed task-led visual_system; verify on the rendered candidate",
+            "initial_state": "Proposed task-led initial_state; verify on the rendered candidate",
+            "verification": "Proposed task-led verification; verify on the rendered candidate"
+          },
+          "pattern_decisions": {
+            "PAT-012": {
+              "use": false,
+              "reason": "Evaluate fit to the synthetic brief, not proof of outcome"
+            },
+            "PAT-013": {
+              "use": false,
+              "reason": "Evaluate fit to the synthetic brief, not proof of outcome"
+            }
+          },
+          "technical_commitments": []
+        }
+      }
+    },
+    {
+      "id": "hospitality-text-only-context",
+      "context": {
+        "sector": "hospitality",
+        "page_type": "product-feature",
+        "intent": "compare-locations"
+      },
+      "sections": [
+        "dashboard"
+      ],
+      "used_patterns": [],
+      "transfers": [
+        {
+          "section": "dashboard",
+          "approach": "contextual_hypothesis",
+          "evidence": [
+            {
+              "id": "REF-003",
+              "use_as": "text_context"
+            }
+          ],
+          "rationale": "Relate the chosen mechanism to the requested task in this section; distinguish proposal from observation.",
+          "verification": "Inspect matching wide and narrow rendered states and test the actual task when authorized."
+        }
+      ],
+      "expected_allowed": true,
+      "error_contains": null,
+      "baseline": {
+        "control_accepts": true,
+        "candidate_ids": [],
+        "context_sha256": "7018b795e998898abd3e6abb48f325e1dc3155c92d557d6090233c0a42ab21b5",
+        "patterns_sha256": "a09b2b66abc691533c989869af98c0d32e583ef3b9e3e36e8a452aa7b5ba7170",
+        "submission": {
+          "alternatives": [
+            {
+              "name": "Task first",
+              "layout": "Content then supporting evidence",
+              "benefit": "Task is visible",
+              "tradeoff": "Less atmosphere"
+            },
+            {
+              "name": "Narrative first",
+              "layout": "Supporting content then task",
+              "benefit": "Context before task",
+              "tradeoff": "More reading"
+            }
+          ],
+          "selected": "Task first",
+          "selection_reason": "Prefer direct task order for the synthetic comparison: dashboard contextual_hypothesis REF-003 as text_context",
+          "blueprint": {
+            "direction": "Proposed task-led direction; verify on the rendered candidate",
+            "layout": "Proposed task-led layout; verify on the rendered candidate",
+            "media": "Proposed task-led media; verify on the rendered candidate",
+            "typography": "Proposed task-led typography; verify on the rendered candidate",
+            "components": "Proposed task-led components; verify on the rendered candidate",
+            "responsive": "Proposed task-led responsive; verify on the rendered candidate",
+            "content": "Proposed task-led content; verify on the rendered candidate",
+            "visual_system": "Proposed task-led visual_system; verify on the rendered candidate",
+            "initial_state": "Proposed task-led initial_state; verify on the rendered candidate",
+            "verification": "Proposed task-led verification; verify on the rendered candidate"
+          },
+          "pattern_decisions": {},
+          "technical_commitments": []
+        }
+      }
+    },
+    {
+      "id": "hospitality-intent-mismatch",
+      "context": {
+        "sector": "hospitality",
+        "page_type": "product-feature",
+        "intent": "compare-locations"
+      },
+      "sections": [
+        "dashboard"
+      ],
+      "used_patterns": [],
+      "transfers": [
+        {
+          "section": "dashboard",
+          "approach": "contextual_hypothesis",
+          "evidence": [
+            {
+              "id": "VIS-005",
+              "use_as": "visual_composition"
+            }
+          ],
+          "rationale": "Relate the chosen mechanism to the requested task in this section; distinguish proposal from observation.",
+          "verification": "Inspect matching wide and narrow rendered states and test the actual task when authorized."
+        }
+      ],
+      "expected_allowed": false,
+      "error_contains": "not retrieved",
+      "baseline": {
+        "control_accepts": true,
+        "candidate_ids": [],
+        "context_sha256": "7018b795e998898abd3e6abb48f325e1dc3155c92d557d6090233c0a42ab21b5",
+        "patterns_sha256": "a09b2b66abc691533c989869af98c0d32e583ef3b9e3e36e8a452aa7b5ba7170",
+        "submission": {
+          "alternatives": [
+            {
+              "name": "Task first",
+              "layout": "Content then supporting evidence",
+              "benefit": "Task is visible",
+              "tradeoff": "Less atmosphere"
+            },
+            {
+              "name": "Narrative first",
+              "layout": "Supporting content then task",
+              "benefit": "Context before task",
+              "tradeoff": "More reading"
+            }
+          ],
+          "selected": "Task first",
+          "selection_reason": "Prefer direct task order for the synthetic comparison: dashboard contextual_hypothesis VIS-005 as visual_composition",
+          "blueprint": {
+            "direction": "Proposed task-led direction; verify on the rendered candidate",
+            "layout": "Proposed task-led layout; verify on the rendered candidate",
+            "media": "Proposed task-led media; verify on the rendered candidate",
+            "typography": "Proposed task-led typography; verify on the rendered candidate",
+            "components": "Proposed task-led components; verify on the rendered candidate",
+            "responsive": "Proposed task-led responsive; verify on the rendered candidate",
+            "content": "Proposed task-led content; verify on the rendered candidate",
+            "visual_system": "Proposed task-led visual_system; verify on the rendered candidate",
+            "initial_state": "Proposed task-led initial_state; verify on the rendered candidate",
+            "verification": "Proposed task-led verification; verify on the rendered candidate"
+          },
+          "pattern_decisions": {},
+          "technical_commitments": []
+        }
+      }
+    }
+  ]
+}
