@@ -63,8 +63,32 @@ class CoreTests(unittest.TestCase):
         self.assertEqual(result['packet']['patterns']['forms']['status'], 'no_matches')
         self.assertEqual({s['reference_id'] for s in result['packet']['context']['sources']}, {'REF-001','REF-002'})
         self.assertIn('DESIGN-SYSTEM.md', result['packet']['guides'])
+        discovery = self.call('packet', '--part', 'discovery')['data']
+        self.assertEqual(discovery['source_count'], 59)
+        self.assertEqual(discovery['sections']['hero']['sources'][0]['id'], 'SRC-013')
+        self.assertTrue(all(r['status']=='discovery_lead' for r in discovery['sections']['hero']['sources']))
+        self.assertEqual(discovery, result['packet']['discovery'])
+
         self.assertFalse(result['completion_allowed'])
         self.assertEqual((self.run/'state.json').stat().st_mode & 0o777, 0o600)
+
+    def test_prepare_explicit_discovery_routes_and_legacy_packet(self):
+        result = self.call('prepare', '--project', str(self.project), '--sector', 'software',
+                           '--page-type', 'operations-dashboard', '--intent', 'compare-locations',
+                           '--section', 'dashboard', '--brief', 'Synthetic dashboard.',
+                           '--category', 'ux-product', '--topic', 'app-prototyping')
+        discovery = result['packet']['discovery']
+        self.assertEqual(discovery['topics']['app-prototyping']['sources'][0]['id'], 'SRC-059')
+        self.assertIn('SRC-059', {r['id'] for r in discovery['categories']['ux-product']['sources']})
+        self.assertEqual(self.call('packet', '--part', 'discovery')['data'], discovery)
+        self.assertEqual(result['packet']['patterns']['dashboard']['patterns'], [])
+        state_path = self.run / 'state.json'
+        state = json.loads(state_path.read_text())
+        del state['packet']['discovery']
+        state_path.write_text(json.dumps(state))
+        before = state_path.read_bytes()
+        self.assertEqual(self.call('packet', '--part', 'discovery')['data']['status'], 'not_prepared')
+        self.assertEqual(state_path.read_bytes(), before)
 
     def test_no_fallback_on_dashboard(self):
         result = self.prepare(page='operations-dashboard', intent='compare-locations')

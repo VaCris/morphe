@@ -1,6 +1,6 @@
 {
   "name": "morphe-alpha",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "private": true,
   "description": "MORPHÉ Adaptive Design Intelligence — beta Agent Skill installer",
   "license": "Apache-2.0",
@@ -20,6 +20,7 @@
     "test:kilo-native": "node --test tests/test_native_tools.mjs tests/test_native_integration.mjs tests/test_execution.mjs tests/test_session.mjs tests/test_headless.mjs"
   },
   "files": [
+    "NOTICE",
     "scripts/morphe-alpha.mjs",
     "experimental/morphe-alpha/SKILL.md",
     "core/workflow.py",
@@ -46,6 +47,8 @@
     "atlas/visual-observations.jsonl",
     "atlas/ART-DIRECTION.md",
     "atlas/SOURCES.md",
+    "atlas/sources.jsonl",
+    "atlas/source_router.py",
     "atlas/VISUAL-TAXONOMY.md",
     "experimental/morphe-alpha/references/RC1-COMPOSITION.md",
     "experimental/morphe-alpha/references/RC1-INTERACTION.md",

@@ -1,0 +1,112 @@
+name: ATLAS retrieval regression and package checks
+
+on:
+  push:
+    branches:
+      - docs/atlas-source-catalog-20261222
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    name: Complete CORE, installer and adapter suites
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Fetch exact public commit without credentials
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          git init .
+          git fetch --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" "${GITHUB_SHA}"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Verify runtime requirements
+        run: |
+          python3 --version
+          node --version
+          node -e 'if (Number(process.versions.node.split(".")[0]) < 20) process.exit(1)'
+      - name: Run complete root Python suite
+        run: python3 -B -m unittest discover -s tests -v
+      - name: Run complete root Node suite
+        run: node --test tests/*.mjs
+      - name: Pack and install from the actual distribution
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          temp=$(mktemp -d)
+          trap 'rm -rf "$temp"' EXIT
+          npm pack --pack-destination "$temp" --ignore-scripts
+          version=$(node -p 'require("./package.json").version')
+          tar -xzf "$temp/morphe-alpha-$version.tgz" -C "$temp"
+          test "$(node -p "require('$temp/package/package.json').version")" = "$version"
+          cmp NOTICE "$temp/package/NOTICE"
+          cmp LICENSE "$temp/package/LICENSE"
+          mkdir "$temp/project"
+          node "$temp/package/scripts/morphe-alpha.mjs" install --project "$temp/project"
+          skill="$temp/project/.agents/skills/morphe-alpha"
+          cmp atlas/sources.jsonl "$skill/atlas/sources.jsonl"
+          cmp atlas/source_router.py "$skill/atlas/source_router.py"
+          python3 "$skill/atlas/source_router.py" --sector software --page-type operations-dashboard --intent compare-locations --section dashboard --category ux-product --topic app-prototyping > "$temp/data.json"
+          python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["source_count"] == 59; assert d["topics"]["app-prototyping"]["sources"][0]["id"] == "SRC-059"; assert all(x["status"]=="discovery_lead" for x in d["categories"]["ux-product"]["sources"])' "$temp/data.json"
+          if node "$temp/package/scripts/morphe-alpha.mjs" install --project "$temp/project"; then
+            echo "Existing installation incorrectly overwritten"; exit 1
+          fi
+          cmp atlas/sources.jsonl "$skill/atlas/sources.jsonl"
+
+  portable:
+    name: Complete portable ATLAS and history suite
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Fetch exact public commit without credentials
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          git init .
+          git fetch --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" "${GITHUB_SHA}"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Verify original local tool bytes
+        working-directory: lab/chatgpt/v0.3.0-atlas-integration/morphe/atlas/history
+        run: |
+          echo '2051e658cafffc0ac7617c9eaf30ab4369d347fd421a56239b1eb33cc6d1a9d3  MORPHE-EXPERIMENT-STORE.py' | sha256sum -c -
+          echo '4d2a2a08483569250368908802ed4c3dc25216f9cd16c0757801cfd325b87f2a  MORPHE-ATLAS-HISTORY.py' | sha256sum -c -
+      - name: Run all portable tests
+        working-directory: lab/chatgpt/v0.3.0-atlas-integration/morphe
+        run: python3 -B -m unittest discover -s tests -v
+
+  browser:
+    name: Real-browser and chromatic regression
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Fetch exact public commit without credentials
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          git init .
+          git fetch --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" "${GITHUB_SHA}"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Install pinned browser lab dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/morphe-venv"
+          "$RUNNER_TEMP/morphe-venv/bin/pip" install playwright==1.56.0 Pillow==11.3.0 beautifulsoup4==4.13.4
+          "$RUNNER_TEMP/morphe-venv/bin/python" -m playwright install --with-deps chromium
+      - name: Run opt-in CORE realization browser tests
+        env:
+          MORPHE_REALIZATION_DOM_TESTS: '1'
+        run: |
+          "$RUNNER_TEMP/morphe-venv/bin/python" -B -m unittest discover -s tests -p test_contract_realization.py -v
+          "$RUNNER_TEMP/morphe-venv/bin/python" -B -m unittest discover -s tests -p test_realization_browser.py -v
+      - name: Run historical RC1 unit regression
+        working-directory: lab/core-rc1
+        run: '"$RUNNER_TEMP/morphe-venv/bin/python" -B scripts/test_core.py'
+      - name: Run browser-enabled portable suite
+        working-directory: lab/chatgpt/v0.3.0-atlas-integration/morphe
+        env:
+          MORPHE_BROWSER_TEST: '1'
+        run: '"$RUNNER_TEMP/morphe-venv/bin/python" -B -m unittest discover -s tests -v'

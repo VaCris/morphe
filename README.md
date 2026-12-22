@@ -7,14 +7,14 @@
 </p>
 <p align="center">English · <a href="README.es.md">Español</a></p>
 <p align="center">
-  <a href="https://github.com/VaCris/morphe/releases/tag/v0.1.0-beta.1"><img alt="Release: v0.1.0-beta.1" src="https://img.shields.io/badge/release-v0.1.0--beta.1-008b80"></a>
+  <a href="https://github.com/VaCris/morphe/releases"><img alt="Source: v0.1.0-beta.2" src="https://img.shields.io/badge/source-v0.1.0--beta.2-008b80"></a>
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-334155"></a>
   <img alt="Status: experimental beta" src="https://img.shields.io/badge/status-experimental%20beta-64748b">
 </p>
 
 MORPHÉ is an open-source Agent Skill and research project for evidence-driven web design. It helps compatible coding agents understand the product, users, task and existing identity before choosing a visual direction. It combines contextual research, synthesis, critique and reproducible evaluation without imposing a fixed aesthetic or template catalog.
 
-> **Status:** first public experimental beta, [v0.1.0-beta.1](https://github.com/VaCris/morphe/releases/tag/v0.1.0-beta.1), released December 14, 2026. Not production-certified.
+> **Status:** source version **v0.1.0-beta.2**, prepared on December 22, 2026; experimental, not production-certified. See [Releases](https://github.com/VaCris/morphe/releases) for published artifacts and [v0.1.0-beta.1](https://github.com/VaCris/morphe/releases/tag/v0.1.0-beta.1) for the first beta and rollback.
 
 ## Principles
 
@@ -28,11 +28,11 @@ MORPHÉ is an open-source Agent Skill and research project for evidence-driven w
 
 Requirements: Node.js 20+, Python 3 and a compatible Agent Skills runtime. The repository workflow uses pnpm; the installer has no third-party Node dependencies.
 
-Download the tarball and SHA256SUMS from the [official beta](https://github.com/VaCris/morphe/releases/tag/v0.1.0-beta.1). From the download directory, on Linux or another shell with the corresponding utilities:
+When beta.2 is published, download its tarball and SHA256SUMS from [Releases](https://github.com/VaCris/morphe/releases). Until then, use the source-based installation on the reviewed revision or the published beta.1. From the download directory:
 
 ```sh
 sha256sum -c SHA256SUMS
-tar -xzf morphe-alpha-0.1.0-beta.1.tgz
+tar -xzf morphe-alpha-0.1.0-beta.2.tgz
 node package/scripts/morphe-alpha.mjs install --project /path/to/existing/project
 ```
 
@@ -41,7 +41,7 @@ Replace the path with a real directory. The installer creates `.agents/skills/mo
 Source-based installation:
 
 ```sh
-git clone --branch v0.1.0-beta.1 https://github.com/VaCris/morphe.git
+git clone https://github.com/VaCris/morphe.git
 cd morphe
 pnpm run skill:install --project /path/to/existing/project
 ```
@@ -51,6 +51,20 @@ See the [installation guide](experimental/README.md) for discovery, permissions 
 Example after loading the skill:
 
 > Review the existing product and propose a contextual redesign of its primary flow. Preserve the brand and functional contracts; compare meaningful alternatives, justify the chosen composition and distinguish observed evidence from checks not performed.
+
+## ATLAS retrieval in beta.2
+
+The discovery registry now contains **59 source URLs, seven primary-use categories and 35 topics**. Run the installed router or repository router:
+
+```sh
+python3 atlas/source_router.py --sector software --page-type operations-dashboard --intent compare-locations --section dashboard --category ui-components --topic design-system
+```
+
+CORE preparation accepts explicit `--category` and `--topic` flags and exposes `packet --part discovery`; authorized Kilo sessions expose `morphe_retrieve` with part `discovery`. Exact REF/VIS/PAT candidates and gaps remain separate; legacy prepared runs are not mutated. See [ATLAS](atlas/README.md) for the full catalog.
+
+### ChatGPT
+
+The skills-only ChatGPT beta.2 plugin is a separate ZIP, not the local npm tarball. The imported plugin was checked against the original package; all 59 sources, seven categories and 35 topics are usable through the manual Markdown lookup. Three independent synthetic briefs retrieved appropriate references without claiming live evidence. No local CORE, Python/Node runtime, remote services or automatic writes are required by the plugin. See [browser plugin update guide](lab/chatgpt/browser-plugin-update/README.md). Keep beta.1 for rollback.
 
 ## Architecture
 
@@ -84,7 +98,9 @@ Experimental CORE supports authorized static implementation runs, declared scope
 
 ## Validation and limitations
 
-Reported release-time results, December 14, 2026:
+Beta.2 retrieval CI: [run 51176639684](https://github.com/VaCris/morphe/actions/runs/51176639684), 524 distinct cases passed (338 root Python, 70 Node, 116 portable ATLAS, including all opt-in browser checks). Release-readiness checks rerun on the integration branch and main, including historical RC1 unit tests. See [CI](https://github.com/VaCris/morphe/actions) for the exact revision. These checks and the three ChatGPT cases are not evidence of universal design quality.
+
+Historical beta.1 release-time results, December 14, 2026:
 
 | Suite | Passed / Superadas |
 | --- | ---: |

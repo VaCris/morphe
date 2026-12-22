@@ -19,7 +19,7 @@ Additional counterexample: [B11 — appropriate operational chart](../lab/B11/PR
 
 Experimental v3 transfer plan: [TRANSFER-v3.md](../lab/TRANSFER-v3.md). No v3 behavioral results yet.
 
-**Beta context (2026-12-14):** the public beta passed 534 combined automated release checks. These do not supersede historical matched-behavior experiments or establish successful promotion under the criteria below.
+**Beta context (2026-12-14):** the public beta passed 534 combined automated release checks. These do not supersede historical matched-behavior experiments or establish successful promotion under the criteria below. **Beta.2 retrieval evidence (2026-12-22):** 524 distinct cases passed in [CI run 51176639684](https://github.com/VaCris/morphe/actions/runs/51176639684). The installed ChatGPT adaptation matched all 17 ZIP files and 10 accessible skill resources; three independent synthetic briefs retrieved relevant leads across all seven categories and correctly kept exact-evidence gaps explicit. These are bounded checks, not comparative human visual acceptance or proof of external provider availability.
 
 ## Per-run record
 

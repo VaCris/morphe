@@ -1,6 +1,6 @@
 # Working on MORPHÉ / Trabajar en MORPHÉ
 
-Current public distribution: v0.1.0-beta.1 (experimental, not production-certified). See [README.md](README.md) and [README.es.md](README.es.md). Preserve the existing agent contracts and release tags.
+Current source candidate: v0.1.0-beta.2 (experimental, not production-certified). The Releases page identifies the latest published distribution. See [README.md](README.md) and [README.es.md](README.es.md). Preserve the existing agent contracts and release tags.
 
 Read docs/DESIGN.md, docs/BASELINE.md, docs/ROADMAP.md and GOVERNANCE.md before changing the project.
 
@@ -15,7 +15,7 @@ Read docs/DESIGN.md, docs/BASELINE.md, docs/ROADMAP.md and GOVERNANCE.md before 
 
 ## Español
 
-La distribución pública actual es v0.1.0-beta.1 (beta experimental, no certificada para producción). Conserva los contratos de agentes y las etiquetas. Lee docs/DESIGN.md, docs/BASELINE.md, docs/ROADMAP.md y GOVERNANCE.md antes de modificar el proyecto.
+El candidato actual del código fuente es v0.1.0-beta.2 (beta experimental, no certificada para producción). La página Releases identifica la última distribución publicada. Conserva los contratos de agentes y las etiquetas. Lee docs/DESIGN.md, docs/BASELINE.md, docs/ROADMAP.md y GOVERNANCE.md antes de modificar el proyecto.
 
 - Mantén la skill independiente de frameworks; inspecciona los productos existentes antes de proponer cambios.
 - No crees una SKILL.md de producción antes de medir el comportamiento de referencia. Conserva las salidas originales del control y compara tratamientos en condiciones equivalentes.
