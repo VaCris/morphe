@@ -22,7 +22,7 @@ class AlphaInstallTests(unittest.TestCase):
             skill = project / ".agents/skills/morphe-alpha"
             self.assertTrue((skill / "SKILL.md").is_file())
             for source in ("context.py", "query.py", "references.jsonl", "visual-observations.jsonl",
-                           "ART-DIRECTION.md", "SOURCES.md", "VISUAL-TAXONOMY.md"):
+                           "ART-DIRECTION.md", "SOURCES.md", "sources.jsonl", "source_router.py", "VISUAL-TAXONOMY.md"):
                 self.assertEqual((skill / "atlas" / source).read_bytes(),
                                  (ROOT / "atlas" / source).read_bytes())
             self.assertEqual((skill / "SKILL.md").read_bytes(),
@@ -35,6 +35,16 @@ class AlphaInstallTests(unittest.TestCase):
             data = json.loads(result.stdout)
             self.assertEqual([s["reference_id"] for s in data["sources"]], ["REF-001", "REF-002"])
             self.assertEqual(sum(len(s["visual_observations"]) for s in data["sources"]), 4)
+            result = subprocess.run([sys.executable, str(skill / "atlas/source_router.py"),
+                                     "--sector", "software", "--page-type", "operations-dashboard",
+                                     "--intent", "review-records", "--section", "dashboard",
+                                     "--topic", "design-system", "--category", "ui-components"],
+                                    cwd=project, capture_output=True, text=True, timeout=5)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            data = json.loads(result.stdout)
+            self.assertEqual(data["source_count"], 59)
+            self.assertEqual(data["topics"]["design-system"]["sources"][0]["id"], "SRC-041")
+            self.assertEqual(len(data["categories"]["ui-components"]["sources"]), 10)
             self.assertFalse((skill / ".git").exists())
 
     def test_existing_install_is_preserved(self):

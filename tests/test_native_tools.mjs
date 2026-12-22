@@ -253,3 +253,9 @@ test('S02 synthesis does not coerce a candidate map or metadata into a native su
     assert.match(result.error,/pattern_decisions.*array/);
   }
 });
+
+test('native retrieve exposes prepared discovery without section or guide override', () => {
+  const invoke=(command,args)=>{assert.equal(command,'packet');assert.deepEqual(args,['--part','discovery']);return {ok:true,data:{data:{source_count:59}}};};
+  assert.equal(dispatch(invoke,'retrieve',{part:'discovery'}).ok,true);
+  assert.equal(dispatch(invoke,'retrieve',{part:'discovery',section:'hero'}).ok,false);
+});

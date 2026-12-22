@@ -128,6 +128,10 @@ def prepare(args, directory):
     require(all(value is not None for value in guard.values()), 'Protected path does not exist')
     query = ('--sector', args.sector, '--page-type', args.page_type, '--intent', args.intent)
     context, _ = invoke(ATLAS / 'context.py', *query)
+    discovery, _ = invoke(ATLAS / 'source_router.py', *query,
+                          *(arg for section in dict.fromkeys(args.section) for arg in ('--section', section)),
+                          *(arg for topic in getattr(args, 'topic', ()) for arg in ('--topic', topic)),
+                          *(arg for category in getattr(args, 'category', ()) for arg in ('--category', category)))
     patterns = {section: invoke(ATLAS / 'patterns.py', *query, '--section', section)[0]
                 for section in dict.fromkeys(args.section)}
     guides = {name: (SKILL / 'references' / name).read_text(encoding='utf-8') for name in GUIDES}
@@ -136,7 +140,7 @@ def prepare(args, directory):
              'entry': args.entry, 'files': names, 'protect': protected, 'brief': args.brief,
              'required_text': list(dict.fromkeys(args.require_text)), 'required_links': list(dict.fromkeys(args.require_linked)),
              'baseline': before, 'protected_baseline': guard, 'candidates': candidates,
-             'packet': {'context': context, 'patterns': patterns, 'guides': guides},
+             'packet': {'context': context, 'patterns': patterns, 'guides': guides, 'discovery': discovery},
              'history': [], 'synthesis_required': args.synthesis, 'synthesis': None, 'plan': None, 'checked': None, 'qa': None, 'review': None, 'blockers': []}
     if args.contract_floor is not None:
         require(args.bind and args.synthesis and args.mode == 'implementation',
@@ -308,6 +312,8 @@ def main():
     for name in ('sector', 'page-type', 'intent', 'brief'):
         start.add_argument('--' + name, required=True)
     start.add_argument('--section', action='append', choices=SECTIONS, required=True)
+    start.add_argument('--topic', action='append', default=[], help='Explicit ATLAS discovery topic; validated by source_router')
+    start.add_argument('--category', action='append', default=[], help='Explicit ATLAS discovery category; validated by source_router')
     start.add_argument('--entry', default='index.html')
     start.add_argument('--require', action='append', default=[])
     start.add_argument('--protect', action='append', default=[])
@@ -316,7 +322,7 @@ def main():
     for name in ('plan', 'synthesize', 'check', 'review', 'finish', 'status'):
         commands.add_parser(name)
     packet = commands.add_parser('packet')
-    packet.add_argument('--part', required=True, choices=('context', 'patterns', 'guides', 'synthesis-template', 'blueprint', 'contract-review'))
+    packet.add_argument('--part', required=True, choices=('context', 'patterns', 'guides', 'discovery', 'synthesis-template', 'blueprint', 'contract-review'))
     packet.add_argument('--section', choices=SECTIONS)
     packet.add_argument('--guide', choices=GUIDES)
     approval = commands.add_parser('contract-approve', help='Maintainer-only SC01 approval')
@@ -403,7 +409,10 @@ def main():
                         require(state['synthesis'] is not None, 'No registered synthesis blueprint')
                         data = state['synthesis']
                     else:
-                        data = state['packet'][args.part]
+                        if args.part == 'discovery' and 'discovery' not in state['packet']:
+                            data = {'status': 'not_prepared', 'sources': [], 'limits': ['Legacy run; discovery was not prepared. Do not modify or reset the run.']}
+                        else:
+                            data = state['packet'][args.part]
                     if args.section is not None:
                         require(args.section in data, 'Section not retrieved in authorized run')
                         data = data[args.section]

@@ -4,6 +4,7 @@ Status: public text and visual observations with offline exact-match retrieval. 
 
 - [SOURCES.md](SOURCES.md): discovery catalog (59 resource URLs).
 - [sources/](sources/README.md): repository-only categorized navigation for all 59 entries.
+- sources.jsonl and source_router.py: installed, read-only discovery catalog and deterministic routing by topic, page intent, section and primary category.
 - [ART-DIRECTION.md](ART-DIRECTION.md): candidate contextual art-direction guide.
 - references.jsonl: twelve public text observations across eight sector tags (including documentation of represented interfaces).
 - visual-observations.jsonl: eleven visual observations: six supplied captures and five indexed screenshot previews from other contexts.
@@ -11,6 +12,13 @@ Status: public text and visual observations with offline exact-match retrieval. 
 - query.py: local read-only filtering with Python standard library.
 - context.py: read-only evidence bundle grouped by source for a particular design task.
 - patterns.py and patterns.jsonl: section-specific candidate compositions, linked to observed visual evidence.
+
+## Discovery routing
+```bash
+python3 atlas/source_router.py --sector software --page-type operations-dashboard --intent review-records --section dashboard --category ui-components --topic design-system
+python3 atlas/source_router.py --sector creative-services --page-type portfolio-homepage --intent browse-projects --section hero --topic alternative-web --topic minimalism
+```
+59 public resource URLs, seven primary categories and 35 discovery topics. Earlier topic ranks remain stable; new focused topics provide specialized routes. Category groups are ID-ordered, not quality rankings. All results are discovery leads; they do not resolve exact-context evidence gaps. Run with `--help` for available categories/topics. The installer includes its Python router and JSONL; CORE's prepared packet exposes discovery separately from candidate patterns. The existing historical lab observations are preserved.
 
 ## Text query (unchanged)
 

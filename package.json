@@ -46,6 +46,8 @@
     "atlas/visual-observations.jsonl",
     "atlas/ART-DIRECTION.md",
     "atlas/SOURCES.md",
+    "atlas/sources.jsonl",
+    "atlas/source_router.py",
     "atlas/VISUAL-TAXONOMY.md",
     "experimental/morphe-alpha/references/RC1-COMPOSITION.md",
     "experimental/morphe-alpha/references/RC1-INTERACTION.md",

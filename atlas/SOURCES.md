@@ -73,7 +73,7 @@ For page-type selection, hero composition, editorial relevance and the proposed 
 
 ## Repository category views
 
-The repository-only `atlas/sources/` folder groups the catalog by primary research use. Its Markdown indexes are navigation views keyed by the stable IDs in this registry, not additional records; they do not change runtime retrieval or the frozen laboratory catalog.
+The repository-only `atlas/sources/` folder groups the catalog by primary research use. Its Markdown indexes are navigation views keyed by the stable IDs in this registry, not additional records; the structured `sources.jsonl` mirrors the catalog with primary-category and topic metadata; source-level discovery remains separate from the historical observed evidence.
 
 ## Proposed retrieval policy
 

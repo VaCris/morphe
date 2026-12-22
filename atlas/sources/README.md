@@ -12,4 +12,4 @@ The canonical registry is [SOURCES.md](../SOURCES.md). These category views assi
 | [Typography and identity](typography/README.md) | 2 |
 | [Product presentation assets](product-assets/README.md) | 1 |
 
-Total: 59 unique resource URLs. Supply has three separate routes from one provider. No runtime integration is implied.
+Total: 59 unique resource URLs. Supply has three separate routes from one provider. The separate sources.jsonl catalog and source_router.py expose these categories to the skill.
