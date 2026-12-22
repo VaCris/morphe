@@ -42,6 +42,8 @@ jobs:
           version=$(node -p 'require("./package.json").version')
           tar -xzf "$temp/morphe-alpha-$version.tgz" -C "$temp"
           test "$(node -p "require('$temp/package/package.json').version")" = "$version"
+          cmp NOTICE "$temp/package/NOTICE"
+          cmp LICENSE "$temp/package/LICENSE"
           mkdir "$temp/project"
           node "$temp/package/scripts/morphe-alpha.mjs" install --project "$temp/project"
           skill="$temp/project/.agents/skills/morphe-alpha"

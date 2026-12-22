@@ -20,6 +20,7 @@
     "test:kilo-native": "node --test tests/test_native_tools.mjs tests/test_native_integration.mjs tests/test_execution.mjs tests/test_session.mjs tests/test_headless.mjs"
   },
   "files": [
+    "NOTICE",
     "scripts/morphe-alpha.mjs",
     "experimental/morphe-alpha/SKILL.md",
     "core/workflow.py",
