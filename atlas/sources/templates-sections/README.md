@@ -14,5 +14,6 @@
 | SRC-037 | [Header Design](https://header.design/) | Explore alternative animated hero treatments and source-based prototyping |
 | SRC-044 | [Oversight Supply](https://supply.madebyoversight.com/) | Discover whole-site structure and interactive template concepts |
 | SRC-045 | [Oversight Supply — Sections](https://supply.madebyoversight.com/sections) | Compare hero, portfolio, pricing and scroll-story sections |
+| SRC-053 | [8B Templates](https://8b.com/templates/) | Compare sector-specific whole-site structures and implementation approaches |
 
 Entry status and evidence limitations are recorded in the canonical registry; this view is not an independent evidence record.

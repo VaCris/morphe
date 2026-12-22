@@ -18,5 +18,9 @@
 | SRC-032 | [Vibrant Design](https://vibrant.design/) | Explore website sections, visual directions and moodboards |
 | SRC-033 | [PANO](https://pano.vasa.works/) | Find tagged references by style, sector or component and assemble Figma moodboards |
 | SRC-034 | [Clipo](https://clipo.one/) | Collect, compare and annotate reference material on a canvas |
+| SRC-054 | [Hoverstat.es](https://www.hoverstat.es/) | Explore expressive editorial layouts, unusual navigation and interaction mechanisms |
+| SRC-055 | [Minimal Gallery](https://minimal.gallery/) | Compare restrained compositions, editorial hierarchy, typography and sector peers |
+| SRC-056 | [Dark Mode Design](https://www.darkmodedesign.com/) | Explore dark-theme art direction and contrast strategies without assuming accessibility |
+| SRC-057 | [Httpster](https://httpster.net/) | Compare distinct art direction, layout, typography, navigation and sector/style filters |
 
 Entry status and evidence limitations are recorded in the canonical registry; this view is not an independent evidence record.

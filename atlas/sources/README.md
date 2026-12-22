@@ -4,12 +4,12 @@ The canonical registry is [SOURCES.md](../SOURCES.md). These category views assi
 
 | Folder | Entries |
 | --- | ---: |
-| [Design inspiration and moodboards](inspiration-moodboards/README.md) | 14 |
-| [Templates, pages and section references](templates-sections/README.md) | 10 |
+| [Design inspiration and moodboards](inspiration-moodboards/README.md) | 18 |
+| [Templates, pages and section references](templates-sections/README.md) | 11 |
 | [UX flows and product research](ux-product/README.md) | 2 |
 | [Motion, interactions and creative coding](motion/README.md) | 13 |
 | [UI kits, components and design systems](ui-components/README.md) | 10 |
 | [Typography and identity](typography/README.md) | 2 |
 | [Product presentation assets](product-assets/README.md) | 1 |
 
-Total: 52 unique resource URLs. Supply has three separate routes from one provider. No runtime integration is implied.
+Total: 57 unique resource URLs. Supply has three separate routes from one provider. No runtime integration is implied.
