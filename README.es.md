@@ -18,7 +18,7 @@
 
 MORPHÉ es una Agent Skill y un proyecto de investigación de código abierto para el diseño web basado en evidencia. Ayuda a agentes de programación compatibles a comprender el producto, sus usuarios, la tarea y su identidad antes de elegir una dirección visual. Combina investigación contextual, síntesis, crítica y evaluación reproducible, sin imponer una estética fija ni un catálogo de plantillas.
 
-> **Estado:** versión de código fuente **v0.1.0-beta.2**, preparada el 22 de diciembre de 2026; experimental, no certificada para producción. Consulta [Releases](https://github.com/VaCris/morphe/releases) para los artefactos publicados y [v0.1.0-beta.1](https://github.com/VaCris/morphe/releases/tag/v0.1.0-beta.1) para la primera beta y reversión.
+> **Estado:** pre-release publicada **[v0.1.0-beta.2](https://github.com/VaCris/morphe/releases/tag/v0.1.0-beta.2)**, 22 de diciembre de 2026; experimental, no certificada para producción. Consulta [Releases](https://github.com/VaCris/morphe/releases) para los artefactos publicados y [v0.1.0-beta.1](https://github.com/VaCris/morphe/releases/tag/v0.1.0-beta.1) para la primera beta y reversión.
 
 ## Principios
 
@@ -32,7 +32,7 @@ MORPHÉ es una Agent Skill y un proyecto de investigación de código abierto pa
 
 Requisitos: Node.js 20+, Python 3 y un runtime compatible con Agent Skills. El flujo del repositorio utiliza pnpm; el instalador no tiene dependencias Node de terceros.
 
-Cuando beta.2 esté publicada, descarga su tarball y SHA256SUMS desde [Releases](https://github.com/VaCris/morphe/releases). Hasta entonces usa la instalación desde código de la revisión revisada o la beta.1 publicada. Desde el directorio de descarga:
+Descarga el tarball de beta.2 y SHA256SUMS desde la [pre-release publicada](https://github.com/VaCris/morphe/releases/tag/v0.1.0-beta.2). Verifica el hash antes de instalar; beta.1 sigue disponible para reversión. Desde el directorio de descarga:
 
 ```sh
 sha256sum -c SHA256SUMS
@@ -102,7 +102,7 @@ El flujo CORE experimental admite implementaciones estáticas autorizadas, alcan
 
 ## Validación y limitaciones
 
-CI de recuperación beta.2: [ejecución 51176639684](https://github.com/VaCris/morphe/actions/runs/51176639684), 524 casos distintos superados (338 Python, 70 Node, 116 ATLAS portable, incluidas pruebas opt-in de navegador). Las comprobaciones de preparación se repiten en la rama de integración y main, incluyendo las pruebas unitarias históricas RC1. Consulta [CI](https://github.com/VaCris/morphe/actions) para la revisión exacta. Estos controles y los tres casos de ChatGPT no prueban calidad visual universal.
+CI de recuperación beta.2: [ejecución 51176639684](https://github.com/VaCris/morphe/actions/runs/51176639684), 524 casos distintos superados (338 Python, 70 Node, 116 ATLAS portable, incluidas pruebas opt-in de navegador). La revisión publicada superó **547 casos distintos** ([CI 51181543416](https://github.com/VaCris/morphe/actions/runs/51181543416)): 339 Python, 70 Node, 116 ATLAS portable y 22 históricos RC1, con todas las omisiones opt-in resueltas en navegador. Consulta [estabilización F0](docs/F0-STABILIZATION.md) para la barrera de regresión de desarrollo. Consulta [CI](https://github.com/VaCris/morphe/actions) para la revisión exacta. Estos controles y los tres casos de ChatGPT no prueban calidad visual universal.
 
 Resultados históricos beta.1, 14 de diciembre de 2026:
 

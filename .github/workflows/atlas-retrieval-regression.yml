@@ -3,8 +3,13 @@ name: ATLAS retrieval regression and package checks
 on:
   push:
     branches:
-      - docs/atlas-source-catalog-20261222
       - main
+      - develop
+  pull_request:
+    branches:
+      - main
+      - develop
+    types: [opened, synchronize, reopened, ready_for_review]
 
 permissions:
   contents: read
@@ -29,9 +34,17 @@ jobs:
           node --version
           node -e 'if (Number(process.versions.node.split(".")[0]) < 20) process.exit(1)'
       - name: Run complete root Python suite
-        run: python3 -B -m unittest discover -s tests -v
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          python3 -B -m unittest discover -s tests -v 2>&1 | tee "$RUNNER_TEMP/root-python.log"
+          python3 scripts/verify_regression_baseline.py root_python "$RUNNER_TEMP/root-python.log"
       - name: Run complete root Node suite
-        run: node --test tests/*.mjs
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          node --test tests/*.mjs 2>&1 | tee "$RUNNER_TEMP/root-node.log"
+          python3 scripts/verify_regression_baseline.py root_node "$RUNNER_TEMP/root-node.log"
       - name: Pack and install from the actual distribution
         shell: bash
         run: |
@@ -76,7 +89,11 @@ jobs:
           echo '4d2a2a08483569250368908802ed4c3dc25216f9cd16c0757801cfd325b87f2a  MORPHE-ATLAS-HISTORY.py' | sha256sum -c -
       - name: Run all portable tests
         working-directory: lab/chatgpt/v0.3.0-atlas-integration/morphe
-        run: python3 -B -m unittest discover -s tests -v
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          python3 -B -m unittest discover -s tests -v 2>&1 | tee "$RUNNER_TEMP/portable.log"
+          python3 "$GITHUB_WORKSPACE/scripts/verify_regression_baseline.py" portable "$RUNNER_TEMP/portable.log"
 
   browser:
     name: Real-browser and chromatic regression
@@ -99,14 +116,46 @@ jobs:
       - name: Run opt-in CORE realization browser tests
         env:
           MORPHE_REALIZATION_DOM_TESTS: '1'
+        shell: bash
         run: |
-          "$RUNNER_TEMP/morphe-venv/bin/python" -B -m unittest discover -s tests -p test_contract_realization.py -v
-          "$RUNNER_TEMP/morphe-venv/bin/python" -B -m unittest discover -s tests -p test_realization_browser.py -v
+          set -Eeuo pipefail
+          "$RUNNER_TEMP/morphe-venv/bin/python" -B -m unittest discover -s tests -p test_contract_realization.py -v 2>&1 | tee "$RUNNER_TEMP/core-contract.log"
+          python3 scripts/verify_regression_baseline.py core_contract_browser "$RUNNER_TEMP/core-contract.log"
+          "$RUNNER_TEMP/morphe-venv/bin/python" -B -m unittest discover -s tests -p test_realization_browser.py -v 2>&1 | tee "$RUNNER_TEMP/core-realization.log"
+          python3 scripts/verify_regression_baseline.py core_realization_browser "$RUNNER_TEMP/core-realization.log"
       - name: Run historical RC1 unit regression
         working-directory: lab/core-rc1
-        run: '"$RUNNER_TEMP/morphe-venv/bin/python" -B scripts/test_core.py'
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          "$RUNNER_TEMP/morphe-venv/bin/python" -B scripts/test_core.py 2>&1 | tee "$RUNNER_TEMP/rc1.log"
+          python3 "$GITHUB_WORKSPACE/scripts/verify_regression_baseline.py" rc1 "$RUNNER_TEMP/rc1.log"
       - name: Run browser-enabled portable suite
         working-directory: lab/chatgpt/v0.3.0-atlas-integration/morphe
         env:
           MORPHE_BROWSER_TEST: '1'
-        run: '"$RUNNER_TEMP/morphe-venv/bin/python" -B -m unittest discover -s tests -v'
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          "$RUNNER_TEMP/morphe-venv/bin/python" -B -m unittest discover -s tests -v 2>&1 | tee "$RUNNER_TEMP/portable-browser.log"
+          python3 "$GITHUB_WORKSPACE/scripts/verify_regression_baseline.py" portable_browser "$RUNNER_TEMP/portable-browser.log"
+
+
+  regression-gate:
+    name: MORPHÉ regression gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    needs: [core, portable, browser]
+    if: ${{ always() }}
+    steps:
+      - name: Require every suite to succeed
+        shell: bash
+        env:
+          CORE: ${{ needs.core.result }}
+          PORTABLE: ${{ needs.portable.result }}
+          BROWSER: ${{ needs.browser.result }}
+        run: |
+          set -Eeuo pipefail
+          test "$CORE" = success
+          test "$PORTABLE" = success
+          test "$BROWSER" = success
