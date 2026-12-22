@@ -1,6 +1,12 @@
 # Changelog / Historial de cambios
 
-## 0.1.0-beta.2 — prepared 2026-12-22 / preparada 2026-12-22
+## Unreleased — beta.3 preparation / preparación beta.3
+
+- F0: synchronize the integration branch, consolidate legacy workflows and exercise the same full regression suites on PRs and integration pushes. Add a stable aggregate gate and versioned beta.2 coverage floor, with explicit opt-in browser coverage.
+- F0: sincronizar la rama de integración, consolidar workflows anteriores y ejecutar las mismas suites completas en PR y pushes de integración. Añadir una barrera agregada estable y una línea base de cobertura versionada, con navegador opt-in explícito.
+- No runtime, source catalog, package version or released artifact changes / Sin cambios en runtime, catálogo, versión del paquete ni artefactos publicados.
+
+## 0.1.0-beta.2 — published 2026-12-22 / publicada 2026-12-22
 
 ### Added / Añadido
 
@@ -16,9 +22,9 @@
 
 ### Validation / Validación
 
-- [Retrieval CI 51176639684](https://github.com/VaCris/morphe/actions/runs/51176639684): 524 distinct cases passed. Release revision CI is tracked in [Actions](https://github.com/VaCris/morphe/actions).
+- [Retrieval CI 51176639684](https://github.com/VaCris/morphe/actions/runs/51176639684): 524 distinct cases passed. The published revision passed 547 distinct cases in [CI run 51181543416](https://github.com/VaCris/morphe/actions/runs/51181543416); all opt-in browser skips were resolved.
 - ChatGPT package: 17/17 archive files matched; all 10 skill resources accessible; 59/59 sources, 7/7 categories, 35/35 topics, exact historical 14 REF, 17 VIS, 14 PAT preserved. Three independent brief-level tests passed.
-- Experimental only; no certification, live provider behavior, universal originality, performance or human aesthetic approval inferred. Drafting the release does not publish it.
+- Experimental only; no certification, live provider behavior, universal originality, performance or human aesthetic approval inferred. Published as an experimental pre-release; no npm publication.
 
 ### Documentation / Documentación
 

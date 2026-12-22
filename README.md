@@ -14,7 +14,7 @@
 
 MORPHÉ is an open-source Agent Skill and research project for evidence-driven web design. It helps compatible coding agents understand the product, users, task and existing identity before choosing a visual direction. It combines contextual research, synthesis, critique and reproducible evaluation without imposing a fixed aesthetic or template catalog.
 
-> **Status:** source version **v0.1.0-beta.2**, prepared on December 22, 2026; experimental, not production-certified. See [Releases](https://github.com/VaCris/morphe/releases) for published artifacts and [v0.1.0-beta.1](https://github.com/VaCris/morphe/releases/tag/v0.1.0-beta.1) for the first beta and rollback.
+> **Status:** published pre-release **[v0.1.0-beta.2](https://github.com/VaCris/morphe/releases/tag/v0.1.0-beta.2)**, December 22, 2026; experimental, not production-certified. See [Releases](https://github.com/VaCris/morphe/releases) for published artifacts and [v0.1.0-beta.1](https://github.com/VaCris/morphe/releases/tag/v0.1.0-beta.1) for the first beta and rollback.
 
 ## Principles
 
@@ -28,7 +28,7 @@ MORPHÉ is an open-source Agent Skill and research project for evidence-driven w
 
 Requirements: Node.js 20+, Python 3 and a compatible Agent Skills runtime. The repository workflow uses pnpm; the installer has no third-party Node dependencies.
 
-When beta.2 is published, download its tarball and SHA256SUMS from [Releases](https://github.com/VaCris/morphe/releases). Until then, use the source-based installation on the reviewed revision or the published beta.1. From the download directory:
+Download the beta.2 tarball and SHA256SUMS from the [published pre-release](https://github.com/VaCris/morphe/releases/tag/v0.1.0-beta.2). Verify the digest before installation; beta.1 remains available for rollback. From the download directory:
 
 ```sh
 sha256sum -c SHA256SUMS
@@ -98,7 +98,7 @@ Experimental CORE supports authorized static implementation runs, declared scope
 
 ## Validation and limitations
 
-Beta.2 retrieval CI: [run 51176639684](https://github.com/VaCris/morphe/actions/runs/51176639684), 524 distinct cases passed (338 root Python, 70 Node, 116 portable ATLAS, including all opt-in browser checks). Release-readiness checks rerun on the integration branch and main, including historical RC1 unit tests. See [CI](https://github.com/VaCris/morphe/actions) for the exact revision. These checks and the three ChatGPT cases are not evidence of universal design quality.
+Beta.2 retrieval CI: [run 51176639684](https://github.com/VaCris/morphe/actions/runs/51176639684), 524 distinct cases passed (338 root Python, 70 Node, 116 portable ATLAS, including all opt-in browser checks). The published revision passed **547 distinct cases** ([CI run 51181543416](https://github.com/VaCris/morphe/actions/runs/51181543416)): 339 root Python, 70 Node, 116 portable ATLAS and 22 historical RC1, with all opt-in browser skips resolved. The development regression gate is documented in [F0 stabilization](docs/F0-STABILIZATION.md). See [CI](https://github.com/VaCris/morphe/actions) for the exact revision. These checks and the three ChatGPT cases are not evidence of universal design quality.
 
 Historical beta.1 release-time results, December 14, 2026:
 

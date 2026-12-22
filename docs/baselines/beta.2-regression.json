@@ -1,0 +1,72 @@
+{
+  "release": "v0.1.0-beta.2",
+  "commit": "3f122d6641af050c6da1ae27fc8a4a40c58b5787",
+  "run_url": "https://github.com/VaCris/morphe/actions/runs/51181543416",
+  "distinct_tests": 547,
+  "suites": {
+    "root_python": {
+      "format": "unittest",
+      "minimum": 339,
+      "skips": [
+        "test_flex_realizes_same_contract (test_contract_realization.ContractRealizationTests.test_flex_realizes_same_contract)",
+        "test_grid_realizes_approved_contract (test_contract_realization.ContractRealizationTests.test_grid_realizes_approved_contract)",
+        "test_hidden_required_cta_fails (test_contract_realization.ContractRealizationTests.test_hidden_required_cta_fails)",
+        "test_missing_wrapper_despite_grid_token_fails (test_contract_realization.ContractRealizationTests.test_missing_wrapper_despite_grid_token_fails)",
+        "test_ambiguous_primary_refused (test_realization_browser.DOMTests.test_ambiguous_primary_refused)",
+        "test_hidden_role_is_not_visible (test_realization_browser.DOMTests.test_hidden_role_is_not_visible)",
+        "test_occluded_heading_is_not_a_hit (test_realization_browser.DOMTests.test_occluded_heading_is_not_a_hit)",
+        "test_real_roles_and_native_activation (test_realization_browser.DOMTests.test_real_roles_and_native_activation)",
+        "test_unrelated_wrapper_is_not_parentage (test_realization_browser.DOMTests.test_unrelated_wrapper_is_not_parentage)",
+        "test_wrong_target_never_activated (test_realization_browser.DOMTests.test_wrong_target_never_activated)"
+      ]
+    },
+    "root_node": {
+      "format": "node",
+      "minimum": 70
+    },
+    "portable": {
+      "format": "unittest",
+      "minimum": 116,
+      "skips": [
+        "test_real_browser_color_geometry_rhythm (test_creative_pipeline.Render.test_real_browser_color_geometry_rhythm)"
+      ]
+    },
+    "core_contract_browser": {
+      "format": "unittest",
+      "minimum": 12,
+      "skips": [],
+      "required_passes": [
+        "test_flex_realizes_same_contract (test_contract_realization.ContractRealizationTests.test_flex_realizes_same_contract)",
+        "test_grid_realizes_approved_contract (test_contract_realization.ContractRealizationTests.test_grid_realizes_approved_contract)",
+        "test_hidden_required_cta_fails (test_contract_realization.ContractRealizationTests.test_hidden_required_cta_fails)",
+        "test_missing_wrapper_despite_grid_token_fails (test_contract_realization.ContractRealizationTests.test_missing_wrapper_despite_grid_token_fails)"
+      ]
+    },
+    "core_realization_browser": {
+      "format": "unittest",
+      "minimum": 10,
+      "skips": [],
+      "required_passes": [
+        "test_ambiguous_primary_refused (test_realization_browser.DOMTests.test_ambiguous_primary_refused)",
+        "test_hidden_role_is_not_visible (test_realization_browser.DOMTests.test_hidden_role_is_not_visible)",
+        "test_occluded_heading_is_not_a_hit (test_realization_browser.DOMTests.test_occluded_heading_is_not_a_hit)",
+        "test_real_roles_and_native_activation (test_realization_browser.DOMTests.test_real_roles_and_native_activation)",
+        "test_unrelated_wrapper_is_not_parentage (test_realization_browser.DOMTests.test_unrelated_wrapper_is_not_parentage)",
+        "test_wrong_target_never_activated (test_realization_browser.DOMTests.test_wrong_target_never_activated)"
+      ]
+    },
+    "rc1": {
+      "format": "unittest",
+      "minimum": 22,
+      "skips": []
+    },
+    "portable_browser": {
+      "format": "unittest",
+      "minimum": 116,
+      "skips": [],
+      "required_passes": [
+        "test_real_browser_color_geometry_rhythm (test_creative_pipeline.Render.test_real_browser_color_geometry_rhythm)"
+      ]
+    }
+  }
+}

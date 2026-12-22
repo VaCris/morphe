@@ -2,7 +2,7 @@
 
 Status: proposed, no future release dates committed.
 
-The first public experimental beta (v0.1.0-beta.1) was published on 2026-12-14, with verified package installation and reported local release checks. This does not establish that every milestone below met its research or promotion criterion. Priorities remain independent design evaluation, bounded runtime compatibility, privacy and reproducible transfer. The beta.2 source candidate expands discovery routing to 59 resources, seven categories and 35 topics and includes a skills-only ChatGPT adaptation verified with three synthetic briefs. This is bounded integration evidence, not automatic promotion of laboratory rules.
+The first public experimental beta (v0.1.0-beta.1) was published on 2026-12-14, with verified package installation and reported local release checks. This does not establish that every milestone below met its research or promotion criterion. Priorities remain independent design evaluation, bounded runtime compatibility, privacy and reproducible transfer. The published beta.2 pre-release expands discovery routing to 59 resources, seven categories and 35 topics and includes a skills-only ChatGPT adaptation verified with three synthetic briefs. This is bounded integration evidence, not automatic promotion of laboratory rules.
 
 | Milestone | Deliverable | Exit criterion |
 | --- | --- | --- |
@@ -13,5 +13,19 @@ The first public experimental beta (v0.1.0-beta.1) was published on 2026-12-14, 
 | M4 LAB | Control/variant experiments and visual QA | Reproducible protocol and at least one real experiment with limitations |
 | M5 EVOLUTION | Versioned proposals, regression gates, rollback | No unreviewed core change; reproducible promotion decisions |
 | M6 Distribution | Portable skill packaging and installation | Verified clean installation on supported runtimes |
+
+## Beta.3 development sequence
+
+Keep main and the beta.2 tag and assets unchanged during development. Each phase requires a reviewed PR, comparable evidence and a green regression gate; no new release is implied.
+
+| Phase | Focus | Exit criterion |
+| --- | --- | --- |
+| F0 | Stabilization: sync develop, reusable CI, remove obsolete workflow definitions, document baseline, verify and integrate | Full suites and physical installation succeed; stable gate checks coverage and opt-in skips; protected release unchanged |
+| F1 | ATLAS retrieval relevance and deduplication | Measure unique leads, routing relevance and exact evidence preservation with fixtures; no silent loss of sources |
+| F2 | Context-aware reference and synthesis quality | Comparable sector-specific control/treatment experiments; no fabricated or overgeneralized evidence |
+| F3 | Cross-runtime and ChatGPT skill parity | Independent prompts, resource integrity, rollback, limitations documented |
+| F4 | Release candidate verification | Reviewed regression results, reproducible packages, explicit maintainer release decision |
+
+See [F0 stabilization](F0-STABILIZATION.md). These are development priorities, not a claim of completed behavioral promotion.
 
 Start with Markdown, JSONL and Git; use Python standard library for local tooling, and browser tooling only when needed. Consider SQLite or MCP only after demonstrated constraints. Do not build speculative infrastructure before validating behavior.
