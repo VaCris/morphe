@@ -91,6 +91,12 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/morphe-venv"
           "$RUNNER_TEMP/morphe-venv/bin/pip" install playwright==1.56.0 Pillow==11.3.0
           "$RUNNER_TEMP/morphe-venv/bin/python" -m playwright install --with-deps chromium
+      - name: Run opt-in CORE realization browser tests
+        env:
+          MORPHE_REALIZATION_DOM_TESTS: '1'
+        run: |
+          "$RUNNER_TEMP/morphe-venv/bin/python" -B -m unittest discover -s tests -p test_contract_realization.py -v
+          "$RUNNER_TEMP/morphe-venv/bin/python" -B -m unittest discover -s tests -p test_realization_browser.py -v
       - name: Run browser-enabled portable suite
         working-directory: lab/chatgpt/v0.3.0-atlas-integration/morphe
         env:
