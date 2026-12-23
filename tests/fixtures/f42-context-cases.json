@@ -1,0 +1,14 @@
+[
+ ["consultancy","technology-consulting","marketing-homepage","evaluate-services","business leaders","hero","understand services"],
+ ["monitoring","infrastructure-monitoring","operations-dashboard","monitor-health","on-call operators","metrics","monitor latency"],
+ ["productivity","productivity","onboarding","sign-up","personal planning users","choice","select planning goal"],
+ ["commerce","commerce-operations","operations-table","review-orders","warehouse operators","records","compare order status"],
+ ["library","public-library","events-listing","discover-and-register","public readers","catalog","find events by time and audience"],
+ ["hospitality","hospitality","marketing-homepage","reserve","prospective guests","hero","understand dining and reserve"],
+ ["furniture","furniture","product-listing","compare-products","buyers","catalog","compare materials and dimensions"],
+ ["studio","creative-services","portfolio-index","browse-projects","prospective clients","editorial","review portfolio projects"],
+ ["banking","banking","onboarding","sign-up","account applicants","input","verify profile"],
+ ["health","healthcare","settings","update-preferences","patients","input","update appointment notifications"],
+ ["software","software","marketing-homepage","evaluate-product","product teams","hero","understand software capabilities"],
+ ["unknown","unknown-sector","custom-page","custom-task","general audience","contact","submit specialized inquiry"]
+]

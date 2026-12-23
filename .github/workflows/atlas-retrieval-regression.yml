@@ -118,6 +118,8 @@ jobs:
           ( cd "$temp/f4-candidate"; sha256sum -c SHA256SUMS )
           python3 -B tests/test_f41_context.py "$temp/beta2.zip" "$temp"
           test -s "$temp/f41.zip"
+          python3 -B tests/test_f42_context.py "$temp/beta2.zip" "$temp"
+          test -s "$temp/f42.zip"
 
   portable:
     name: Complete portable ATLAS and history suite
@@ -185,6 +187,18 @@ jobs:
         run: |
           set -Eeuo pipefail
           "$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f41_visual_trial.py --output "$RUNNER_TEMP/f41-visual"
+      - name: Run F4.2 matched geometry and interaction trial
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          "$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f42_visual_trial.py --output "$RUNNER_TEMP/f42-visual"
+      - name: Retain synthetic F4.2 screenshots and measurements
+        uses: actions/upload-artifact@v4
+        with:
+          name: f42-visual-evidence
+          path: ${{ runner.temp }}/f42-visual
+          if-no-files-found: error
+          retention-days: 14
       - name: Run browser-enabled portable suite
         working-directory: lab/chatgpt/v0.3.0-atlas-integration/morphe
         env:

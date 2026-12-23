@@ -1,0 +1,14 @@
+# F4.2 — contextual geometry, backgrounds and hierarchy
+
+Before coding, compare two genuinely different content-led directions with the same required content, functionality and brand. Different border radius, font or palette on an unchanged shell is not a different direction. Keep the losing direction and trade-off in the working trace.
+
+For each important region decide:
+- **Reading path and focal content:** primary task, rhythm, alignment, spacing, responsive reflow.
+- **Grouping:** prefer open flow, typographic hierarchy, whitespace or a divider where sufficient. Use a bounded surface only when it separates interaction, grouping, comparison, overlay, state or meaningful content. Compare an open alternative and why it fails before wrapping content. Nested cards need a concrete reason. Tables and grids used to compare records or data are legitimate; do not dismantle them merely to meet a visual metric.
+- **Geometry:** shape follows brand, semantics, component size, density and input ergonomics. Soft corners often improve a card or interactive surface, but do not impose all-square or universally rounded styling. Choose related tokens for small controls, surfaces and overlays, test actual computed radii, clip only where needed, keep focus rings and popovers visible. Preserve approved design tokens for scoped edits; use sharp geometry when an editorial, structural or other contextual rationale is demonstrated. Do not substitute pill buttons for ordinary fields by default.
+- **Background:** a CSS layout grid is not a decorative background grid. Do not apply repeating line grids, dots, mesh, glow or gradients by default to heroes/cards. Ask whether a pattern conveys information, expresses approved brand or supports a relevant spatial/technical concept. If not, use a plain field, meaningful media or intentional open space. Real chart gridlines are functional and should remain legible.
+- **Cross-region consistency:** align actual relationships rather than forcing identical card dimensions; keep a coherent type system and colors/contrast. Verify form controls, open menus, error, empty, confirmation and selected states. No metanarrative in product UI.
+
+## Actual render gate
+
+At relevant widths (320/390/768/1440), inspect actual screenshots and computed geometry / font families. Identify sharp repeated frames, decorative background grid, nested unnecessary panels, and sameness of reading path. Treat counts as diagnostic, not a universal quality threshold. Compare to a matched control using identical assets/content/function and test keyboard, focus, reduced motion, overflow and state transitions. Explain legitimate shared conventions rather than artificially diversifying. Never infer visual quality from CSS or fixture render counts alone; independent model repeats and human review remain separate, and missing browser means no claim of visual readiness.
