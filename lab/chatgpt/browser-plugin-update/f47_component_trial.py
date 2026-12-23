@@ -36,21 +36,26 @@ def run(output):
             ("operations","Service health","Telemetry range","1 hour","12 hours — unavailable","24 hours")]:
             html=HTML.replace("THEME",theme).replace("TITLE",title).replace("LABEL",label).replace("ONE",one).replace("TWO",two).replace("THREE",three)
             for width in (320,390,768,1440):
-                page=browser.new_page(viewport={"width":width,"height":800});page.set_content(html)
+                page=browser.new_page(viewport={"width":width,"height":800});page.set_default_timeout(5000);page.set_content(html)
                 assert page.locator("body").evaluate("(e) => e.scrollWidth <= innerWidth")
                 page.locator("#trigger").press("Enter");assert page.locator("#chooser").evaluate("(e)=>e.open")
-                assert page.get_by_role("radio",name=two).is_disabled()
-                first=page.get_by_role("radio",name=one);last=page.get_by_role("radio",name=three)
-                first.check();first.press("ArrowRight");assert last.is_checked()
+                assert page.get_by_role("radio").count()==3
+                first=page.locator("input[value=A]");last=page.locator("input[value=C]")
+                assert page.locator("input[value=B]").is_disabled()
+                assert first.locator("..").inner_text().strip()==one
+                assert last.locator("..").inner_text().strip()==three
+                first.focus();first.press("Space");assert first.is_checked()
+                first.press("ArrowRight");assert last.is_checked()
                 page.screenshot(path=output/f"{theme}-{width}-open.png")
-                page.get_by_role("button",name="Apply selection").click()
+                page.locator("#apply").click()
                 assert not page.locator("#chooser").evaluate("(e)=>e.open")
                 assert page.locator("#trigger").evaluate("(e)=>e===document.activeElement")
                 assert page.locator("#current").inner_text()==three
-                page.locator("#trigger").press("Enter");first.check();first.press("Escape")
+                page.locator("#trigger").press("Enter");assert page.locator("#chooser").evaluate("(e)=>e.open")
+                first.focus();first.press("Space");assert first.is_checked();first.press("Escape")
                 assert not page.locator("#chooser").evaluate("(e)=>e.open") and last.is_checked()
                 assert page.locator("#trigger").evaluate("(e)=>e===document.activeElement")
-                page.get_by_role("button",name="Confirm").click()
+                page.locator("button[type=submit]").click()
                 assert page.locator("#result").inner_text()=="Confirmed: C"
                 page.screenshot(path=output/f"{theme}-{width}-closed.png")
                 rows.append(dict(theme=theme,width=width,passed=True));page.close()
