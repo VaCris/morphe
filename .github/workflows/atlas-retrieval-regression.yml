@@ -128,6 +128,8 @@ jobs:
           test -s "$temp/f44.zip"
           python3 -B tests/test_f45_state_retrieval.py "$temp/beta2.zip" "$temp"
           test -s "$temp/f45.zip"
+          python3 -B tests/test_f46_identity_retrieval.py "$temp/beta2.zip" "$temp"
+          test -s "$temp/f46.zip"
 
   portable:
     name: Complete portable ATLAS and history suite
@@ -205,6 +207,18 @@ jobs:
         run: |
           set -Eeuo pipefail
           "$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f44_responsive_trial.py --output "$RUNNER_TEMP/f44-responsive"
+      - name: Run F4.6 fresh synthetic multi-typology trial
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          "$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f46_fresh_trial.py --output "$RUNNER_TEMP/f46-fresh"
+      - name: Retain F4.6 synthetic trial measurements
+        uses: actions/upload-artifact@v4
+        with:
+          name: f46-fresh-evidence
+          path: ${{ runner.temp }}/f46-fresh/results.json
+          if-no-files-found: error
+          retention-days: 14
       - name: Retain F4.4 synthetic responsive measurements
         uses: actions/upload-artifact@v4
         with:

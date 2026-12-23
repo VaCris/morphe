@@ -99,3 +99,9 @@ Antes del versionado: 523 superadas, 11 omitidas y cero fallos. Las ejecuciones 
 - Escenarios de evaluación y política de contribución abierta.
 - Separación entre conocimiento público y aprendizaje privado.
 - En esa etapa fundacional no había skill de producción, captura automatizada ni resultados de benchmark.
+
+### F4.6 browser candidate (experimental, not published)
+
+- Added six opt-in identity and section text routes to the skills-only adaptation; state and legacy lanes remain unchanged.
+- Added structural direction comparison and a fresh four-typology browser fixture with a contextual first-content visibility check.
+- Added deterministic beta.3.6 ZIP packaging and full regression checks. Independent installed-model and human visual review still pending.

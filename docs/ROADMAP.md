@@ -39,3 +39,5 @@ Start with Markdown, JSONL and Git; use Python standard library for local toolin
 See [F4.4 contextual maturity](F4.4-CONTEXTUAL-MATURITY.md).
 
 See [F4.5 state retrieval](F4.5-STATE-RETRIEVAL.md).
+
+See [F4.6 identity retrieval and diversity](F4.6-IDENTITY-DIVERSITY.md): six scoped textual routes, fresh synthetic browser trial and reproducible beta.3.6; independent model/human review remains pending.

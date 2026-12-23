@@ -43,3 +43,6 @@ transfer resources byte-for-byte. No change to CORE, release or original ZIP.
 ## F4.2 candidate (beta.3.2)
 
 Build with `python3 lab/chatgpt/browser-plugin-update/build_f42.py --base-zip <pinned-beta2.zip> --output <new-path.zip>`. The immutable beta.3.1 control is reconstructed and verified before adding the two portable guides. Run `python3 -m unittest discover -s tests -p test_f42_context.py -v` and `python3 tests/test_f42_context.py <pinned-beta2.zip> <new-output-dir>`. The controlled browser trial uses `f42_visual_trial.py --output <dir>` with the pinned CI Playwright environment. Run the complete existing regression workflow; no fixture is evidence of independent installed model generation or human approval.
+
+### F4.6
+See [identity diversity protocol](../../../docs/F4.6-IDENTITY-DIVERSITY.md). Build with `python3 -B build_f46.py --base-zip pinned-beta2.zip --output MORPHE-ChatGPT-v0.1.0-beta.3.6.zip`. The previous candidate remains the immediate rollback; published beta.2 unchanged.
