@@ -43,7 +43,7 @@ jobs:
         shell: bash
         run: |
           set -Eeuo pipefail
-          node --test tests/*.mjs 2>&1 | tee "$RUNNER_TEMP/root-node.log"
+          node --test --test-reporter=tap tests/*.mjs 2>&1 | tee "$RUNNER_TEMP/root-node.log"
           python3 scripts/verify_regression_baseline.py root_node "$RUNNER_TEMP/root-node.log"
       - name: Pack and install from the actual distribution
         shell: bash
@@ -124,6 +124,8 @@ jobs:
           test -s "$temp/f43.zip"
           python3 -B tests/test_f43_license.py "$temp/beta2.zip" "$temp"
           test -s "$temp/f43-license.zip"
+          python3 -B tests/test_f44_maturity.py "$temp/beta2.zip" "$temp"
+          test -s "$temp/f44.zip"
 
   portable:
     name: Complete portable ATLAS and history suite
@@ -196,6 +198,18 @@ jobs:
         run: |
           set -Eeuo pipefail
           "$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f42_visual_trial.py --output "$RUNNER_TEMP/f42-visual"
+      - name: Run F4.4 matched responsive and keyboard trial
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          "$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f44_responsive_trial.py --output "$RUNNER_TEMP/f44-responsive"
+      - name: Retain F4.4 synthetic responsive measurements
+        uses: actions/upload-artifact@v4
+        with:
+          name: f44-responsive-evidence
+          path: ${{ runner.temp }}/f44-responsive
+          if-no-files-found: error
+          retention-days: 14
       - name: Retain synthetic F4.2 screenshots and measurements
         uses: actions/upload-artifact@v4
         with:
