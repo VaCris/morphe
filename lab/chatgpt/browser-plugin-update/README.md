@@ -32,3 +32,10 @@ The candidate manifest is beta.3 for development testing only; the published rel
 package version remain beta.2. Never overwrite a baseline or candidate. Roll back by retaining the
 original beta.2 ZIP; no session data is migrated. Import and independent fresh-chat behavior tests
 of this candidate are still pending, and publishing requires explicit maintainer review.
+
+## F4.1 section and identity candidate
+
+Use [F4.1](../../../docs/F4.1-SECTION-IDENTITY.md) and `build_f41.py` for the
+separate 0.1.0-beta.3.1 ChatGPT candidate. It pin-checks the regenerated original
+beta.3 ZIP, adds three static guides, and preserves the F3 router, catalog and
+transfer resources byte-for-byte. No change to CORE, release or original ZIP.

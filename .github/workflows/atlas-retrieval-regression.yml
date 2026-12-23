@@ -116,6 +116,8 @@ jobs:
             --old-tgz "$temp/beta2.tgz" --old-zip "$temp/beta2.zip" \
             --out "$temp/f4-candidate" --source-revision "$GITHUB_SHA"
           ( cd "$temp/f4-candidate"; sha256sum -c SHA256SUMS )
+          python3 -B tests/test_f41_context.py "$temp/beta2.zip" "$temp"
+          test -s "$temp/f41.zip"
 
   portable:
     name: Complete portable ATLAS and history suite
@@ -178,6 +180,11 @@ jobs:
           set -Eeuo pipefail
           "$RUNNER_TEMP/morphe-venv/bin/python" -B scripts/test_core.py 2>&1 | tee "$RUNNER_TEMP/rc1.log"
           python3 "$GITHUB_WORKSPACE/scripts/verify_regression_baseline.py" rc1 "$RUNNER_TEMP/rc1.log"
+      - name: Run F4.1 controlled multi-typology visual trial
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          "$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f41_visual_trial.py --output "$RUNNER_TEMP/f41-visual"
       - name: Run browser-enabled portable suite
         working-directory: lab/chatgpt/v0.3.0-atlas-integration/morphe
         env:

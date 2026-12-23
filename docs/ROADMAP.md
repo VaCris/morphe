@@ -25,6 +25,7 @@ Keep main and the beta.2 tag and assets unchanged during development. Each phase
 | F2 | Context-aware reference and synthesis quality | Comparable sector-specific control/treatment experiments; no fabricated or overgeneralized evidence |
 | F3 | Cross-runtime and ChatGPT skill parity | Independent prompts, resource integrity, rollback, limitations documented |
 | F4 | Release candidate verification | Reviewed regression results, reproducible packages, explicit maintainer release decision |
+| F4.1 | Section-level research and identity correction | Five synthetic context cases, comparative real typography/interaction checks, portable candidate ZIP, independent actual-model and human review pending before promotion |
 
 See [F0 stabilization](F0-STABILIZATION.md). See [F1 ATLAS retrieval](F1-ATLAS-RETRIEVAL.md) for its matched synthetic evaluation and additive contract. See [F2 contextual transfer](F2-CONTEXTUAL-TRANSFERS.md) for its scoped synthesis contract, matched control/treatment and limits. See [F3 cross-runtime parity](F3-CROSS-RUNTIME-PARITY.md) for the read-only portable contract and skills-only candidate. See [F4 candidate verification](F4-BETA3-CANDIDATE.md) for reproducible artifacts, rollback and the independent installed-account gate. These are development priorities, not a claim of completed behavioral promotion.
 
