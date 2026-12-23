@@ -34,3 +34,12 @@ See morphe/references/atlas.md for explicit private feedback recording and a man
 
 ## Evidence and limitations
 Catalogs copied by their original Git blob identities; integration code and tests added for review. The complete portable ATLAS suite was executed in GitHub Actions: 56/56 passed on commit 43fe1e6ead10bd862759397d5acdc787ffaaa185, Python 3.14.4, Ubuntu 26.04.1. [Run 49153290239](https://github.com/VaCris/morphe/actions/runs/49153290239). The branch-only workflow verifies the exact public commit with read-only permissions. Earlier research-batch pending statements are historical. No claim of native ChatGPT installation or changed model behavior. The next prospective experiment must record actual retrieved IDs, gaps, inspected sources, decisions, rendered QA and human evaluation; compare first deliveries under comparable conditions. The previous snapshot is the rollback reference. No merge or production promotion.
+
+## F3 read-only contextual transfer parity
+
+The default packet is unchanged. An explicit `--contextual-transfers` adds the exact F2 allowlist; optionally
+provide `--transfer-proposal /authorized/path.json` (the complete synthesis proposal, including
+`evidence_transfers`) for structural decision and citation checks. The mirrored
+`atlas/contextual_synthesis.py` is byte-checked against canonical CORE synthesis in the root suite.
+This is read-only, not native authorization, technical-commitment validation, design approval, a
+state migration or a private ledger write. See [F3 cross-runtime parity](../../../docs/F3-CROSS-RUNTIME-PARITY.md).
