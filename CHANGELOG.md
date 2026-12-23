@@ -13,6 +13,9 @@
 - F3: generate deterministic skills-only candidate from the pinned published ZIP; extend manual contextual discovery and transfer guidance, and expose opt-in read-only transfer validation in the portable packet. No runtime enforcement or installed account update is claimed.
 - F3: generar candidato reproducible skills-only desde el ZIP publicado verificado; extender recuperación y síntesis manuales y validación opt-in de solo lectura en el paquete portable. Sin afirmar enforcement ni actualización de la cuenta instalada.
 
+- F4: align development package metadata to beta.3 and verify repeatable npm/ChatGPT packaging, pinned beta.2 assets, exact catalog preservation and fresh rollback installs. No publication; independent account trial and maintainer release decision remain required.
+- F4: alinear metadatos del candidato beta.3, verificar empaquetado reproducible, assets beta.2 fijados, catálogos exactos e instalación de reversión. Sin publicación; prueba independiente de cuenta y decisión del mantenedor pendientes.
+
 ## 0.1.0-beta.2 — published 2026-12-22 / publicada 2026-12-22
 
 ### Added / Añadido

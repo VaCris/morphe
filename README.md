@@ -16,6 +16,8 @@ MORPHÉ is an open-source Agent Skill and research project for evidence-driven w
 
 > **Status:** published pre-release **[v0.1.0-beta.2](https://github.com/VaCris/morphe/releases/tag/v0.1.0-beta.2)**, December 22, 2026; experimental, not production-certified. See [Releases](https://github.com/VaCris/morphe/releases) for published artifacts and [v0.1.0-beta.1](https://github.com/VaCris/morphe/releases/tag/v0.1.0-beta.1) for the first beta and rollback.
 
+> Development: **v0.1.0-beta.3 candidate**, not published. See [F4 validation and rollback](docs/F4-BETA3-CANDIDATE.md). Published download instructions below remain beta.2.
+
 ## Principles
 
 - Content and task lead composition; cosmetic changes cannot substitute for structural decisions.
