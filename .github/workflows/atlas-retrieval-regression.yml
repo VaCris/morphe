@@ -130,6 +130,19 @@ jobs:
           test -s "$temp/f45.zip"
           python3 -B tests/test_f46_identity_retrieval.py "$temp/beta2.zip" "$temp"
           test -s "$temp/f46.zip"
+          python3 -B tests/test_f47_visual_retrieval.py "$temp/beta2.zip" "$temp"
+          test -s "$temp/f47.zip"
+          mkdir -p "$RUNNER_TEMP/f47-delivery"
+          cp "$temp/f47.zip" "$RUNNER_TEMP/f47-delivery/MORPHE-ChatGPT-v0.1.0-beta.3.7.zip"
+          cp "$temp/f47-matched.json" "$RUNNER_TEMP/f47-delivery/ATLAS-RESULTADOS.json"
+          (cd "$RUNNER_TEMP/f47-delivery"; sha256sum MORPHE-ChatGPT-v0.1.0-beta.3.7.zip > SHA256SUMS)
+      - name: Retain tested beta.3.7 candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: morphe-chatgpt-beta.3.7
+          path: ${{ runner.temp }}/f47-delivery
+          if-no-files-found: error
+          retention-days: 14
 
   portable:
     name: Complete portable ATLAS and history suite
@@ -212,6 +225,18 @@ jobs:
         run: |
           set -Eeuo pipefail
           "$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f46_fresh_trial.py --output "$RUNNER_TEMP/f46-fresh"
+      - name: Run F4.7 synthetic component state and keyboard trial
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          "$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f47_component_trial.py --output "$RUNNER_TEMP/f47-components"
+      - name: Retain F4.7 synthetic component evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: f47-component-evidence
+          path: ${{ runner.temp }}/f47-components
+          if-no-files-found: error
+          retention-days: 14
       - name: Retain F4.6 synthetic trial measurements
         uses: actions/upload-artifact@v4
         with:

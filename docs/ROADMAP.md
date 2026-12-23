@@ -41,3 +41,5 @@ See [F4.4 contextual maturity](F4.4-CONTEXTUAL-MATURITY.md).
 See [F4.5 state retrieval](F4.5-STATE-RETRIEVAL.md).
 
 See [F4.6 identity retrieval and diversity](F4.6-IDENTITY-DIVERSITY.md): six scoped textual routes, fresh synthetic browser trial and reproducible beta.3.6; independent model/human review remains pending.
+
+See [F4.7 visual retrieval](F4.7-VISUAL-RETRIEVAL.md): scoped wide observations, component-state and viewport gaps, matched controls and reproducible beta.3.7. No new release implied.

@@ -46,3 +46,6 @@ Build with `python3 lab/chatgpt/browser-plugin-update/build_f42.py --base-zip <p
 
 ### F4.6
 See [identity diversity protocol](../../../docs/F4.6-IDENTITY-DIVERSITY.md). Build with `python3 -B build_f46.py --base-zip pinned-beta2.zip --output MORPHE-ChatGPT-v0.1.0-beta.3.6.zip`. The previous candidate remains the immediate rollback; published beta.2 unchanged.
+
+### F4.7
+See [visual retrieval](../../../docs/F4.7-VISUAL-RETRIEVAL.md). Build with `python3 -B build_f47.py --base-zip pinned-beta2.zip --output MORPHE-ChatGPT-v0.1.0-beta.3.7.zip`. Test `python3 -B tests/test_f47_visual_retrieval.py <pinned-beta2.zip> <new-output-dir>` from repository root. CI retains the candidate for manual import; retain beta.3.6 for immediate rollback.
