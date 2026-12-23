@@ -16,6 +16,9 @@
 - F4: align development package metadata to beta.3 and verify repeatable npm/ChatGPT packaging, pinned beta.2 assets, exact catalog preservation and fresh rollback installs. No publication; independent account trial and maintainer release decision remain required.
 - F4: alinear metadatos del candidato beta.3, verificar empaquetado reproducible, assets beta.2 fijados, catálogos exactos e instalación de reversión. Sin publicación; prueba independiente de cuenta y decisión del mantenedor pendientes.
 
+- F4.5: state-specific advisory retrieval, typed sector/functional guidance, explicit public taxonomy and deterministic ChatGPT beta.3.5 candidate; no canonical or CORE runtime changes.
+- F4.5: recuperación consultiva por estado, guía sectorial/funcional tipada, taxonomía pública explícita y candidato reproducible ChatGPT beta.3.5; sin cambios en catálogo canónico o runtime CORE.
+
 ## 0.1.0-beta.2 — published 2026-12-22 / publicada 2026-12-22
 
 ### Added / Añadido

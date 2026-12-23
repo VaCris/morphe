@@ -126,6 +126,8 @@ jobs:
           test -s "$temp/f43-license.zip"
           python3 -B tests/test_f44_maturity.py "$temp/beta2.zip" "$temp"
           test -s "$temp/f44.zip"
+          python3 -B tests/test_f45_state_retrieval.py "$temp/beta2.zip" "$temp"
+          test -s "$temp/f45.zip"
 
   portable:
     name: Complete portable ATLAS and history suite

@@ -30,9 +30,12 @@ Keep main and the beta.2 tag and assets unchanged during development. Each phase
 
 | F4.3 | Contextual photography, art direction and composition | Explicit media-purpose lanes, typed gaps, matched retrieval/legacy checks and reproducible beta.3.3; installed-runtime and aesthetic acceptance pending |
 | F4.4 | Contextual maturity and section-level evidence, responsive continuity | Eight typed textual routes, 12 legacy controls, matched responsive fixture, reproducible beta.3.4; independent model/human acceptance pending |
+| F4.5 | Section/task/state retrieval | State-specific typed guidance and public query facets; matched 19 roles, 12 preserved legacy contexts and deterministic beta.3.5; installed-model review pending |
 
 See [F0 stabilization](F0-STABILIZATION.md). See [F1 ATLAS retrieval](F1-ATLAS-RETRIEVAL.md) for its matched synthetic evaluation and additive contract. See [F2 contextual transfer](F2-CONTEXTUAL-TRANSFERS.md) for its scoped synthesis contract, matched control/treatment and limits. See [F3 cross-runtime parity](F3-CROSS-RUNTIME-PARITY.md) for the read-only portable contract and skills-only candidate. See [F4 candidate verification](F4-BETA3-CANDIDATE.md) for reproducible artifacts, rollback and the independent installed-account gate. See [F4.2 contextual identity and geometry](F4.2-CONTEXTUAL-GEOMETRY.md). See [F4.3 contextual art direction](F4.3-ART-DIRECTION.md). These are development priorities, not a claim of completed behavioral promotion.
 
 Start with Markdown, JSONL and Git; use Python standard library for local tooling, and browser tooling only when needed. Consider SQLite or MCP only after demonstrated constraints. Do not build speculative infrastructure before validating behavior.
 
 See [F4.4 contextual maturity](F4.4-CONTEXTUAL-MATURITY.md).
+
+See [F4.5 state retrieval](F4.5-STATE-RETRIEVAL.md).
