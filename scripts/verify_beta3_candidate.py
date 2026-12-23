@@ -99,11 +99,16 @@ def verify(old_tgz, old_zip, out, revision=None):
             require((ROOT/name).read_bytes()==value, f"packed source mismatch: {name}")
         for name in FILES + ("NOTICE",):
             require(old[name]==new[name], f"historical evidence or notice modified: {name}")
-        # Only the exact attribution from NOTICE may precede the unchanged Apache text.
+        # Only the exact attribution from NOTICE and filled appendix example may differ.
         prefix = ("MORPHÉ — Adaptive Design Intelligence\n"
                   "Copyright 2026 Bryan Alexander Vidal Crispin (VaCris)\n"
                   "and MORPHÉ contributors.\n\n").encode("utf-8")
-        require(new["LICENSE"] == prefix + old["LICENSE"], "Apache terms or copyright attribution modified")
+        template = b"   Copyright [yyyy] [name of copyright owner]"
+        notice = ("   Copyright 2026 Bryan Alexander Vidal Crispin (VaCris)\n"
+                  "   and MORPHÉ contributors.").encode("utf-8")
+        require(old["LICENSE"].count(template) == 1, "unexpected historic appendix")
+        require(new["LICENSE"] == prefix + old["LICENSE"].replace(template, notice, 1),
+                "Apache terms or copyright attribution modified")
         with zipfile.ZipFile(one/ZIP_NAME) as z:
             require(z.testzip() is None, "candidate ZIP integrity failure")
             require(len(z.namelist())==19 and len(set(z.namelist()))==19, "candidate ZIP inventory")

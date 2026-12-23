@@ -11,7 +11,9 @@ class LicenseTests(unittest.TestCase):
     def test_canonical_license_bytes_and_notice(self):
         license_bytes = (ROOT / "LICENSE").read_bytes()
         self.assertTrue(license_bytes.startswith(revision.PREFIX))
-        self.assertEqual(sha(license_bytes[len(revision.PREFIX):]), "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4")
+        self.assertNotIn(revision.APPENDIX_TEMPLATE, license_bytes)
+        self.assertEqual(license_bytes.count(revision.APPENDIX_NOTICE), 1)
+        self.assertEqual(sha(license_bytes[len(revision.PREFIX):].replace(revision.APPENDIX_NOTICE, revision.APPENDIX_TEMPLATE, 1)), "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4")
         self.assertIn(revision.PREFIX.split(b"\n",1)[1].rstrip(), (ROOT / "NOTICE").read_bytes())
 
 def check(base, out):
@@ -20,7 +22,8 @@ def check(base, out):
     assert sha(archive(old)) == revision.CONTROL_SHA256
     assert len(new) == 25 and set(old) == set(new)
     assert {k for k in old if old[k] != new[k]} == revision.CHANGED
-    assert new["LICENSE"] == revision.PREFIX + old["LICENSE"]
+    assert new["LICENSE"] == revision.PREFIX + old["LICENSE"].replace(revision.APPENDIX_TEMPLATE, revision.APPENDIX_NOTICE, 1)
+    assert revision.APPENDIX_TEMPLATE not in new["LICENSE"]
     assert new["NOTICE"] == old["NOTICE"]
     assert json.loads(new["plugin.json"]) == {**json.loads(old["plugin.json"]), "version": revision.VERSION}
     assert new[SKILL] == old[SKILL].replace(("candidate v" + build_f43.VERSION + ",").encode(), ("candidate v" + revision.VERSION + ",").encode(), 1)

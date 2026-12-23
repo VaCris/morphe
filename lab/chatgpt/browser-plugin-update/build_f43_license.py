@@ -5,11 +5,14 @@ from pathlib import Path
 import build_f43
 from build_f3 import ROOT, SKILL, archive, sha
 
-VERSION = "0.1.0-beta.3.3.1"
+VERSION = "0.1.0-beta.3.3.2"
 CONTROL_SHA256 = "b30d6cdb78dfcc07ad940bc4881487c438fab81b46e98ed3db7c6dac40a4553f"
 PREFIX = ("MORPHÉ — Adaptive Design Intelligence\n"
           "Copyright 2026 Bryan Alexander Vidal Crispin (VaCris)\n"
           "and MORPHÉ contributors.\n\n").encode("utf-8")
+APPENDIX_TEMPLATE = b"   Copyright [yyyy] [name of copyright owner]"
+APPENDIX_NOTICE = ("   Copyright 2026 Bryan Alexander Vidal Crispin (VaCris)\n"
+                   "   and MORPHÉ contributors.").encode("utf-8")
 CHANGED = frozenset(("LICENSE", "plugin.json", SKILL))
 
 def candidate_files(base):
@@ -17,7 +20,9 @@ def candidate_files(base):
     if sha(archive(old)) != CONTROL_SHA256:
         raise ValueError("F4.3 baseline changed")
     files = dict(old)
-    license_bytes = PREFIX + old["LICENSE"]
+    if old["LICENSE"].count(APPENDIX_TEMPLATE) != 1:
+        raise ValueError("unexpected Apache appendix template")
+    license_bytes = PREFIX + old["LICENSE"].replace(APPENDIX_TEMPLATE, APPENDIX_NOTICE, 1)
     if (ROOT / "LICENSE").read_bytes() != license_bytes or PREFIX.split(b"\n", 1)[1].rstrip() not in old["NOTICE"]:
         raise ValueError("unexpected root license or notice attribution")
     files["LICENSE"] = license_bytes
