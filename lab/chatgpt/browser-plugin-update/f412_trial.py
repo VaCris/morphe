@@ -94,7 +94,7 @@ EXPECTED={'ice':['Rojo · 2 puntos','Amarillo · 1 punto','Rojo · 1 punto'],
 
 def run(out):
     out.mkdir(parents=True,exist_ok=False)
-    batch,checks=[],[]
+    batch,checks,taps=[],[],[]
     with sync_playwright() as p:
         browser=p.chromium.launch()
         for name,body in [('ice',ICE),('paper',PAPER),('flag',FLAG)]:
@@ -102,7 +102,7 @@ def run(out):
             <title>{name}</title><style>{CSS}</style><body class="{name}"><script>const q=s=>document.querySelector(s)</script><main>{body}</main></body></html>"""
             (out/(name+'.html')).write_text(html)
             for w,h in [(320,568),(390,800),(768,800),(1440,800)]:
-                page=browser.new_page(viewport=dict(width=w,height=h),offline=True)
+                page=browser.new_page(viewport=dict(width=w,height=h),offline=True,has_touch=True)
                 page.set_default_timeout(2000)
                 errors=[]
                 page.on('pageerror',lambda err: errors.append(str(err)))
@@ -147,12 +147,22 @@ def run(out):
                 if name=='ice':
                     page.locator('button').first.press('Space')
                     assert page.locator('output').inner_text()==EXPECTED[name][2]
+                # Tap the visible center, without auto-scrolling or forcing activation.
+                # Curling starts at index 2 after the previous-button keyboard check.
+                for i in ([0,1,2,0] if name=='ice' else [1,2,0]):
+                    target=page.locator('label' if name=='flag' else 'button').nth(1 if name=='ice' else i)
+                    rect=target.bounding_box()
+                    page.touchscreen.tap(rect['x']+rect['width']/2,rect['y']+rect['height']/2)
+                    result=page.locator('output').inner_text()
+                    assert not errors and result==EXPECTED[name][i],(name,w,i,result,errors)
+                    assert page.evaluate('scrollY===0 && document.documentElement.scrollWidth<=innerWidth')
+                    taps.append(dict(sector=name,viewport=[w,h],selected=i,result=result))
                 page.close()
         browser.close()
     comparisons=similarities(batch)
-    assert len(comparisons)==12
-    (out/'results.json').write_text(json.dumps(dict(checks=checks,comparisons=comparisons),indent=2))
-    print("PASS F4.12 12 runs, 48 states, 24 views, 12 structural comparisons")
+    assert len(comparisons)==12 and len(taps)==40
+    (out/'results.json').write_text(json.dumps(dict(checks=checks,comparisons=comparisons,taps=taps),indent=2))
+    print("PASS F4.12 12 runs, 48 states, 24 views, 40 emulated taps, 12 structural comparisons")
 
 if __name__=="__main__":
     run(Path(sys.argv[1]))
