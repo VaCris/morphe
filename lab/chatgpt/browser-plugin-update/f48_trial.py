@@ -38,17 +38,22 @@ def run(out):
     rows=[]
     with sync_playwright() as p:
         browser=p.chromium.launch()
-        page=browser.new_page()
+        context=browser.new_context()
         for case, (_,action,detail,_) in CASES.items():
             choices=[]
             for treatment in (False,True):
                 spec=dict(flows=[])
                 for w,h in ((320,568),(390,844),(768,900),(1440,900)):
+                    # Previous keyboard activation may have scrolled the previous document.
+                    page=context.new_page()
                     page.set_viewport_size(dict(width=w,height=h))
                     page.set_content(page_html(case,treatment))
                     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
                     order=page.locator("main>*").evaluate_all("els=>els.map(e=>e.id)")
-                    visible=page.locator("#act").evaluate("e=>e.getBoundingClientRect().bottom<=innerHeight")
+                    assert page.evaluate("scrollY===0")
+                    box=page.locator("#act").bounding_box()
+                    visible=(box["y"]>=0 and box["y"]+box["height"]<=h)
+                    print(case,w,treatment,box,flush=True)
                     if treatment or w>=1000:assert visible
                     else:assert not visible
                     if w in (320,1440):
@@ -67,7 +72,8 @@ def run(out):
                     page.keyboard.press("Enter")
                     assert page.locator("output").inner_text()==detail
                     assert page.locator("#act:focus").count()==1
-                    rows.append(dict(case=case,width=w,treatment=treatment,visible=visible,action=action,returned=True))
+                    rows.append(dict(case=case,width=w,treatment=treatment,visible=visible,action=action,returned=True,box=box))
+                    page.close()
                 spec["flows"]=[action,"cancel","commit"]
                 choices.append(spec)
             req=dict(regions=["priority","context"],flows=[action,"cancel","commit"],first_view=["priority"])
