@@ -146,6 +146,8 @@ jobs:
           test -s "$temp/f413.zip"
           python3 -B tests/test_f414_semantic.py "$temp/beta2.zip" "$temp"
           test -s "$temp/f414.zip"
+          python3 -B tests/test_f416_evidence.py "$temp/beta2.zip" "$temp"
+          test -s "$temp/f416.zip"
           python3 -B tests/test_f417_viewport.py "$temp/beta2.zip" "$temp"
           test -s "$temp/f417.zip"
           mkdir -p "$RUNNER_TEMP/f417-delivery"
@@ -154,8 +156,6 @@ jobs:
           cp "$temp/f4-candidate/morphe-alpha-0.1.0-beta.3.tgz" "$RUNNER_TEMP/f417-delivery/"
           cp "$temp/f48-mobile.json" "$RUNNER_TEMP/f417-delivery/"
           (cd "$RUNNER_TEMP/f417-delivery"; sha256sum *.zip *.tgz *.json > SHA256SUMS; sha256sum -c SHA256SUMS)
-          python3 -B tests/test_f416_evidence.py "$temp/beta2.zip" "$temp"
-          test -s "$temp/f416.zip"
           mkdir -p "$RUNNER_TEMP/f416-delivery"
           cp "$temp/f416.zip" "$RUNNER_TEMP/f416-delivery/MORPHE-ChatGPT-v0.1.0-beta.3.16.zip"
           cp "$temp/f416-discovery.json" "$RUNNER_TEMP/f416-delivery/ATLAS-RESULTADOS.json"
@@ -184,22 +184,6 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Retain tested beta.3.17 candidate
-        uses: actions/upload-artifact@v4
-        with:
-          name: morphe-chatgpt-beta.3.17
-          path: ${{ runner.temp }}/f417-delivery
-          if-no-files-found: error
-          retention-days: 14
-
-      - name: Retain tested beta.3.15 candidate
-        uses: actions/upload-artifact@v4
-        with:
-          name: morphe-chatgpt-beta.3.15
-          path: ${{ runner.temp }}/f415-delivery
-          if-no-files-found: error
-          retention-days: 14
-
       - name: Retain tested beta.3.16 candidate
         uses: actions/upload-artifact@v4
         with:
@@ -213,6 +197,14 @@ jobs:
         with:
           name: morphe-chatgpt-beta.3.15
           path: ${{ runner.temp }}/f415-delivery
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Retain tested beta.3.17 candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: morphe-chatgpt-beta.3.17
+          path: ${{ runner.temp }}/f417-delivery
           if-no-files-found: error
           retention-days: 14
 
