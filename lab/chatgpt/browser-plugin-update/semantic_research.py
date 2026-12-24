@@ -23,7 +23,7 @@ def present(row, *fields):
     return all(isinstance(row.get(f), str) and row[f].strip() for f in fields)
 
 
-def qualify(key, audience, obj, unit, records):
+def qualify(key, audience, obj, unit, records, *, visual_allowed=True):
     """Return distinct sources by supported use. Never upgrade a diagram into UI proof."""
     found = []
     for r in records:
@@ -42,7 +42,7 @@ def qualify(key, audience, obj, unit, records):
             use = "analogy"
         if medium in ("screen", "interaction") and present(r, "visual_observation"):
             size = r.get("viewport")
-            if (valid_view(size,key[6])
+            if (visual_allowed and valid_view(size,key[6])
                     and r.get("observed_device")==key[6] and r.get("observed_state")==key[5]
                     and r.get("viewport_reviewed") is True):
                 use = "screen"
@@ -85,7 +85,7 @@ def semantic_plan(records, references, patterns, context, inventory, *, reviews=
             if note[:8]==(sector,page,intent,audience,task,component,obj,unit):
                 row["analogies"].append(dict(url=note[8], observation=note[9], limit=note[10],
                                              medium="diagram", date="2026-12-24"))
-        row["ranked"] = qualify(key,audience,obj,unit,reviews)
+        row["ranked"] = qualify(key,audience,obj,unit,reviews,visual_allowed=valid_view(part.get("viewport"),device))
         if not row["ranked"]:
             # A domain-neutral phrase needs a fresh reader and object review.
             row["recovery_query"] = f'{obj} "{component}" "{unit}" {task}'.replace("-", " ")

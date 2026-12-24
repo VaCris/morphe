@@ -1,5 +1,6 @@
 """Compare reviewed evidence without sending queries or mutating earlier lanes."""
 from adaptive_discovery import code
+from component_discovery import valid_view
 from semantic_research import qualify
 from spatial_research import spatial_plan
 
@@ -43,7 +44,7 @@ def evidence_plan(records,references,patterns,context,inventory,*,reviews=(),ret
                 device={"narrow":"mobile","wide":"desktop","responsive":"web","tablet":"tablet"}[key[6]]
                 row["retry"]=f'"{key[0]}" {alias} {obj} {unit} {device}'.replace("-"," ")
             else:
-                retry=qualify(*args,retry_reviews)
+                retry=qualify(*args,retry_reviews,visual_allowed=valid_view(part.get("viewport"),key[6]))
         status,best=retain(control,retry)
         row.update(status=status,best=best,interaction=bool(best and best["use"]=="interaction"))
         if row["interaction"]:

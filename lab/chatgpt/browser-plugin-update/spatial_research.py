@@ -1,5 +1,6 @@
 """F4.15 scoped discovery and geometry review. Offline, no page requests."""
 from semantic_research import semantic_plan
+from component_discovery import valid_view
 from math import isfinite
 
 SCOPE = ("model-railways","scale-calculator","convert-length","detail","convert-length",
@@ -32,7 +33,7 @@ def spatial_plan(records,references,patterns,context,inventory,*,reviews=(),cand
         s,page,intent,role,task,state,device,component=key
         audience=context["public_audience"]
         obj,unit=part["public_measure"]
-        if tuple(key)+(audience,obj,unit)==SCOPE:
+        if tuple(key)+(audience,obj,unit)==SCOPE and valid_view(part.get("viewport"),device):
             row.update(status="observed-conversion",observation=dict(OBS,viewport=list(OBS["viewport"])))
         elif prior["interaction_verified"]:
             row.update(status="retain-interaction")

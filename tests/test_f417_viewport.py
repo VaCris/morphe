@@ -52,6 +52,11 @@ def matrix():
                     bad=dict(r,observed_state='wrong')
                     assert go([bad],[r])[0]["interaction"]==expected
                     rows.append(dict(key=key,width=w,expected=expected,actual=new["interaction"]))
+                target=inv[-1]["viewport"]
+                inv[-1]["viewport"]=[0,800]
+                matching=dict(live,viewport=target)
+                assert not go([matching])[0]["interaction"] and not go([content],[matching])[0]["interaction"]
+                inv[-1]["viewport"]=target
                 for bad in ([0,800],[-1,800],[True,800],[390,0],[390,2.5],None):
                     assert not go([dict(live,viewport=bad)])[0]["interaction"]
     return rows

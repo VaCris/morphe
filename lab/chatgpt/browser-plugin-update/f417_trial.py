@@ -35,7 +35,7 @@ CASES=[("map","Elevation",["400 m","600 m","800 m"],["75%","32%","7%"]),
 def render(i,v):
     name,title,labels,values=CASES[i]
     if i==1:
-        controls='<section><input id="range" aria-label="Sprocket teeth" type="range" min="0" max="2" step="1" value="0"></section>'
+        controls='<section><input id="range" aria-label="Sprocket teeth" type="range" min="14" max="16" step="1" value="14"></section>'
     else:
         controls='<section aria-label="Options">'+''.join(f'<button id="b{j}" aria-pressed="false">{s}</button>' for j,s in enumerate(labels))+'</section>'
     parts=dict(h=f'<h1>{title}</h1>',f='<figure aria-hidden="true"><div></div></figure>',
@@ -45,8 +45,8 @@ def render(i,v):
 const range=document.querySelector('#range'),keys=[...document.querySelectorAll('section button')];
 function choose(j){keys.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===j)));
 document.querySelector('output').textContent=vals[j];
-document.querySelector('figure div').textContent=labels[j];if(range)range.value=j;}
-keys.forEach((b,i)=>b.onclick=()=>choose(i));if(range)range.oninput=()=>choose(+range.value);
+document.querySelector('figure div').textContent=labels[j];if(range){range.value=j+14;range.setAttribute("aria-valuetext", labels[j]+" teeth, "+vals[j]);}}
+keys.forEach((b,i)=>b.onclick=()=>choose(i));if(range)range.oninput=()=>choose(+range.value-14);
 document.querySelector('#reset').onclick=()=>{choose(0);(range||keys[0]).focus()};choose(0);
 </script></html>"""
 
