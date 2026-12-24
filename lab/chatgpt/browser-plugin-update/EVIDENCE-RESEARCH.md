@@ -1,0 +1,14 @@
+# F4.16 · Keep the strongest verified evidence
+
+## Retrieval
+This rule replaces earlier retries, including SPATIAL-RESEARCH.md. Keep prior queries as controls. For every region preserve the best inspected result and its limitations. Search only with permission using reviewed public facets. If the specific state is missing, try one approved reader-facing phrase bound to the same sector, page, intent, role, task, state, device and component. Keep the quoted sector, phrase, object, unit and device. For example, a lunar phase selector may be known to readers as a moon phase simulator. Without an approved phrase, stop. Do not silently broaden the sector.
+
+Inspect the page. Reject the wrong audience, object, action, unit or outcome even when the domain looks right. Reject a lifestyle magazine as evidence of a lunar phase selector. Keep text for facts, a diagram for relationships, a measured matching screen for layout, and observed trigger, change and restoration for behavior. Prefer the stronger use for the current decision, then first-party evidence. Preserve the existing item on ties or failure. Preserve separate content sources for facts. Never upgrade a manual to proof of a live state. Stop after one retry. Report unresolved gaps and retain the original URL, date, locator and limits.
+
+## Form follows the choice
+For ordered phases compare a strip of changing discs with direct labels. For paper sizes align measured rows by unit and expose the physical ratio beside the active row. For flag recognition use the actual symbols with accessible names, visible selection and an adjacent decoding key. For an archive portrait place a caption and credit in reading order with optional detail. Select by task, even within a single sector. Keep a familiar control if it costs fewer steps. Do not force a carousel or extra disclosure for visual variety.
+
+## Desktop and editorial review
+Use wide space for parallel decisions or evidence, not enlarged mobile cards. Compare the horizontal extent of meaningful content with the control at the same width. Ignore backgrounds and decorative rules. Check line length, keyboard order and wasted space by eye. On narrow screens restore a single reading path and keep correction reachable. Compare choose, correct and return separately for keyboard and pointer.
+
+For photography confirm origin, permission, attribution and the focal region before use. Draw a normalized rectangle around the indispensable detail. Check the visible source area at every frame using actual object-fit and object-position. Reframe, change aspect or contain when clipped. Supply informative alt text, caption, source and a readable fallback if the image fails. Do not infer rights from accessibility. Keep private images out of public fixtures. Verify real photography separately from synthetic geometry.
