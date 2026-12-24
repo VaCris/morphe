@@ -146,6 +146,14 @@ jobs:
           test -s "$temp/f413.zip"
           python3 -B tests/test_f414_semantic.py "$temp/beta2.zip" "$temp"
           test -s "$temp/f414.zip"
+          python3 -B tests/test_f415_spatial.py "$temp/beta2.zip" "$temp"
+          test -s "$temp/f415.zip"
+          mkdir -p "$RUNNER_TEMP/f415-delivery"
+          cp "$temp/f415.zip" "$RUNNER_TEMP/f415-delivery/MORPHE-ChatGPT-v0.1.0-beta.3.15.zip"
+          cp "$temp/f415-discovery.json" "$RUNNER_TEMP/f415-delivery/ATLAS-RESULTADOS.json"
+          cp "$temp/f4-candidate/morphe-alpha-0.1.0-beta.3.tgz" "$RUNNER_TEMP/f415-delivery/"
+          cp "$temp/f48-mobile.json" "$RUNNER_TEMP/f415-delivery/"
+          (cd "$RUNNER_TEMP/f415-delivery"; sha256sum *.zip *.tgz *.json > SHA256SUMS; sha256sum -c SHA256SUMS)
           mkdir -p "$RUNNER_TEMP/f414-delivery"
           cp "$temp/f414.zip" "$RUNNER_TEMP/f414-delivery/MORPHE-ChatGPT-v0.1.0-beta.3.14.zip"
           cp "$temp/f414-discovery.json" "$RUNNER_TEMP/f414-delivery/ATLAS-RESULTADOS.json"
@@ -157,6 +165,14 @@ jobs:
         with:
           name: morphe-chatgpt-beta.3.14
           path: ${{ runner.temp }}/f414-delivery
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Retain tested beta.3.15 candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: morphe-chatgpt-beta.3.15
+          path: ${{ runner.temp }}/f415-delivery
           if-no-files-found: error
           retention-days: 14
 
@@ -204,6 +220,15 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/morphe-venv"
           "$RUNNER_TEMP/morphe-venv/bin/pip" install playwright==1.56.0 Pillow==11.3.0 beautifulsoup4==4.13.4
           "$RUNNER_TEMP/morphe-venv/bin/python" -m playwright install --with-deps chromium
+      - name: Check F4.15 spatial and journey comparisons
+        run: '"$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f415_trial.py "$RUNNER_TEMP/f415-trial"'
+      - name: Retain F4.15 synthetic comparisons
+        uses: actions/upload-artifact@v4
+        with:
+          name: f415-mobile
+          path: ${{ runner.temp }}/f415-trial
+          if-no-files-found: error
+          retention-days: 14
       - name: Check F4.14 selection, correction and return
         run: '"$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f414_trial.py "$RUNNER_TEMP/f414-trial"'
       - name: Retain F4.14 synthetic comparisons
