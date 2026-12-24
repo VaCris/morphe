@@ -61,6 +61,17 @@ class SemanticTests(unittest.TestCase):
     def test_control(self):
         self.assertEqual(len(matrix()),20)
 
+    def test_recovery_only_when_needed(self):
+        _,r=run(self.c,self.inv,[dict(self.good,unit="f-stops")])
+        self.assertEqual(r["recovery_query"],'film roll "remaining frames" "frames" count frames')
+        self.assertIsNone(run(self.c,self.inv,[self.good])[1]["recovery_query"])
+        self.inv[-1].pop("approved_measure")
+        self.assertIsNone(run(self.c,self.inv)[1]["recovery_query"])
+        c,inv=inputs(1)
+        _,r=run(c,inv,[dict(self.good,unit="millimetres",object="stitch-length")])
+        self.assertFalse(r["ranked"])
+        self.assertIn('"relative level"',r["recovery_query"])
+
     def test_noise(self):
         for change in [dict(unit="f-stops"),dict(object="aperture"),dict(action="set-aperture"),
                        dict(audience="dealers"),dict(action_evidence=" "),dict(unit_evidence=None),

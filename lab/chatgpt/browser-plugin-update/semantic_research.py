@@ -68,7 +68,7 @@ def semantic_plan(records, references, patterns, context, inventory, *, reviews=
     audience = context.get("public_audience")
     for region, audience_row, part in zip(prior["component_discovery"]["regions"],
                                          prior["audience_research"]["regions"], inventory, strict=True):
-        row = dict(status="withheld", queries=[], ranked=[], analogies=[],
+        row = dict(status="withheld", queries=[], recovery_query=None, ranked=[], analogies=[],
                    visual_gap=audience_row["visual_gap"], interaction_verified=False)
         rows.append(row)
         pair = part.get("public_measure")
@@ -85,6 +85,9 @@ def semantic_plan(records, references, patterns, context, inventory, *, reviews=
                 row["analogies"].append(dict(url=note[8], observation=note[9], limit=note[10],
                                              medium="diagram", date="2026-12-24"))
         row["ranked"] = qualify(key,audience,obj,unit,reviews)
+        if not row["ranked"]:
+            # A domain-neutral phrase needs a fresh reader and object review.
+            row["recovery_query"] = f'{obj} "{component}" "{unit}" {task}'.replace("-", " ")
         if row["ranked"]:
             use = row["ranked"][0]["use"]
             row["status"] = use
