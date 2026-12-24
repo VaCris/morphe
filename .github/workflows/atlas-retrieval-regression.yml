@@ -140,17 +140,19 @@ jobs:
           test -s "$temp/f410.zip"
           python3 -B tests/test_f411_component.py "$temp/beta2.zip" "$temp"
           test -s "$temp/f411.zip"
-          mkdir -p "$RUNNER_TEMP/f411-delivery"
-          cp "$temp/f411.zip" "$RUNNER_TEMP/f411-delivery/MORPHE-ChatGPT-v0.1.0-beta.3.11.zip"
-          cp "$temp/f411-discovery.json" "$RUNNER_TEMP/f411-delivery/ATLAS-RESULTADOS.json"
-          cp "$temp/f4-candidate/morphe-alpha-0.1.0-beta.3.tgz" "$RUNNER_TEMP/f411-delivery/"
-          cp "$temp/f48-mobile.json" "$RUNNER_TEMP/f411-delivery/"
-          (cd "$RUNNER_TEMP/f411-delivery"; sha256sum *.zip *.tgz *.json > SHA256SUMS; sha256sum -c SHA256SUMS)
-      - name: Retain tested beta.3.11 candidate
+          python3 -B tests/test_f412_research.py "$temp/beta2.zip" "$temp"
+          test -s "$temp/f412.zip"
+          mkdir -p "$RUNNER_TEMP/f412-delivery"
+          cp "$temp/f412.zip" "$RUNNER_TEMP/f412-delivery/MORPHE-ChatGPT-v0.1.0-beta.3.12.zip"
+          cp "$temp/f412-discovery.json" "$RUNNER_TEMP/f412-delivery/ATLAS-RESULTADOS.json"
+          cp "$temp/f4-candidate/morphe-alpha-0.1.0-beta.3.tgz" "$RUNNER_TEMP/f412-delivery/"
+          cp "$temp/f48-mobile.json" "$RUNNER_TEMP/f412-delivery/"
+          (cd "$RUNNER_TEMP/f412-delivery"; sha256sum *.zip *.tgz *.json > SHA256SUMS; sha256sum -c SHA256SUMS)
+      - name: Retain tested beta.3.12 candidate
         uses: actions/upload-artifact@v4
         with:
-          name: morphe-chatgpt-beta.3.11
-          path: ${{ runner.temp }}/f411-delivery
+          name: morphe-chatgpt-beta.3.12
+          path: ${{ runner.temp }}/f412-delivery
           if-no-files-found: error
           retention-days: 14
 
@@ -198,6 +200,15 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/morphe-venv"
           "$RUNNER_TEMP/morphe-venv/bin/pip" install playwright==1.56.0 Pillow==11.3.0 beautifulsoup4==4.13.4
           "$RUNNER_TEMP/morphe-venv/bin/python" -m playwright install --with-deps chromium
+      - name: Check F4.12 visual research and measured reading orders
+        run: '"$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f412_trial.py "$RUNNER_TEMP/f412-trial"'
+      - name: Retain F4.12 synthetic comparisons
+        uses: actions/upload-artifact@v4
+        with:
+          name: f412-mobile
+          path: ${{ runner.temp }}/f412-trial
+          if-no-files-found: error
+          retention-days: 14
       - name: Check F4.11 component diversity and task preservation
         run: '"$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f411_trial.py "$RUNNER_TEMP/f411-trial"'
       - name: Retain F4.11 synthetic comparisons
