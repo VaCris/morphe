@@ -43,3 +43,9 @@ See [F4.5 state retrieval](F4.5-STATE-RETRIEVAL.md).
 See [F4.6 identity retrieval and diversity](F4.6-IDENTITY-DIVERSITY.md): six scoped textual routes, fresh synthetic browser trial and reproducible beta.3.6; independent model/human review remains pending.
 
 See [F4.7 visual retrieval](F4.7-VISUAL-RETRIEVAL.md): scoped wide observations, component-state and viewport gaps, matched controls and reproducible beta.3.7. No new release implied.
+
+F4.20: review source access and exact task relevance at rank 3, bounded alternate
+operator queries, strict state qualification, matched synthetic browser journeys
+and reproducible beta.3.20 skills-only package. See
+[F4.20 relevance research](../lab/chatgpt/browser-plugin-update/RELEVANCE-RESEARCH.md).
+No promotion or release implied; independent installed-model and human review pending.
