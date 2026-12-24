@@ -136,17 +136,19 @@ jobs:
           test -s "$temp/f48.zip"
           python3 -B tests/test_f49_primary.py "$temp/beta2.zip" "$temp"
           test -s "$temp/f49.zip"
-          mkdir -p "$RUNNER_TEMP/f49-delivery"
-          cp "$temp/f49.zip" "$RUNNER_TEMP/f49-delivery/MORPHE-ChatGPT-v0.1.0-beta.3.9.zip"
-          cp "$temp/f49-primary.json" "$RUNNER_TEMP/f49-delivery/ATLAS-RESULTADOS.json"
-          cp "$temp/f4-candidate/morphe-alpha-0.1.0-beta.3.tgz" "$RUNNER_TEMP/f49-delivery/"
-          cp "$temp/f48-mobile.json" "$RUNNER_TEMP/f49-delivery/"
-          (cd "$RUNNER_TEMP/f49-delivery"; sha256sum *.zip *.tgz *.json > SHA256SUMS; sha256sum -c SHA256SUMS)
-      - name: Retain tested beta.3.9 candidate
+          python3 -B tests/test_f410_adaptive.py "$temp/beta2.zip" "$temp"
+          test -s "$temp/f410.zip"
+          mkdir -p "$RUNNER_TEMP/f410-delivery"
+          cp "$temp/f410.zip" "$RUNNER_TEMP/f410-delivery/MORPHE-ChatGPT-v0.1.0-beta.3.10.zip"
+          cp "$temp/f410-discovery.json" "$RUNNER_TEMP/f410-delivery/ATLAS-RESULTADOS.json"
+          cp "$temp/f4-candidate/morphe-alpha-0.1.0-beta.3.tgz" "$RUNNER_TEMP/f410-delivery/"
+          cp "$temp/f48-mobile.json" "$RUNNER_TEMP/f410-delivery/"
+          (cd "$RUNNER_TEMP/f410-delivery"; sha256sum *.zip *.tgz *.json > SHA256SUMS; sha256sum -c SHA256SUMS)
+      - name: Retain tested beta.3.10 candidate
         uses: actions/upload-artifact@v4
         with:
-          name: morphe-chatgpt-beta.3.9
-          path: ${{ runner.temp }}/f49-delivery
+          name: morphe-chatgpt-beta.3.10
+          path: ${{ runner.temp }}/f410-delivery
           if-no-files-found: error
           retention-days: 14
 
@@ -243,6 +245,15 @@ jobs:
         with:
           name: f48-matched-continuity
           path: ${{ runner.temp }}/f48-trial
+          if-no-files-found: error
+          retention-days: 14
+      - name: Check F4.10 isolated holdout layouts and interactions
+        run: '"$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f410_trial.py "$RUNNER_TEMP/f410-trial"'
+      - name: Retain F4.10 synthetic comparisons
+        uses: actions/upload-artifact@v4
+        with:
+          name: f410-mobile
+          path: ${{ runner.temp }}/f410-trial
           if-no-files-found: error
           retention-days: 14
       - name: Retain F4.7 synthetic component evidence
