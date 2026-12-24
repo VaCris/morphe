@@ -132,15 +132,17 @@ jobs:
           test -s "$temp/f46.zip"
           python3 -B tests/test_f47_visual_retrieval.py "$temp/beta2.zip" "$temp"
           test -s "$temp/f47.zip"
-          mkdir -p "$RUNNER_TEMP/f47-delivery"
-          cp "$temp/f47.zip" "$RUNNER_TEMP/f47-delivery/MORPHE-ChatGPT-v0.1.0-beta.3.7.zip"
-          cp "$temp/f47-matched.json" "$RUNNER_TEMP/f47-delivery/ATLAS-RESULTADOS.json"
-          (cd "$RUNNER_TEMP/f47-delivery"; sha256sum MORPHE-ChatGPT-v0.1.0-beta.3.7.zip > SHA256SUMS)
-      - name: Retain tested beta.3.7 candidate
+          python3 -B tests/test_f48_mobile.py "$temp/beta2.zip" "$temp"
+          test -s "$temp/f48.zip"
+          mkdir -p "$RUNNER_TEMP/f48-delivery"
+          cp "$temp/f48.zip" "$RUNNER_TEMP/f48-delivery/MORPHE-ChatGPT-v0.1.0-beta.3.8.zip"
+          cp "$temp/f48-mobile.json" "$RUNNER_TEMP/f48-delivery/ATLAS-RESULTADOS.json"
+          (cd "$RUNNER_TEMP/f48-delivery"; sha256sum MORPHE-ChatGPT-v0.1.0-beta.3.8.zip > SHA256SUMS)
+      - name: Retain tested beta.3.8 candidate
         uses: actions/upload-artifact@v4
         with:
-          name: morphe-chatgpt-beta.3.7
-          path: ${{ runner.temp }}/f47-delivery
+          name: morphe-chatgpt-beta.3.8
+          path: ${{ runner.temp }}/f48-delivery
           if-no-files-found: error
           retention-days: 14
 
@@ -230,6 +232,15 @@ jobs:
         run: |
           set -Eeuo pipefail
           "$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f47_component_trial.py --output "$RUNNER_TEMP/f47-components"
+      - name: Check F4.8 matched mobile workflow continuity
+        run: '"$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f48_trial.py "$RUNNER_TEMP/f48-trial"'
+      - name: Retain F4.8 synthetic comparisons
+        uses: actions/upload-artifact@v4
+        with:
+          name: f48-matched-continuity
+          path: ${{ runner.temp }}/f48-trial
+          if-no-files-found: error
+          retention-days: 14
       - name: Retain F4.7 synthetic component evidence
         uses: actions/upload-artifact@v4
         with:
