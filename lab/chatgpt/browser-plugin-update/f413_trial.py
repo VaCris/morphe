@@ -43,7 +43,7 @@ figure img{display:block;position:absolute;width:200%;height:100%;top:0;left:0}
 .shop h1{font:400 clamp(44px,6.7vw,96px)/.98 serif;letter-spacing:-.05em}
 .shop small{font:italic 20px serif;letter-spacing:0}.shop figure{grid-column:2;grid-row:1/3;width:min(100%,42vh);margin:auto;border-radius:4px 42% 4px 4px}
 .shop figure img{left:-100%}.shop button{width:100%;display:flex;justify-content:space-between;align-items:center;font:21px serif;border-bottom:1px solid #a99880;padding:8px 14px}
-.shop output{font:18px sans-serif;border-left:3px solid #a67e43;padding:5px 10px;margin:8px 0}
+.shop button span{font:14px sans-serif}.shop output{font:18px sans-serif;border-left:3px solid #a67e43;padding:5px 10px;margin:8px 0}
 .stage output{padding-bottom:12px}
 .post output{margin-top:0;color:#9b321c}
 .glass output{border-left:2px solid;padding-left:12px;margin:12px 0}.shop section{align-self:start}
@@ -92,7 +92,7 @@ def page_html(name,photo=None):
     elif name=="glass":
         body=image("Vidrio incandescente en la caña de soplado")+'<section><small>HORNO 04 / VISITAS</small><h1 data-part="title">Vidrio en vivo</h1>'+nav+out+'<p data-part="task">Cada demostración de soplado dura unos 20 minutos.</p></section>'
     else:
-        rows=buttons(lambda i,v:f'<button>{v}<span aria-hidden="true">›</span></button>')
+        rows=buttons(lambda i,v:f'<button>{v}<span aria-hidden="true"></span></button>')
         body='<header><small>Casa de cuerdas</small><h1 data-part="title">El taller</h1><p data-part="task">Elige la parte de tu violín que quieres revisar.</p></header>'+image("Detalle del puente y las cuerdas del violín")+'<section><div data-part="control">'+rows+'</div>'+out+'</section>'
     script="""
 const buttons=Array.from(document.querySelectorAll('button'))
@@ -101,7 +101,7 @@ function show(i){
  const result=document.querySelector('output')
  if(document.body.className==='shop'){
    buttons[i].insertAdjacentElement('afterend',result)
-   buttons.forEach((b,j)=>{b.querySelector('span').textContent=i===j?'−':'+'})
+   buttons.forEach((b,j)=>{b.querySelector('span').textContent=i===j?'Selección':''})
  }
  result.textContent=values[i]
  const marks=document.getElementById('marks')
