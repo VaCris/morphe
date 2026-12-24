@@ -34,7 +34,7 @@ def brief_queries(key):
     # Deduplicate whole phrases rather than dropping words from a technical term.
     def join(*phrases):
         return " ".join(dict.fromkeys(p.replace("-"," ") for p in phrases))
-    return [join(sector,intent,component,"worked example"),
+    return [join(sector,page,intent,component,"worked example"),
             join(sector,page,task,component,platform,{"selected":"change selection",
                  "open":"return to selection","default":"example"}.get(state,state))]
 

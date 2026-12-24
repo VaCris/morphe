@@ -37,6 +37,7 @@ def matrix():
                 assert new["visual_gap"] and not new["quality_verified"]
                 assert len(new["leads"])==int(i==0 or (c==1 and i==1 and d=="wide"))
                 assert all(q.startswith(old["key"][0]+" ") for q in new["queries"])
+                assert all(old["key"][1].replace("-"," ") in q for q in new["queries"])
                 assert old["key"][4].replace("-"," ") in new["queries"][1]
                 rows.append(dict(key=old["key"],prior_queries=old["queries"],**new))
     return rows
