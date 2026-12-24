@@ -43,7 +43,10 @@ figure img{display:block;position:absolute;width:200%;height:100%;top:0;left:0}
 .shop h1{font:400 clamp(44px,6.7vw,96px)/.98 serif;letter-spacing:-.05em}
 .shop small{font:italic 20px serif;letter-spacing:0}.shop figure{grid-column:2;grid-row:1/3;width:min(100%,42vh);margin:auto;border-radius:4px 42% 4px 4px}
 .shop figure img{left:-100%}.shop button{width:100%;display:flex;justify-content:space-between;align-items:center;font:21px serif;border-bottom:1px solid #a99880;padding:8px 14px}
-.shop output{font:18px sans-serif}.shop section{align-self:start}
+.shop output{font:18px sans-serif;border-left:3px solid #a67e43;padding:5px 10px;margin:8px 0}
+.stage output{padding-bottom:12px}
+.post output{margin-top:0;color:#9b321c}
+.glass output{border-left:2px solid;padding-left:12px;margin:12px 0}.shop section{align-self:start}
 @media(max-width:700px){
 body{font-size:16px}main{margin:4vh auto}h1{font-size:36px}small{margin-bottom:12px;font-size:12px}p{margin:11px 0}
 output{font-size:18px;margin-top:14px}.rock td,.rock th{padding:5px 3px;font-size:15px}
@@ -82,20 +85,25 @@ def page_html(name,photo=None):
         <rect x="15" y="12" width="360" height="189" fill="#242658"/><rect x="28" y="24" width="334" height="163" fill="#ffc686"/>
         <circle cx="259" cy="97" r="58" fill="#c83c1f"/><path d="M28 160L134 49L242 178L306 136L362 164V187H28Z" fill="#45518b"/>
         <path d="M83 103L134 49L183 108L139 82L125 96L114 86Z" fill="white"/>{holes}<g id="marks"></g></svg>
-        <p data-part="task">Alinea las marcas rojas con las muescas. Tramo ampliado de 20 mm.</p>"""+nav+out
+        """+out+nav+'<p data-part="task">Alinea las marcas rojas con las muescas. Tramo ampliado de 20 mm.</p>'
     elif name=="stage":
         rows=buttons(lambda i,v:'<button class="row"><strong>'+v+'</strong><time>'+['18:30','19:30','20:30'][i]+'</time><span>'+['45 min','70 min','60 min'][i]+'</span><time>'+['19:15','20:40','21:30'][i]+'</time></button>')
-        body='<small>VÉRTICE / DANZA CONTEMPORÁNEA</small><h1 data-part="title">Una noche</h1><p data-part="task">Elige una función que termine antes de las 21:00.</p><div data-part="control">'+rows+'</div>'+out
+        body='<small>VÉRTICE / DANZA CONTEMPORÁNEA</small><h1 data-part="title">Una noche</h1><p data-part="task">Elige una función que termine antes de las 21:00.</p>'+out+'<div data-part="control">'+rows+'</div>'
     elif name=="glass":
-        body=image("Vidrio incandescente en la caña de soplado")+'<section><small>HORNO 04 / VISITAS</small><h1 data-part="title">Vidrio en vivo</h1><p data-part="task">Elige tu sesión de soplado. Cada demostración dura unos 20 minutos.</p>'+nav+out+'</section>'
+        body=image("Vidrio incandescente en la caña de soplado")+'<section><small>HORNO 04 / VISITAS</small><h1 data-part="title">Vidrio en vivo</h1>'+nav+out+'<p data-part="task">Cada demostración de soplado dura unos 20 minutos.</p></section>'
     else:
-        rows=buttons(lambda i,v:f'<button>{v}<span aria-hidden="true">+</span></button>')
+        rows=buttons(lambda i,v:f'<button>{v}<span aria-hidden="true">›</span></button>')
         body='<header><small>Casa de cuerdas</small><h1 data-part="title">El taller</h1><p data-part="task">Elige la parte de tu violín que quieres revisar.</p></header>'+image("Detalle del puente y las cuerdas del violín")+'<section><div data-part="control">'+rows+'</div>'+out+'</section>'
     script="""
 const buttons=Array.from(document.querySelectorAll('button'))
 function show(i){
  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
- document.querySelector('output').textContent=values[i]
+ const result=document.querySelector('output')
+ if(document.body.className==='shop'){
+   buttons[i].insertAdjacentElement('afterend',result)
+   buttons.forEach((b,j)=>{b.querySelector('span').textContent=i===j?'−':'+'})
+ }
+ result.textContent=values[i]
  const marks=document.getElementById('marks')
  if(marks)marks.innerHTML=Array.from({length:i+10},(_,j)=>'<circle cx="'+(30+j*360/(10+i))+'" cy="201" r="5" fill="#bd391a"/>').join('')
 }
@@ -123,12 +131,12 @@ def run(out):
                 p.evaluate("()=>{window.presses=0;document.addEventListener('click',e=>{if(e.target.closest('button'))window.presses++})}")
                 travel={}
                 for step,i in enumerate([0,2,0,1,2,0]):
+                    prior_count=p.evaluate("window.presses")
                     if step in (1,2,3):
-                        count=p.evaluate("window.presses")
                         b=buttons.nth(i).bounding_box()
                         p.touchscreen.tap(b['x']+b['width']/2,b['y']+b['height']/2)
                         if step in (1,2):
-                            travel["tap-last" if step==1 else "tap-first"]=p.evaluate("window.presses")-count
+                            travel["tap-last" if step==1 else "tap-first"]=p.evaluate("window.presses")-prior_count
                     if step==4:
                         buttons.nth(1).focus()
                         p.keyboard.press("Tab")
@@ -137,6 +145,8 @@ def run(out):
                         p.keyboard.press("Shift+Tab")
                         p.keyboard.press("Shift+Tab")
                         p.keyboard.press("Space")
+                    if step in (4,5):
+                        travel["key-last" if step==4 else "key-first"]=p.evaluate("window.presses")-prior_count
                     assert not errors and p.locator('output').inner_text()==expected[i],(name,w,i,errors)
                     assert buttons.nth(i).get_attribute('aria-pressed')=='true'
                     if step>=4:
@@ -150,14 +160,20 @@ def run(out):
                      minTarget:Math.min(...nodes('button').map(e=>Math.min(b(e).height,b(e).width)))}
                     }""")
                     assert not m['overflow'] and not m['clipped'] and m['minTarget']>=44,(name,w,m)
+                    if name=='shop':
+                        assert buttons.nth(i).evaluate("e=>e.nextElementSibling.tagName==='OUTPUT'")
+                    if name=='stage':
+                        assert p.locator('time').all_text_contents()==['18:30','19:15','19:30','20:40','20:30','21:30']
                     if name=='post' and i==2:
                         assert p.evaluate("""()=>[...document.querySelectorAll('.slot')].every((s,j)=>['cx','cy'].every(k=>s.getAttribute(k)===document.querySelectorAll('#marks circle')[j].getAttribute(k)))""")
                     rows.append(dict(sector=name,viewport=[w,h],step=step,value=expected[i],**m))
                     if step==0:
-                        batch.append(dict(**rows[-1],control="direct",detail="inline"))
+                        # Keep a common control class. Count only actual nested detail separately.
+                        attached=p.locator('output').evaluate("e=>e.previousElementSibling?.tagName==='BUTTON'")
+                        batch.append(dict(**rows[-1],control="direct",detail="attached" if attached else "inline"))
                     if step in (0,1):
                         p.screenshot(path=out/f"{name}-{w}-{step}.png")
-                paths[f"{name}-{w}"]=compare_paths({"tap-last":1,"tap-first":1},travel)
+                paths[f"{name}-{w}"]=compare_paths({"tap-last":1,"tap-first":1,"key-last":1,"key-first":1},travel)
                 assert not paths[f"{name}-{w}"]
                 session=p.context.new_cdp_session(p)
                 session.send("DOM.enable")
