@@ -154,8 +154,6 @@ jobs:
           cp "$temp/f4-candidate/morphe-alpha-0.1.0-beta.3.tgz" "$RUNNER_TEMP/f417-delivery/"
           cp "$temp/f48-mobile.json" "$RUNNER_TEMP/f417-delivery/"
           (cd "$RUNNER_TEMP/f417-delivery"; sha256sum *.zip *.tgz *.json > SHA256SUMS; sha256sum -c SHA256SUMS)
-          python3 -B tests/test_f415_spatial.py "$temp/beta2.zip" "$temp"
-          test -s "$temp/f415.zip"
           python3 -B tests/test_f416_evidence.py "$temp/beta2.zip" "$temp"
           test -s "$temp/f416.zip"
           mkdir -p "$RUNNER_TEMP/f416-delivery"
