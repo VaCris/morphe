@@ -25,7 +25,27 @@ Keep main and the beta.2 tag and assets unchanged during development. Each phase
 | F2 | Context-aware reference and synthesis quality | Comparable sector-specific control/treatment experiments; no fabricated or overgeneralized evidence |
 | F3 | Cross-runtime and ChatGPT skill parity | Independent prompts, resource integrity, rollback, limitations documented |
 | F4 | Release candidate verification | Reviewed regression results, reproducible packages, explicit maintainer release decision |
+| F4.1 | Section-level research and identity correction | Five synthetic context cases, comparative real typography/interaction checks, portable candidate ZIP, independent actual-model and human review pending before promotion |
+| F4.2 | Sector-first references, contextual geometry and composition | 12 contextual fixtures and matched browser control/treatment trial; preserve previous gates, independently regenerate in actual installed runtime and obtain human acceptance before promotion |
 
-See [F0 stabilization](F0-STABILIZATION.md). See [F1 ATLAS retrieval](F1-ATLAS-RETRIEVAL.md) for its matched synthetic evaluation and additive contract. See [F2 contextual transfer](F2-CONTEXTUAL-TRANSFERS.md) for its scoped synthesis contract, matched control/treatment and limits. See [F3 cross-runtime parity](F3-CROSS-RUNTIME-PARITY.md) for the read-only portable contract and skills-only candidate. These are development priorities, not a claim of completed behavioral promotion.
+| F4.3 | Contextual photography, art direction and composition | Explicit media-purpose lanes, typed gaps, matched retrieval/legacy checks and reproducible beta.3.3; installed-runtime and aesthetic acceptance pending |
+| F4.4 | Contextual maturity and section-level evidence, responsive continuity | Eight typed textual routes, 12 legacy controls, matched responsive fixture, reproducible beta.3.4; independent model/human acceptance pending |
+| F4.5 | Section/task/state retrieval | State-specific typed guidance and public query facets; matched 19 roles, 12 preserved legacy contexts and deterministic beta.3.5; installed-model review pending |
+
+See [F0 stabilization](F0-STABILIZATION.md). See [F1 ATLAS retrieval](F1-ATLAS-RETRIEVAL.md) for its matched synthetic evaluation and additive contract. See [F2 contextual transfer](F2-CONTEXTUAL-TRANSFERS.md) for its scoped synthesis contract, matched control/treatment and limits. See [F3 cross-runtime parity](F3-CROSS-RUNTIME-PARITY.md) for the read-only portable contract and skills-only candidate. See [F4 candidate verification](F4-BETA3-CANDIDATE.md) for reproducible artifacts, rollback and the independent installed-account gate. See [F4.2 contextual identity and geometry](F4.2-CONTEXTUAL-GEOMETRY.md). See [F4.3 contextual art direction](F4.3-ART-DIRECTION.md). These are development priorities, not a claim of completed behavioral promotion.
 
 Start with Markdown, JSONL and Git; use Python standard library for local tooling, and browser tooling only when needed. Consider SQLite or MCP only after demonstrated constraints. Do not build speculative infrastructure before validating behavior.
+
+See [F4.4 contextual maturity](F4.4-CONTEXTUAL-MATURITY.md).
+
+See [F4.5 state retrieval](F4.5-STATE-RETRIEVAL.md).
+
+See [F4.6 identity retrieval and diversity](F4.6-IDENTITY-DIVERSITY.md): six scoped textual routes, fresh synthetic browser trial and reproducible beta.3.6; independent model/human review remains pending.
+
+See [F4.7 visual retrieval](F4.7-VISUAL-RETRIEVAL.md): scoped wide observations, component-state and viewport gaps, matched controls and reproducible beta.3.7. No new release implied.
+
+F4.20: review source access and exact task relevance at rank 3, bounded alternate
+operator queries, strict state qualification, matched synthetic browser journeys
+and reproducible beta.3.20 skills-only package. See
+[F4.20 relevance research](../lab/chatgpt/browser-plugin-update/RELEVANCE-RESEARCH.md).
+No promotion or release implied; independent installed-model and human review pending.

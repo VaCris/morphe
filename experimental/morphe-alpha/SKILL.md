@@ -3,7 +3,7 @@ name: morphe-alpha
 description: Use when designing, redesigning, implementing or reviewing web interfaces, particularly when generic visual patterns, irrelevant copy, sector fit or preservation of existing functionality matter.
 ---
 
-# MORPHÉ — 0.1.0-beta.2
+# MORPHÉ — 0.1.0-beta.3 (development candidate)
 
 This is a candidate for local experiments, not a validated production skill. Deliver the requested outcome; do not stop at research or a plan. Respect user scope and runtime permissions.
 

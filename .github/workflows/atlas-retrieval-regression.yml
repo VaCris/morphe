@@ -43,7 +43,7 @@ jobs:
         shell: bash
         run: |
           set -Eeuo pipefail
-          node --test tests/*.mjs 2>&1 | tee "$RUNNER_TEMP/root-node.log"
+          node --test --test-reporter=tap tests/*.mjs 2>&1 | tee "$RUNNER_TEMP/root-node.log"
           python3 scripts/verify_regression_baseline.py root_node "$RUNNER_TEMP/root-node.log"
       - name: Pack and install from the actual distribution
         shell: bash
@@ -107,6 +107,149 @@ jobs:
             --output "$temp/beta2.zip"
           echo "5d38fbe7697bd3f1af32901b951aa52813c49c90e1f71f4cc8829089539b36fa  $temp/beta2.zip" | sha256sum -c -
           python3 -B tests/test_f3_runtime_parity.py "$temp/beta2.zip" "$temp"
+          curl --fail --location --silent --show-error --retry 2 --max-time 90 \
+            "https://github.com/VaCris/morphe/releases/download/v0.1.0-beta.2/morphe-alpha-0.1.0-beta.2.tgz" \
+            --output "$temp/beta2.tgz"
+          echo "3555f63f83794c4327f0b156538009d4da1ce402d228f2b073a66d33524470a0  $temp/beta2.tgz" | sha256sum -c -
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -B scripts/verify_beta3_candidate.py \
+            --old-tgz "$temp/beta2.tgz" --old-zip "$temp/beta2.zip" \
+            --out "$temp/f4-candidate" --source-revision "$GITHUB_SHA"
+          ( cd "$temp/f4-candidate"; sha256sum -c SHA256SUMS )
+          python3 -B tests/test_f41_context.py "$temp/beta2.zip" "$temp"
+          test -s "$temp/f41.zip"
+          python3 -B tests/test_f42_context.py "$temp/beta2.zip" "$temp"
+          test -s "$temp/f42.zip"
+          python3 -B tests/test_f43_art_direction.py "$temp/beta2.zip" "$temp"
+          test -s "$temp/f43.zip"
+          python3 -B tests/test_f43_license.py "$temp/beta2.zip" "$temp"
+          test -s "$temp/f43-license.zip"
+          python3 -B tests/test_f44_maturity.py "$temp/beta2.zip" "$temp"
+          test -s "$temp/f44.zip"
+          python3 -B tests/test_f45_state_retrieval.py "$temp/beta2.zip" "$temp"
+          test -s "$temp/f45.zip"
+          python3 -B tests/test_f46_identity_retrieval.py "$temp/beta2.zip" "$temp"
+          test -s "$temp/f46.zip"
+          python3 -B tests/test_f47_visual_retrieval.py "$temp/beta2.zip" "$temp"
+          test -s "$temp/f47.zip"
+          python3 -B tests/test_f48_mobile.py "$temp/beta2.zip" "$temp"
+          test -s "$temp/f48.zip"
+          python3 -B tests/test_f49_primary.py "$temp/beta2.zip" "$temp"
+          test -s "$temp/f49.zip"
+          python3 -B tests/test_f410_adaptive.py "$temp/beta2.zip" "$temp"
+          test -s "$temp/f410.zip"
+          python3 -B tests/test_f411_component.py "$temp/beta2.zip" "$temp"
+          test -s "$temp/f411.zip"
+          python3 -B tests/test_f412_research.py "$temp/beta2.zip" "$temp"
+          test -s "$temp/f412.zip"
+          python3 -B tests/test_f413_audience.py "$temp/beta2.zip" "$temp"
+          test -s "$temp/f413.zip"
+          python3 -B tests/test_f414_semantic.py "$temp/beta2.zip" "$temp"
+          test -s "$temp/f414.zip"
+          python3 -B tests/test_f416_evidence.py "$temp/beta2.zip" "$temp"
+          test -s "$temp/f416.zip"
+          python3 -B tests/test_f417_viewport.py "$temp/beta2.zip" "$temp"
+          test -s "$temp/f417.zip"
+          mkdir -p "$RUNNER_TEMP/f417-delivery"
+          cp "$temp/f417.zip" "$RUNNER_TEMP/f417-delivery/MORPHE-ChatGPT-v0.1.0-beta.3.17.zip"
+          cp "$temp/f417-discovery.json" "$RUNNER_TEMP/f417-delivery/ATLAS-RESULTADOS.json"
+          cp "$temp/f4-candidate/morphe-alpha-0.1.0-beta.3.tgz" "$RUNNER_TEMP/f417-delivery/"
+          cp "$temp/f48-mobile.json" "$RUNNER_TEMP/f417-delivery/"
+          (cd "$RUNNER_TEMP/f417-delivery"; sha256sum *.zip *.tgz *.json > SHA256SUMS; sha256sum -c SHA256SUMS)
+          python3 -B tests/test_f418_precision.py "$temp/beta2.zip" "$temp"
+          test -s "$temp/f418.zip"
+          mkdir -p "$RUNNER_TEMP/f418-delivery"
+          cp "$temp/f418.zip" "$RUNNER_TEMP/f418-delivery/MORPHE-ChatGPT-v0.1.0-beta.3.18.zip"
+          cp "$temp/f418-discovery.json" "$RUNNER_TEMP/f418-delivery/ATLAS-RESULTADOS.json"
+          cp "$temp/f4-candidate/morphe-alpha-0.1.0-beta.3.tgz" "$RUNNER_TEMP/f418-delivery/"
+          cp "$temp/f48-mobile.json" "$RUNNER_TEMP/f418-delivery/"
+          (cd "$RUNNER_TEMP/f418-delivery"; sha256sum *.zip *.tgz *.json > SHA256SUMS; sha256sum -c SHA256SUMS)
+          python3 -B tests/test_f419_staged.py "$temp/beta2.zip" "$temp"
+          test -s "$temp/f419.zip"
+          mkdir -p "$RUNNER_TEMP/f419-delivery"
+          cp "$temp/f419.zip" "$RUNNER_TEMP/f419-delivery/MORPHE-ChatGPT-v0.1.0-beta.3.19.zip"
+          cp "$temp/f419-discovery.json" "$RUNNER_TEMP/f419-delivery/ATLAS-RESULTADOS.json"
+          (cd "$RUNNER_TEMP/f419-delivery"; sha256sum *.zip *.json > SHA256SUMS; sha256sum -c SHA256SUMS)
+          python3 -B tests/test_f420_relevance.py "$temp/beta2.zip" "$temp"
+          mkdir -p "$RUNNER_TEMP/f420-delivery"
+          cp "$temp/f420.zip" "$RUNNER_TEMP/f420-delivery/MORPHE-ChatGPT-v0.1.0-beta.3.20.zip"
+          cp "$temp/f420-relevance.json" "$RUNNER_TEMP/f420-delivery/ATLAS-RESULTADOS.json"
+          (cd "$RUNNER_TEMP/f420-delivery"; sha256sum *.zip *.json > SHA256SUMS; sha256sum -c SHA256SUMS)
+          mkdir -p "$RUNNER_TEMP/f416-delivery"
+          cp "$temp/f416.zip" "$RUNNER_TEMP/f416-delivery/MORPHE-ChatGPT-v0.1.0-beta.3.16.zip"
+          cp "$temp/f416-discovery.json" "$RUNNER_TEMP/f416-delivery/ATLAS-RESULTADOS.json"
+          cp "$temp/f4-candidate/morphe-alpha-0.1.0-beta.3.tgz" "$RUNNER_TEMP/f416-delivery/"
+          cp "$temp/f48-mobile.json" "$RUNNER_TEMP/f416-delivery/"
+          (cd "$RUNNER_TEMP/f416-delivery"; sha256sum *.zip *.tgz *.json > SHA256SUMS; sha256sum -c SHA256SUMS)
+          python3 -B tests/test_f415_spatial.py "$temp/beta2.zip" "$temp"
+          test -s "$temp/f415.zip"
+          mkdir -p "$RUNNER_TEMP/f415-delivery"
+          cp "$temp/f415.zip" "$RUNNER_TEMP/f415-delivery/MORPHE-ChatGPT-v0.1.0-beta.3.15.zip"
+          cp "$temp/f415-discovery.json" "$RUNNER_TEMP/f415-delivery/ATLAS-RESULTADOS.json"
+          cp "$temp/f4-candidate/morphe-alpha-0.1.0-beta.3.tgz" "$RUNNER_TEMP/f415-delivery/"
+          cp "$temp/f48-mobile.json" "$RUNNER_TEMP/f415-delivery/"
+          (cd "$RUNNER_TEMP/f415-delivery"; sha256sum *.zip *.tgz *.json > SHA256SUMS; sha256sum -c SHA256SUMS)
+          mkdir -p "$RUNNER_TEMP/f414-delivery"
+          cp "$temp/f414.zip" "$RUNNER_TEMP/f414-delivery/MORPHE-ChatGPT-v0.1.0-beta.3.14.zip"
+          cp "$temp/f414-discovery.json" "$RUNNER_TEMP/f414-delivery/ATLAS-RESULTADOS.json"
+          cp "$temp/f4-candidate/morphe-alpha-0.1.0-beta.3.tgz" "$RUNNER_TEMP/f414-delivery/"
+          cp "$temp/f48-mobile.json" "$RUNNER_TEMP/f414-delivery/"
+          (cd "$RUNNER_TEMP/f414-delivery"; sha256sum *.zip *.tgz *.json > SHA256SUMS; sha256sum -c SHA256SUMS)
+      - name: Retain tested beta.3.14 candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: morphe-chatgpt-beta.3.14
+          path: ${{ runner.temp }}/f414-delivery
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Retain tested beta.3.16 candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: morphe-chatgpt-beta.3.16
+          path: ${{ runner.temp }}/f416-delivery
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Retain tested beta.3.15 candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: morphe-chatgpt-beta.3.15
+          path: ${{ runner.temp }}/f415-delivery
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Retain tested beta.3.17 candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: morphe-chatgpt-beta.3.17
+          path: ${{ runner.temp }}/f417-delivery
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Retain tested beta.3.20 candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: morphe-chatgpt-beta.3.20
+          path: ${{ runner.temp }}/f420-delivery
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Retain tested beta.3.19 candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: morphe-chatgpt-beta.3.19
+          path: ${{ runner.temp }}/f419-delivery
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Retain tested beta.3.18 candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: morphe-chatgpt-beta.3.18
+          path: ${{ runner.temp }}/f418-delivery
+          if-no-files-found: error
+          retention-days: 14
 
   portable:
     name: Complete portable ATLAS and history suite
@@ -152,6 +295,105 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/morphe-venv"
           "$RUNNER_TEMP/morphe-venv/bin/pip" install playwright==1.56.0 Pillow==11.3.0 beautifulsoup4==4.13.4
           "$RUNNER_TEMP/morphe-venv/bin/python" -m playwright install --with-deps chromium
+      - name: Check F4.20 synthetic pointer, keyboard and touch journeys
+        run: '"$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f420_trial.py "$RUNNER_TEMP/f420-trial"'
+      - name: Retain F4.20 synthetic comparisons
+        uses: actions/upload-artifact@v4
+        with:
+          name: f420-journeys
+          path: ${{ runner.temp }}/f420-trial
+          if-no-files-found: error
+          retention-days: 14
+      - name: Check F4.19 differentiated composition and journey equivalence
+        run: '"$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f419_trial.py "$RUNNER_TEMP/f419-trial"'
+      - name: Retain F4.19 synthetic comparisons
+        uses: actions/upload-artifact@v4
+        with:
+          name: f419-composition
+          path: ${{ runner.temp }}/f419-trial
+          if-no-files-found: error
+          retention-days: 14
+      - name: Check F4.18 orientation, accessibility and editorial comparisons
+        run: '"$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f418_trial.py "$RUNNER_TEMP/f418-trial"'
+      - name: Retain F4.18 synthetic comparisons
+        uses: actions/upload-artifact@v4
+        with:
+          name: f418-mobile
+          path: ${{ runner.temp }}/f418-trial
+          if-no-files-found: error
+          retention-days: 14
+      - name: Check F4.17 viewport, structural and editorial comparisons
+        run: '"$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f417_trial.py "$RUNNER_TEMP/f417-trial"'
+      - name: Retain F4.17 synthetic comparisons
+        uses: actions/upload-artifact@v4
+        with:
+          name: f417-mobile
+          path: ${{ runner.temp }}/f417-trial
+          if-no-files-found: error
+          retention-days: 14
+      - name: Check F4.16 component, desktop and crop comparisons
+        run: '"$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f416_trial.py "$RUNNER_TEMP/f416-trial"'
+      - name: Retain F4.16 synthetic comparisons
+        uses: actions/upload-artifact@v4
+        with:
+          name: f416-mobile
+          path: ${{ runner.temp }}/f416-trial
+          if-no-files-found: error
+          retention-days: 14
+      - name: Check F4.15 spatial and journey comparisons
+        run: '"$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f415_trial.py "$RUNNER_TEMP/f415-trial"'
+      - name: Retain F4.15 synthetic comparisons
+        uses: actions/upload-artifact@v4
+        with:
+          name: f415-mobile
+          path: ${{ runner.temp }}/f415-trial
+          if-no-files-found: error
+          retention-days: 14
+      - name: Check F4.14 selection, correction and return
+        run: '"$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f414_trial.py "$RUNNER_TEMP/f414-trial"'
+      - name: Retain F4.14 synthetic comparisons
+        uses: actions/upload-artifact@v4
+        with:
+          name: f414-mobile
+          path: ${{ runner.temp }}/f414-trial
+          if-no-files-found: error
+          retention-days: 14
+      - name: Check F4.13 audience, action budgets, type and media
+        run: '"$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f413_trial.py "$RUNNER_TEMP/f413-trial"'
+      - name: Retain F4.13 synthetic comparisons
+        uses: actions/upload-artifact@v4
+        with:
+          name: f413-mobile
+          path: ${{ runner.temp }}/f413-trial
+          if-no-files-found: error
+          retention-days: 14
+      - name: Check F4.12 visual research and measured reading orders
+        run: '"$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f412_trial.py "$RUNNER_TEMP/f412-trial"'
+      - name: Retain F4.12 synthetic comparisons
+        uses: actions/upload-artifact@v4
+        with:
+          name: f412-mobile
+          path: ${{ runner.temp }}/f412-trial
+          if-no-files-found: error
+          retention-days: 14
+      - name: Check F4.11 component diversity and task preservation
+        run: '"$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f411_trial.py "$RUNNER_TEMP/f411-trial"'
+      - name: Retain F4.11 synthetic comparisons
+        uses: actions/upload-artifact@v4
+        with:
+          name: f411-mobile
+          path: ${{ runner.temp }}/f411-trial
+          if-no-files-found: error
+          retention-days: 14
+      - name: Check F4.10 isolated holdout layouts and interactions
+        run: '"$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f410_trial.py "$RUNNER_TEMP/f410-trial"'
+      - name: Retain F4.10 synthetic comparisons
+        uses: actions/upload-artifact@v4
+        with:
+          name: f410-mobile
+          path: ${{ runner.temp }}/f410-trial
+          if-no-files-found: error
+          retention-days: 14
       - name: Run opt-in CORE realization browser tests
         env:
           MORPHE_REALIZATION_DOM_TESTS: '1'
@@ -169,6 +411,68 @@ jobs:
           set -Eeuo pipefail
           "$RUNNER_TEMP/morphe-venv/bin/python" -B scripts/test_core.py 2>&1 | tee "$RUNNER_TEMP/rc1.log"
           python3 "$GITHUB_WORKSPACE/scripts/verify_regression_baseline.py" rc1 "$RUNNER_TEMP/rc1.log"
+      - name: Run F4.1 controlled multi-typology visual trial
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          "$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f41_visual_trial.py --output "$RUNNER_TEMP/f41-visual"
+      - name: Run F4.2 matched geometry and interaction trial
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          "$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f42_visual_trial.py --output "$RUNNER_TEMP/f42-visual"
+      - name: Run F4.4 matched responsive and keyboard trial
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          "$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f44_responsive_trial.py --output "$RUNNER_TEMP/f44-responsive"
+      - name: Run F4.6 fresh synthetic multi-typology trial
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          "$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f46_fresh_trial.py --output "$RUNNER_TEMP/f46-fresh"
+      - name: Run F4.7 synthetic component state and keyboard trial
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          "$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f47_component_trial.py --output "$RUNNER_TEMP/f47-components"
+      - name: Check F4.8 matched mobile workflow continuity
+        run: '"$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f48_trial.py "$RUNNER_TEMP/f48-trial"'
+      - name: Retain F4.8 synthetic comparisons
+        uses: actions/upload-artifact@v4
+        with:
+          name: f48-matched-continuity
+          path: ${{ runner.temp }}/f48-trial
+          if-no-files-found: error
+          retention-days: 14
+      - name: Retain F4.7 synthetic component evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: f47-component-evidence
+          path: ${{ runner.temp }}/f47-components
+          if-no-files-found: error
+          retention-days: 14
+      - name: Retain F4.6 synthetic trial measurements
+        uses: actions/upload-artifact@v4
+        with:
+          name: f46-fresh-evidence
+          path: ${{ runner.temp }}/f46-fresh/results.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Retain F4.4 synthetic responsive measurements
+        uses: actions/upload-artifact@v4
+        with:
+          name: f44-responsive-evidence
+          path: ${{ runner.temp }}/f44-responsive
+          if-no-files-found: error
+          retention-days: 14
+      - name: Retain synthetic F4.2 screenshots and measurements
+        uses: actions/upload-artifact@v4
+        with:
+          name: f42-visual-evidence
+          path: ${{ runner.temp }}/f42-visual
+          if-no-files-found: error
+          retention-days: 14
       - name: Run browser-enabled portable suite
         working-directory: lab/chatgpt/v0.3.0-atlas-integration/morphe
         env:

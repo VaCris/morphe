@@ -1,0 +1,13 @@
+# F4.2 — sector-first identity and contextual retrieval
+
+Use for substantial design and redesign before F4.1 preflight. This supplements the historical ATLAS guides; do not change exact REF/VIS/PAT applicability, the 59-source registry, CORE or approved brand constraints.
+
+1. Inventory actual region, task, state, device and public audience. Redact confidential details before search. Do not equate sector with style: a public banking landing and a trading dashboard need different evidence even in the same industry.
+2. Start with first-party sector peers for **the actual role**. Use the table below as research targets, not as proof of visual fit. Search with sector + page + intent + audience + region/task/state. Inspect the exact relevant page, including alternatives and counterexamples. If unavailable, label gap; do not fill with generic inspiration or infer fonts/geometry from text.
+3. Consult historical exact REF/VIS/PAT separately using ATLAS-TRANSFERS. A page REF can only inform page context, never every section; PAT requires exact section plus sector/page/intent. No new canonical ID or observation from a lead.
+4. Use generic libraries only as functional/type backup. Rank eligible sources by the actual page/task topics first, then relevant role topic priority; for identity use actual product shell references alongside type exploration (e.g. operations-table -> records, dashboard -> metrics, onboarding -> onboarding-progress, event listing -> catalog). For marketing/portfolio/catalog pages prefer sector/editorial comparison and typography; reserve an independent typography lead. Do not assign a fixed font, color, corner radius or style to a sector. Repeated sources are permitted if different observed examples and a clear rationale support the use.
+5. For every section record chosen and rejected targets, exact observed URL/role/date/kind, principle, original adaptation, contraindications and concrete verification. Distinguish text observation, actual viewport capture, actual interaction, and unverified discovery. Use original design if no match; label uncertainty. Never claim quality from ranking.
+
+## Scope and fallback priority
+
+The table is a lookup of known first-party research targets retrieved as text on 2026-12-23. It does not assert current content, interaction, visual evidence or reuse rights. Unlisted combinations need fresh sector research; do not substitute nearest sector. Unknown roles need explicit research question. Use role eligibility, exclusive SRC-023 / SRC-047, and typed transfer restrictions from ATLAS-SECTION-RESEARCH and ATLAS-TRANSFERS.

@@ -20,6 +20,8 @@ MORPHÉ es una Agent Skill y un proyecto de investigación de código abierto pa
 
 > **Estado:** pre-release publicada **[v0.1.0-beta.2](https://github.com/VaCris/morphe/releases/tag/v0.1.0-beta.2)**, 22 de diciembre de 2026; experimental, no certificada para producción. Consulta [Releases](https://github.com/VaCris/morphe/releases) para los artefactos publicados y [v0.1.0-beta.1](https://github.com/VaCris/morphe/releases/tag/v0.1.0-beta.1) para la primera beta y reversión.
 
+> Desarrollo: **candidato v0.1.0-beta.3**, no publicado. Consulta [validación y reversión F4](docs/F4-BETA3-CANDIDATE.md). Las instrucciones de descarga publicadas corresponden a beta.2.
+
 ## Principios
 
 - El contenido y la tarea determinan la composición; los cambios cosméticos no sustituyen decisiones estructurales.

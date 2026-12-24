@@ -32,3 +32,20 @@ The candidate manifest is beta.3 for development testing only; the published rel
 package version remain beta.2. Never overwrite a baseline or candidate. Roll back by retaining the
 original beta.2 ZIP; no session data is migrated. Import and independent fresh-chat behavior tests
 of this candidate are still pending, and publishing requires explicit maintainer review.
+
+## F4.1 section and identity candidate
+
+Use [F4.1](../../../docs/F4.1-SECTION-IDENTITY.md) and `build_f41.py` for the
+separate 0.1.0-beta.3.1 ChatGPT candidate. It pin-checks the regenerated original
+beta.3 ZIP, adds three static guides, and preserves the F3 router, catalog and
+transfer resources byte-for-byte. No change to CORE, release or original ZIP.
+
+## F4.2 candidate (beta.3.2)
+
+Build with `python3 lab/chatgpt/browser-plugin-update/build_f42.py --base-zip <pinned-beta2.zip> --output <new-path.zip>`. The immutable beta.3.1 control is reconstructed and verified before adding the two portable guides. Run `python3 -m unittest discover -s tests -p test_f42_context.py -v` and `python3 tests/test_f42_context.py <pinned-beta2.zip> <new-output-dir>`. The controlled browser trial uses `f42_visual_trial.py --output <dir>` with the pinned CI Playwright environment. Run the complete existing regression workflow; no fixture is evidence of independent installed model generation or human approval.
+
+### F4.6
+See [identity diversity protocol](../../../docs/F4.6-IDENTITY-DIVERSITY.md). Build with `python3 -B build_f46.py --base-zip pinned-beta2.zip --output MORPHE-ChatGPT-v0.1.0-beta.3.6.zip`. The previous candidate remains the immediate rollback; published beta.2 unchanged.
+
+### F4.7
+See [visual retrieval](../../../docs/F4.7-VISUAL-RETRIEVAL.md). Build with `python3 -B build_f47.py --base-zip pinned-beta2.zip --output MORPHE-ChatGPT-v0.1.0-beta.3.7.zip`. Test `python3 -B tests/test_f47_visual_retrieval.py <pinned-beta2.zip> <new-output-dir>` from repository root. CI retains the candidate for manual import; retain beta.3.6 for immediate rollback.
