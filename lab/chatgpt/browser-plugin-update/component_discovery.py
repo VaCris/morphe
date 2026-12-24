@@ -19,6 +19,7 @@ def valid_view(view, device):
     return (isinstance(view, list) and len(view) == 2
             and all(type(x) is int and x > 0 for x in view)
             and ((device == "narrow" and view[0] <= 480)
+                 or (device == "tablet" and 481 <= view[0] <= 1023)
                  or (device == "wide" and view[0] >= 1024)))
 
 

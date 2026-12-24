@@ -30,7 +30,7 @@ OBSERVATIONS = (
 
 def brief_queries(key):
     sector,page,intent,role,task,state,device,component=key
-    platform={"narrow":"mobile","wide":"desktop","responsive":"web"}[device]
+    platform={"narrow":"mobile","wide":"desktop","responsive":"web","tablet":"tablet"}[device]
     # Deduplicate whole phrases rather than dropping words from a technical term.
     def join(*phrases):
         return " ".join(dict.fromkeys(p.replace("-"," ") for p in phrases))

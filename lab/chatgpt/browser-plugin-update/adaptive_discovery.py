@@ -37,7 +37,7 @@ def code(value):
 def research_queries(key):
     """Keep exact facets in matching. Avoid internal UI labels in public searches."""
     sector,page,intent,role,task,state,device=key
-    platform={"narrow":"mobile","wide":"desktop","responsive":"web"}[device]
+    platform={"narrow":"mobile","wide":"desktop","responsive":"web","tablet":"tablet"}[device]
     section={"hero":"","choice":"options","detail":"details","input":"entry"}.get(role,role)
     issue={"default":"limitations","selected":"change selection","open":"close",
            "empty":"no results","invalid":"validation","error":"recovery"}.get(state,state)

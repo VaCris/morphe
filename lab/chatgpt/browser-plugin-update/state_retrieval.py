@@ -5,7 +5,7 @@ from contextual_geometry import alias
 MONITOR = ("infrastructure-monitoring","operations-dashboard","monitor-health")
 CULTURE = ("arts-culture","exhibition-page","discover-exhibition")
 CONTEXTS = frozenset(tuple(t[:3]) for t in TARGETS)
-DEVICES = ("responsive","narrow","wide")
+DEVICES = ("responsive","narrow","wide","tablet")
 # Stable route IDs, scope, role, task code, actual/public state, source kind, URL, reviewed observation.
 # None scope is strictly functional guidance, never a sector peer.
 G = "https://grafana.com/docs/grafana/latest/"
@@ -52,3 +52,4 @@ def state_plan(records,references,patterns,context,inventory):
             public_query=query,query_status="ready" if query else "manual_or_missing_public_facets",
             legacy_text_scope="page_or_role_only_not_state_evidence"))
     return {**old,"state_retrieval":{"schema":"morphe.atlas.state-retrieval/1","regions":regions,"quality_verified":False}}
+

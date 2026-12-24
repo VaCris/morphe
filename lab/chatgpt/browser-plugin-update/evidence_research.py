@@ -40,7 +40,7 @@ def evidence_plan(records,references,patterns,context,inventory,*,reviews=(),ret
         retry=[]
         if not old["interaction_verified"] and permitted:
             if retry_reviews is None:
-                device={"narrow":"mobile","wide":"desktop","responsive":"web"}[key[6]]
+                device={"narrow":"mobile","wide":"desktop","responsive":"web","tablet":"tablet"}[key[6]]
                 row["retry"]=f'"{key[0]}" {alias} {obj} {unit} {device}'.replace("-"," ")
             else:
                 retry=qualify(*args,retry_reviews)

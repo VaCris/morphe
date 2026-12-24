@@ -1,5 +1,6 @@
 """Offline decision checks for manually inspected evidence. No external requests."""
 from adaptive_discovery import code
+from component_discovery import valid_view
 from audience_research import audience_plan, compare_paths
 from task_research import rank_sources
 
@@ -41,7 +42,7 @@ def qualify(key, audience, obj, unit, records):
             use = "analogy"
         if medium in ("screen", "interaction") and present(r, "visual_observation"):
             size = r.get("viewport")
-            if (isinstance(size, list) and len(size)==2 and all(type(x) is int and x>0 for x in size)
+            if (valid_view(size,key[6])
                     and r.get("observed_device")==key[6] and r.get("observed_state")==key[5]
                     and r.get("viewport_reviewed") is True):
                 use = "screen"

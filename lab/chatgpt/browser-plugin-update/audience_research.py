@@ -43,7 +43,7 @@ def audience_plan(records, references, patterns, context, inventory, *, candidat
         if not all(code(x) for x in key):
             continue
         sector, page, intent, role, task, state, device, part = key
-        platform = {"narrow":"mobile","wide":"desktop","responsive":"web"}[device]
+        platform = {"narrow":"mobile","wide":"desktop","responsive":"web","tablet":"tablet"}[device]
         def phrase(*parts):
             return " ".join(dict.fromkeys(x.replace("-", " ") for x in parts))
         # Keep broad discovery independent of the component-specific refinement.

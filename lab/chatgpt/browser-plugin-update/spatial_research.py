@@ -39,7 +39,7 @@ def spatial_plan(records,references,patterns,context,inventory,*,reviews=(),cand
         else:
             row.update(status="inspect",query=(
                 f'"{s}" {page} {audience} {component} {task} {obj} {unit} {state} '
-                + ("mobile" if device=="narrow" else "desktop")).replace("-"," "),
+                + {"narrow":"mobile","wide":"desktop","tablet":"tablet","responsive":"web"}[device]).replace("-"," "),
                 retry=f'"{s}" {obj} "{component}" "{unit}" {task}'.replace("-"," "))
     return {**plan,"spatial_research":dict(schema="morphe.atlas.spatial/1",regions=rows)}
 
