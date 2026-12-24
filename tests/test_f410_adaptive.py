@@ -82,6 +82,20 @@ class TestAdaptive(unittest.TestCase):
                 r,_=run_case(*args,candidates=[record],**opts)
                 self.assertFalse(r["targets"] or r["queries"])
 
+    def test_public_language(self):
+        for scope,_,_ in UNSEEN:
+            mobile=run_case(scope,"hero",scope[2],"default")[0]["queries"]
+            wide=run_case(scope,"hero",scope[2],"default","wide")[0]["queries"]
+            self.assertEqual(mobile[0],wide[0])
+            self.assertIn("mobile limitations",mobile[1])
+            self.assertIn("desktop limitations",wide[1])
+            for q in mobile+wide:
+                self.assertFalse(set(q.split()) & {"hero","narrow","wide","default"})
+                self.assertEqual(len(q.split()),len(set(q.split())))
+            detail=run_case(scope,"detail","open-summary","open","narrow","modal-detail")[0]
+            self.assertIn("details mobile close",detail["queries"][1])
+            self.assertFalse(detail["targets"])
+
     def test_existing(self):
         for _,scope,role,task,state,*_ in ROUTES:
             r,_=run_case(scope,role,task,state)

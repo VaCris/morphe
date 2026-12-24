@@ -34,6 +34,18 @@ WORDS = re.compile(r"[a-z]+(?:-[a-z]+){0,6}")
 def code(value):
     return isinstance(value,str) and len(value)<=64 and bool(WORDS.fullmatch(value))
 
+def research_queries(key):
+    """Keep exact facets in matching. Avoid internal UI labels in public searches."""
+    sector,page,intent,role,task,state,device=key
+    platform={"narrow":"mobile","wide":"desktop","responsive":"web"}[device]
+    section={"hero":"","choice":"options","detail":"details","input":"entry"}.get(role,role)
+    issue={"default":"limitations","selected":"change selection","open":"close",
+           "empty":"no results","invalid":"validation","error":"recovery"}.get(state,state)
+    def terms(*parts):
+        return " ".join(dict.fromkeys(" ".join(parts).replace("-"," ").split()))
+    return [terms(sector,page,intent,"official guide"),
+            terms(page,task,section,platform,issue,"help")]
+
 def reviewed(candidates, key):
     """Only separately reviewed text records with identical facets are eligible."""
     result = {}
@@ -91,8 +103,7 @@ def adaptive_plan(records,references,patterns,context,inventory,*,candidates=())
                 item.get("approved_discovery_facets")==list(key[3:])):
             hits=reviewed(candidates,key)+hits
             if not hits:
-                term=" ".join(key).replace("-"," ")
-                row["queries"]=[term+" official guide",term+" service help constraints"]
+                row["queries"]=research_queries(key)
         row["targets"]=list({x["url"].rstrip("/"):x for x in reversed(hits)}.values())[::-1]
     return {**old,"adaptive_discovery":dict(schema="morphe.atlas.adaptive/1",regions=rows)}
 
