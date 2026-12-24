@@ -55,7 +55,10 @@ def matrix():
         assert exhausted["best"]["url"]==fact["url"] and exhausted["pending"] is None
         recovered=go([fact],[batch(control,[]),batch(empty,[live])]);assert recovered["interaction"]
         assert go([fact],[dict(batch(control,[live]),query="unapproved query")])["status"]=="invalid-rounds"
-        assert go([fact],[batch(control,[live]),batch(empty,[live])])["status"]=="invalid-rounds"
+        extra=go([fact],[batch(control,[live]),batch(empty,[live])])
+        assert extra["status"]=="invalid-rounds" and not extra["interaction"] and extra["best"]["url"]==fact["url"]
+        corrupt=go(batches=[f,dict(batch(nextrow,[live]),query="unapproved")])
+        assert corrupt["status"]=="invalid-rounds" and corrupt["best"] is None and not corrupt["interaction"]
         patches=[dict(source_kind="listing"),dict(source_kind="report"),dict(observed_component="other"),
                  dict(observed_action="other"),dict(observation_id=""),dict(observed_state="wrong"),
                  dict(viewport=[0,800]),dict(reviewed=False)]

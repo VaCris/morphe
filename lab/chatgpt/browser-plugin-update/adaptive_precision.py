@@ -87,4 +87,7 @@ def staged_plan(records,references,patterns,context,inventory,*,reviews=(),round
             row.update(status="invalid-rounds",pending=None)
         elif row["pending"] is None and not row["interaction"] and row["status"]!="invalid-rounds":
             row["status"]="exhausted" if not row["best"] else "retain"
+        if row["status"]=="invalid-rounds":
+            # A malformed transcript cannot authorize a fresh transfer.
+            row.update(best=old["best"],interaction=old["interaction"],pending=None,completed=[])
     return {**prior,"staged_research":dict(schema="morphe.atlas.staged/1",regions=rows)}
