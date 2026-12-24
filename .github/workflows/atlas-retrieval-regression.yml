@@ -196,6 +196,15 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/morphe-venv"
           "$RUNNER_TEMP/morphe-venv/bin/pip" install playwright==1.56.0 Pillow==11.3.0 beautifulsoup4==4.13.4
           "$RUNNER_TEMP/morphe-venv/bin/python" -m playwright install --with-deps chromium
+      - name: Check F4.10 isolated holdout layouts and interactions
+        run: '"$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f410_trial.py "$RUNNER_TEMP/f410-trial"'
+      - name: Retain F4.10 synthetic comparisons
+        uses: actions/upload-artifact@v4
+        with:
+          name: f410-mobile
+          path: ${{ runner.temp }}/f410-trial
+          if-no-files-found: error
+          retention-days: 14
       - name: Run opt-in CORE realization browser tests
         env:
           MORPHE_REALIZATION_DOM_TESTS: '1'
@@ -245,15 +254,6 @@ jobs:
         with:
           name: f48-matched-continuity
           path: ${{ runner.temp }}/f48-trial
-          if-no-files-found: error
-          retention-days: 14
-      - name: Check F4.10 isolated holdout layouts and interactions
-        run: '"$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f410_trial.py "$RUNNER_TEMP/f410-trial"'
-      - name: Retain F4.10 synthetic comparisons
-        uses: actions/upload-artifact@v4
-        with:
-          name: f410-mobile
-          path: ${{ runner.temp }}/f410-trial
           if-no-files-found: error
           retention-days: 14
       - name: Retain F4.7 synthetic component evidence
