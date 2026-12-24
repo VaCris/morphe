@@ -134,15 +134,19 @@ jobs:
           test -s "$temp/f47.zip"
           python3 -B tests/test_f48_mobile.py "$temp/beta2.zip" "$temp"
           test -s "$temp/f48.zip"
-          mkdir -p "$RUNNER_TEMP/f48-delivery"
-          cp "$temp/f48.zip" "$RUNNER_TEMP/f48-delivery/MORPHE-ChatGPT-v0.1.0-beta.3.8.zip"
-          cp "$temp/f48-mobile.json" "$RUNNER_TEMP/f48-delivery/ATLAS-RESULTADOS.json"
-          (cd "$RUNNER_TEMP/f48-delivery"; sha256sum MORPHE-ChatGPT-v0.1.0-beta.3.8.zip > SHA256SUMS)
-      - name: Retain tested beta.3.8 candidate
+          python3 -B tests/test_f49_primary.py "$temp/beta2.zip" "$temp"
+          test -s "$temp/f49.zip"
+          mkdir -p "$RUNNER_TEMP/f49-delivery"
+          cp "$temp/f49.zip" "$RUNNER_TEMP/f49-delivery/MORPHE-ChatGPT-v0.1.0-beta.3.9.zip"
+          cp "$temp/f49-primary.json" "$RUNNER_TEMP/f49-delivery/ATLAS-RESULTADOS.json"
+          cp "$temp/f4-candidate/morphe-alpha-0.1.0-beta.3.tgz" "$RUNNER_TEMP/f49-delivery/"
+          cp "$temp/f48-mobile.json" "$RUNNER_TEMP/f49-delivery/"
+          (cd "$RUNNER_TEMP/f49-delivery"; sha256sum *.zip *.tgz *.json > SHA256SUMS; sha256sum -c SHA256SUMS)
+      - name: Retain tested beta.3.9 candidate
         uses: actions/upload-artifact@v4
         with:
-          name: morphe-chatgpt-beta.3.8
-          path: ${{ runner.temp }}/f48-delivery
+          name: morphe-chatgpt-beta.3.9
+          path: ${{ runner.temp }}/f49-delivery
           if-no-files-found: error
           retention-days: 14
 
