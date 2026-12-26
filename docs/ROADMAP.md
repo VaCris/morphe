@@ -87,3 +87,10 @@ footprint, multiple editorial subjects, full focus and error recovery; start tra
 at actual scroll offsets. Matched ORBITAL/ESTUARIO/REMIENDO fixtures and a deterministic
 skills-only beta.3.26 candidate. See [F4.26 visual integrity](../lab/chatgpt/browser-plugin-update/VISUAL-INTEGRITY.md).
 Independent installed-model and human review remain pending; no release implied.
+
+F4.27: qualify settled sequential focus in both directions, avoid unsolicited scroll
+and preserve the editor value/caret. Compare matched selector/result/confirmation
+segments separately while preserving meaningful focal footprint. See
+[F4.27 focus and proximity](../lab/chatgpt/browser-plugin-update/FOCUS-PROXIMITY.md).
+Matched CALCE/ORILLA/UMBRAL are diagnostic fixtures, not independent model evidence.
+The candidate is beta.3.27; no release or integration implied.
