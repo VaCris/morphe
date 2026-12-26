@@ -5,3 +5,13 @@
 .seeds{--bg:#f8f5ec;--ink:#243929;--muted:#4e6654;--accent:#22553c;--button:#fff;--rule:#b6c4ae;--selected:#e0ead7;--radius:21px;--body:Work;--display:Work;--meta:Work;--focus:#9d431f}.seeds .brand{font-weight:600;color:#22553c;letter-spacing:-.06em}.seeds h1{font-size:clamp(2.6rem,4.7vw,5.1rem);max-width:11ch;letter-spacing:-.065em}.seeds .layout{grid-template-columns:.8fr 1.2fr;grid-template-areas:"intro work";gap:clamp(24px,6vw,100px)}.seeds .choice{border-bottom:1px solid var(--rule);border-radius:8px 8px 0 0;padding:12px 14px;min-height:60px}.seeds .work h2{border-bottom:1px solid var(--rule);padding-bottom:8px}.seeds.v24 .choice{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 18px;gap:10px}.seeds.v24 .choice-detail{grid-column:2}.seeds.v24 .mark{grid-column:3;grid-row:1}.seeds.v24 .choice[aria-pressed=true]{border-left:3px solid var(--accent)}.seeds .actions{margin-top:10px}
 @media(max-width:700px){main{padding:0 18px}.brand{padding:14px 0 12px}.layout,.weave.v23 .layout,.weave.v24 .layout,.glass .layout,.glass.v24 .layout,.seeds .layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "media" "work";padding:22px 0;gap:16px}.weave h1,.weave.v24 h1{font-size:clamp(2.3rem,7vw,3.7rem)}.weave.v23 .sample{aspect-ratio:1.7}.weave.v24 .sample{aspect-ratio:2.4}.weave.v24 .layout{gap:10px}.weave.v24 figcaption{margin-top:4px}.weave.v24 .eyebrow{margin-bottom:6px}.weave.v24 h1{margin-bottom:8px}.weave.v24 .brand{padding-bottom:10px}.glass h1{font-size:clamp(2.8rem,9vw,4.2rem)}.glass .media img{aspect-ratio:2.1}.glass.v24 .media img{aspect-ratio:1.5}.glass.v24 .layout{gap:12px}.glass.v24 .eyebrow{margin-bottom:8px}.glass.v24 h1{margin-bottom:6px}.seeds .layout{grid-template-areas:"intro" "work";gap:24px}.seeds h1{font-size:clamp(2.5rem,8vw,4rem);max-width:12ch}.seeds.v24 .choice{grid-template-columns:minmax(0,1fr) 16px;gap:0 8px}.seeds.v24 .choice-detail{grid-column:1}.seeds.v24 .mark{grid-column:2;grid-row:1/3}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* Holdout correction: keep the original control, repair treatment only. */
+.v24 .brand{flex-wrap:wrap;overflow-wrap:anywhere}.v24 .brand>*{min-width:0}.v24 .edition{overflow-wrap:anywhere}
+.v24 #save,.v24 #reset{max-width:100%;overflow-wrap:anywhere}
+@media(max-width:700px){
+ .weave.v24 #choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .weave.v24 .choice{min-width:0;overflow-wrap:anywhere;padding:8px}
+ .weave.v24 .choice:last-child{grid-column:1/-1}
+ .glass.v24 .choice,.seeds.v24 .choice{min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:350px){.glass.v24 .media img{aspect-ratio:1.65}}
