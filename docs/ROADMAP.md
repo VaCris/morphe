@@ -58,3 +58,9 @@ across six sectors and seven viewport configurations. See
 The beta.3.21 package is a skills-only candidate; live installed-model and human
 review remain pending. Main and beta.2 remain protected.
 
+
+F4.22: preserve F4.21 evidence and separately inspect state/consequence coherence,
+explicit media role, restoration, narrow task access, and matched structural
+alternatives. See [F4.22 state coherence](../lab/chatgpt/browser-plugin-update/STATE-COHERENCE.md).
+Synthetic tests and deterministic skills-only beta.3.22 are technical gates;
+independent installed-model and human evaluation remain pending. No release implied.
