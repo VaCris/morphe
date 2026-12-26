@@ -64,3 +64,20 @@ explicit media role, restoration, narrow task access, and matched structural
 alternatives. See [F4.22 state coherence](../lab/chatgpt/browser-plugin-update/STATE-COHERENCE.md).
 Synthetic tests and deterministic skills-only beta.3.22 are technical gates;
 independent installed-model and human evaluation remain pending. No release implied.
+
+F4.23: separate editorial purpose and scoped source review from prior evidence;
+predeclare control/media visibility and proximity budgets, preserve meaningful
+context, compare equivalent functional structures and exercise rendered input,
+focus and text-size stress. See [F4.23 editorial balance](../lab/chatgpt/browser-plugin-update/EDITORIAL-BALANCE.md).
+The skills-only beta.3.23 candidate retains previous controls. Independent
+installed-model generation and human visual acceptance remain pending.
+
+F4.24: preserve previous evidence; qualify same-observation control/result and consequence
+evidence, compare state-specific proximity and actual focal footprint, exercise sequential
+keyboard and 200% root text-size stress. See [F4.24 task/media proximity](../lab/chatgpt/browser-plugin-update/TASK-MEDIA-PROXIMITY.md).
+No change to published beta.2; independent installed-model and human review remain pending.
+
+F4.25: additive journey evidence and actual interaction scroll, preserve focal aspect and
+editorial spacing, stress long labels and translated content; matched fixtures and deterministic
+beta.3.25 candidate. See [F4.25 task continuity](../lab/chatgpt/browser-plugin-update/TASK-CONTINUITY.md).
+No independent model or human approval implied.
