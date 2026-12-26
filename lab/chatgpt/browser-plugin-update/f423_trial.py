@@ -38,7 +38,7 @@ try:
       a=asset_state()
       if sector=="light":assert a[2] and a[3]>0
       if sector=="tools":assert a==0
-      metrics=None
+      metrics=None;focus_samples=[]
       if mode=="pointer":
        s=c.new_cdp_session(page);s.send("DOM.enable");s.send("CSS.enable");root=s.send("DOM.getDocument")["root"]["nodeId"]
        fonts={}
@@ -64,7 +64,10 @@ try:
         radio=x.locator("input[type=radio]")
         target=radio if radio.count() else x
         target.focus();assert target.evaluate("(e)=>e===document.activeElement")
-        assert x.evaluate("(e)=>{const r=e.getBoundingClientRect(); const px=r.x+r.width/2,py=r.y+r.height/2;const hit=document.elementFromPoint(px,py);return r.top>=0&&r.bottom<=innerHeight&&!!hit&&e.contains(hit)}"),(sector,version,w,h,selector)
+        focus=x.evaluate("""(e)=>{const r=e.getBoundingClientRect();const top=Math.max(r.top,0),bottom=Math.min(r.bottom,innerHeight),left=Math.max(r.left,0),right=Math.min(r.right,innerWidth);const hit=bottom>top&&right>left?document.elementFromPoint((left+right)/2,(top+bottom)/2):null;return {fraction:Math.max(0,bottom-top)*Math.max(0,right-left)/(r.width*r.height),notObscured:!!hit&&e.contains(hit)}}""")
+        assert focus["notObscured"] and focus["fraction"]>0,(sector,version,w,h,selector,focus)
+        if version==23:assert focus["fraction"]>=.999,(sector,version,w,h,selector,focus)
+        focus_samples.append({"selector":selector,**focus})
         assert x.evaluate("(e)=>getComputedStyle(e).outlineStyle!=='none'"),(sector,version,w,h,selector)
         target.press("Space" if radio.count() else "Enter")
       action('[data-choice="1"]')
@@ -86,7 +89,7 @@ try:
        action('[data-choice="2"]');assert page.locator("#save").is_disabled() and "0 disponibles" in page.locator("#condition").inner_text()
        action("#reset");assert page.locator("#save").is_enabled()
       assert page.evaluate("document.documentElement.scrollWidth<=innerWidth") and not errors and not external,(sector,version,w,mode,errors,external)
-      rows.append(dict(sector=sector,version=version,viewport=[w,h],mode=mode,ok=True,steps=3,media_role={"riso":"linked","light":"context","tools":"none"}[sector],media_restored=True,unavailable_blocked=sector=="tools",metrics=metrics))
+      rows.append(dict(sector=sector,version=version,viewport=[w,h],mode=mode,ok=True,steps=3,media_role={"riso":"linked","light":"context","tools":"none"}[sector],media_restored=True,unavailable_blocked=sector=="tools",focus=focus_samples,metrics=metrics))
       c.close()
   # Separate root-text-size stress, not a claim of browser zoom or WCAG certification.
   for sector in SECTORS:

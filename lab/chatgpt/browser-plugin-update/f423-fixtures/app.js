@@ -21,3 +21,6 @@ function refresh(){let d=DATA[sector],item=d.items[selected];main.querySelectorA
 document.addEventListener("change",e=>{if(e.target.matches("input[name=inventory]")){pick(Number(e.target.value));refresh()}});
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.sector&&Object.hasOwn(DATA,b.dataset.sector)){sector=b.dataset.sector;reset();render()}else if(b.dataset.version){version=Number(b.dataset.version);render()}else if(b.dataset.choice!==undefined){pick(Number(b.dataset.choice));refresh()}else if(b.id==="save"){save();refresh()}else if(b.id==="reset"){reset();refresh()}});
 render();
+
+// Keep keyboard focus fully in view in the treatment, without sticky overlays.
+document.addEventListener("focusin",e=>{if(version!==23||!e.target.matches(":focus-visible")||!main.contains(e.target))return;const el=e.target.closest(".option")||e.target;const r=el.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)el.scrollIntoView({block:"nearest",inline:"nearest",behavior:"instant"});});
