@@ -57,13 +57,13 @@ def proximity_gap(key,view,record,role):
     expected=[("Tab",x) for x in order]+[("Shift+Tab",x) for x in reversed(order[:-1])]
     if [(x.get("direction"),x.get("target")) for x in seq]!=expected:return "wrong-focus-order"
     for s in seq:
-        if s.get("reviewed") is not True or s.get("observation_id")!=r["observation_id"] or s.get("viewport")!=view:return "cross-focus-observation"
+        if s.get("reviewed") is not True or s.get("observation_id")!=r["observation_id"] or s.get("viewport")!=view or s.get("key")!=key or s.get("role")!=role or s.get("action")!=record.get("observed_action"):return "cross-focus-observation"
         gap=settled_focus(view,s)
         if gap:return gap
     if role=="linked":
         a,b=r.get("control"),r.get("candidate")
         for x in (a,b):
-            if not isinstance(x,dict) or x.get("key")!=key or x.get("viewport")!=view or x.get("state")!=record.get("after") or x.get("action")!=record.get("observed_action") or x.get("reviewed") is not True or not text(x.get("observation_id")) or not text(x.get("locator")):return "wrong-proximity-scope"
+            if not isinstance(x,dict) or x.get("key")!=key or x.get("viewport")!=view or x.get("role")!=role or x.get("state")!=record.get("after") or x.get("action")!=record.get("observed_action") or x.get("reviewed") is not True or not text(x.get("observation_id")) or not text(x.get("locator")):return "wrong-proximity-scope"
         if b["observation_id"]!=r["observation_id"]:return "cross-proximity-observation"
         previous=record["integrity_review"]["footprint"]
         if previous["control"]!=a.get("focal") or previous["candidate"]!=b.get("focal"):return "cross-footprint"

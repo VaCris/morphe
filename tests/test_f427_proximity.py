@@ -45,12 +45,12 @@ def matrix():
                 return result['focus_proximity']['reviewed_at_3']
             assert audit([valid])==1
             bad=[dict(valid,focus_proximity_review=None)]
-            for k,v in [('reviewed',False),('key',['other']),('viewport',[1,1]),('observation_id','wrong'),('role','wrong'),('action','wrong'),('sequence',seq[:-1]),('sequence',list(reversed(seq))),('order',['choice','note','note'])]:
+            for k,v in [('reviewed',False),('key',['other']),('viewport',[1,1]),('observation_id','wrong'),('role','wrong'),('action','wrong'),('sequence',seq[:-1]),('sequence',list(reversed(seq))),('order',['choice','note','note']),('order',['choice',{'invalid':True}])]:
                 bad.append(dict(valid,focus_proximity_review=dict(x,**{k:v})))
-            for k,v in [('settled',False),('active_after','wrong'),('active_before','wrong'),('reviewed',False),('viewport',[1,1]),('observation_id','wrong'),('direction','Shift+Tab'),('unchanged_value',False),('unchanged_selection',False),('hits',[True]*4+[False]),('outline',False),('after_scroll',130),('reveal','nearest'),('after_rect',[10,view[1]-5,90,30]),('before_rect',[10,0,90,view[1]+1])]:
+            for k,v in [('settled',False),('active_after','wrong'),('active_before','wrong'),('reviewed',False),('viewport',[1,1]),('observation_id','wrong'),('direction','Shift+Tab'),('key',['wrong']),('role','wrong'),('action','wrong'),('unchanged_value',False),('unchanged_selection',False),('hits',[True]*4+[False]),('outline',False),('after_scroll',130),('reveal','nearest'),('after_rect',[10,view[1]-5,90,30]),('before_rect',[10,0,90,view[1]+1])]:
                 q=copy.deepcopy(seq);q[0][k]=v;bad.append(dict(valid,focus_proximity_review=dict(x,sequence=q)))
             if role=='linked':
-                for k,v in [('observation_id','other'),('viewport',[1,1]),('state','wrong'),('focal',[0,0,200,200]),('result',[0,300,90,30]),('confirm',[0,300,90,30])]:
+                for k,v in [('observation_id','other'),('viewport',[1,1]),('state','wrong'),('role','wrong'),('focal',[0,0,200,200]),('result',[0,300,90,30]),('confirm',[0,300,90,30])]:
                     bad.append(dict(valid,focus_proximity_review=dict(x,candidate=dict(b,**{k:v}))))
                 bad.append(dict(valid,focus_proximity_review=dict(x,budget=dict(x['budget'],max_segments=[1,1]))))
             assert all(audit([m])==0 for m in bad)

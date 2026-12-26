@@ -63,12 +63,12 @@ def journey(p,sector,v,w,h,mode):
 def stress(p,s,v,w,h,percent,long):
  p.goto(url+f'?sector={s}&version={v}');p.evaluate(f'document.documentElement.style.fontSize="{percent}%"')
  if long:p.evaluate("""()=>{document.querySelectorAll('.choice-detail').forEach((e,i)=>e.textContent=['Gemeinschaftsarchivierungsdokument','Mehrfarbendruckregistrierungsposition','TraditionelleSalzgewinnungsbesichtigung','Nicht verfügbar'][i]);document.querySelector('#save').textContent='Auswahlkonfiguration speichern';document.querySelector('#reset').textContent='Ursprüngliche Auswahl wiederherstellen'}""")
- p.evaluate('document.fonts.ready');obs=[];expected=p.locator('a[href],button:not([disabled]),textarea').count()
+ p.evaluate('document.fonts.ready');obs=[];expected_order=p.locator('a[href],button:not([disabled]),textarea').evaluate_all("es=>es.map(e=>[e.tagName,e.id,e.dataset.choice??null,e.getAttribute('href')])");expected=len(expected_order)
  for i in range(expected*2-1):
   direction='Tab' if i<expected else 'Shift+Tab';p.keyboard.press(direction);p.evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');r=p.evaluate("""()=>{let e=document.activeElement;let r=e.getBoundingClientRect();let x=Math.max(0,r.left),y=Math.max(0,r.top),rr=Math.min(innerWidth,r.right),b=Math.min(innerHeight,r.bottom);let pts=[[.5,.5],[.2,.2],[.8,.2],[.2,.8],[.8,.8]];return {tag:e.tagName,id:e.id,choice:e.dataset.choice??null,href:e.getAttribute('href'),text:e.textContent.slice(0,60),fraction:Math.max(0,rr-x)*Math.max(0,b-y)/(r.width*r.height||1),hits:pts.map(([a,c])=>e.contains(document.elementFromPoint(x+a*(rr-x),y+c*(b-y)))),outline:getComputedStyle(e).outlineStyle!=='none',overflow:document.documentElement.scrollWidth>innerWidth}}""");r['direction']=direction;obs.append(r)
  # large controls beyond viewport are reported rather than hidden
- identity=lambda r:(r['tag'],r['id'],r['choice'],r['href']);ordered=[identity(r) for r in obs[:expected-1]]==[identity(r) for r in reversed(obs[expected:])];ok=ordered and all(r['fraction']>=.98 and all(r['hits']) and r['outline'] and not r['overflow'] for r in obs)
- return dict(sector=s,version=v,viewport=[w,h],percent=percent,long=long,observations=obs,ordered=ordered,ok=ok)
+ identity=lambda r:(r['tag'],r['id'],r['choice'],r['href']);ordered=[identity(r) for r in obs[:expected]]==[tuple(x) for x in expected_order] and [identity(r) for r in obs[:expected-1]]==[identity(r) for r in reversed(obs[expected:])];ok=ordered and all(r['fraction']>=.98 and all(r['hits']) and r['outline'] and not r['overflow'] for r in obs)
+ return dict(sector=s,version=v,viewport=[w,h],percent=percent,long=long,observations=obs,expected_order=expected_order,focus_audit=p.evaluate('window.focusAudit'),ordered=ordered,ok=ok)
 rows=[];stressrows=[];fail=[];special=[]
 with sync_playwright() as pw:
  browser=pw.chromium.launch()
