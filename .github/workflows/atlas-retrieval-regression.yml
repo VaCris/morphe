@@ -180,6 +180,11 @@ jobs:
           cp "$temp/f421.zip" "$RUNNER_TEMP/f421-delivery/MORPHE-ChatGPT-v0.1.0-beta.3.21.zip"
           cp "$temp/f421-drift.json" "$RUNNER_TEMP/f421-delivery/ATLAS-RESULTADOS.json"
           (cd "$RUNNER_TEMP/f421-delivery"; sha256sum *.zip *.json > SHA256SUMS; sha256sum -c SHA256SUMS)
+          python3 -B tests/test_f422_coherence.py "$temp/f421.zip" "$temp"
+          mkdir -p "$RUNNER_TEMP/f422-delivery"
+          cp "$temp/f422.zip" "$RUNNER_TEMP/f422-delivery/MORPHE-ChatGPT-v0.1.0-beta.3.22.zip"
+          cp "$temp/f422-coherence.json" "$RUNNER_TEMP/f422-delivery/ATLAS-RESULTADOS.json"
+          (cd "$RUNNER_TEMP/f422-delivery"; sha256sum *.zip *.json > SHA256SUMS; sha256sum -c SHA256SUMS)
           mkdir -p "$RUNNER_TEMP/f416-delivery"
           cp "$temp/f416.zip" "$RUNNER_TEMP/f416-delivery/MORPHE-ChatGPT-v0.1.0-beta.3.16.zip"
           cp "$temp/f416-discovery.json" "$RUNNER_TEMP/f416-delivery/ATLAS-RESULTADOS.json"
@@ -229,6 +234,14 @@ jobs:
         with:
           name: morphe-chatgpt-beta.3.17
           path: ${{ runner.temp }}/f417-delivery
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Retain tested beta.3.22 candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: morphe-chatgpt-beta.3.22
+          path: ${{ runner.temp }}/f422-delivery
           if-no-files-found: error
           retention-days: 14
 
@@ -308,6 +321,15 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/morphe-venv"
           "$RUNNER_TEMP/morphe-venv/bin/pip" install playwright==1.56.0 Pillow==11.3.0 beautifulsoup4==4.13.4
           "$RUNNER_TEMP/morphe-venv/bin/python" -m playwright install --with-deps chromium
+      - name: Check F4.22 state and visual consequence
+        run: '"$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f422_trial.py "$RUNNER_TEMP/f422-trial"'
+      - name: Retain F4.22 synthetic comparisons
+        uses: actions/upload-artifact@v4
+        with:
+          name: f422-state-coherence
+          path: ${{ runner.temp }}/f422-trial
+          if-no-files-found: error
+          retention-days: 14
       - name: Check F4.20 synthetic pointer, keyboard and touch journeys
         run: '"$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f420_trial.py "$RUNNER_TEMP/f420-trial"'
       - name: Retain F4.20 synthetic comparisons
