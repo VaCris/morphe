@@ -24,3 +24,10 @@ document.querySelectorAll('.option').forEach(b=>b.addEventListener('click',()=>s
 if(note)note.addEventListener('input',()=>{if(note.value.trim()){clearError();if(status.textContent.startsWith('Escribe'))status.textContent='';}});
 el('#save').addEventListener('click',()=>{if(note&&!note.value.trim()){const msg='Escribe una aclaración antes de guardar.';if(version===26){error.textContent=msg;error.hidden=false;note.setAttribute('aria-invalid','true');note.setAttribute('aria-describedby','error');status.textContent='';}else{status.textContent=msg;}note.focus();return;}clearError();status.textContent='Guardado localmente: '+d.opts[choice][0]+(note?' · '+note.value.trim():'');});
 el('#reset').addEventListener('click',()=>{if(note)note.value='';select(0);status.textContent='Selección restaurada.'});draw();
+// F4.26: reveal the complete editing field when native focus leaves it clipped.
+// Do not change focus, and only scroll the minimum when the field can fit.
+if(version===26&&note)note.addEventListener('focus',()=>requestAnimationFrame(()=>{
+ const r=note.getBoundingClientRect();
+ if(r.height<=innerHeight&&(r.top<0||r.bottom>innerHeight))
+  note.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+}));
