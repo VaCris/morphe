@@ -14,3 +14,5 @@ opts.forEach((e,i)=>e.onclick=()=>{if(!e.disabled)update(i)});
 document.querySelector('#save').onclick=()=>{if(fault&&!fault.value.trim()){status.textContent='Describe el fallo antes de guardar.';fault.focus();return}status.textContent='Guardado localmente: '+d.options[selected][0]+(fault?' · '+fault.value.trim():'')};
 document.querySelector('#reset').onclick=()=>{if(fault)fault.value='';update(0);status.textContent='Selección restaurada.'};
 update(0);
+// Candidate-only recovery: after keyboard focus, reveal the clipped field; no reset or artificial scroll.
+if(version==='25'&&fault)fault.addEventListener('focus',()=>{requestAnimationFrame(()=>{let r=fault.getBoundingClientRect();if(r.height<innerHeight&&(r.top<0||r.bottom>innerHeight))fault.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'})})});

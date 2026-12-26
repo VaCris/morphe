@@ -5,3 +5,6 @@
 @media(max-width:780px){.optics .layout,.wetland .layout,.repair .layout,.repair.v25 .layout{display:flex;flex-direction:column;gap:1.1rem;align-items:stretch}.optics.v24 .result{order:-0;align-self:stretch}.optics.v25 .options{grid-template-columns:repeat(2,minmax(0,1fr))}.optics .plot{max-width:340px}.wetland .photo img{aspect-ratio:3/2;border-radius:55% 55% 10px 10px / 12% 12% 10px 10px}.repair .result{border-left:0;padding:0;border-top:2px solid var(--line);padding-top:1rem}.repair.v25 .actions{padding-left:0}.repair .intro{display:block}.repair h1{margin-bottom:.55rem}}
 @media(max-width:375px){.optics.v25 .options{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* Holdout repair: preserve the meaningful plot width on the stacked path. */
+@media(max-width:780px){.optics.v25 .result{align-self:stretch;width:100%}}
+.repair.v25 textarea{scroll-margin-block:1rem}

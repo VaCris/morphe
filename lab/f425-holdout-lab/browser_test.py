@@ -37,7 +37,7 @@ def journey(p,sector,v,w,h,mode):
   act(p,'#save',mode);assert 'Describe el fallo' in get(p)['status']
   assert p.locator('#fault').evaluate('(e)=>e===document.activeElement')
  for i in [1,2]:
-  steps=[];k=mode=='keyboard';s=f'[data-choice="{i}"]'
+  steps=[];path_start=get(p)['scroll'];k=mode=='keyboard';s=f'[data-choice="{i}"]'
   act(p,s,mode);steps.append(target(p,s,'choice',k));selected=get(p)
   assert selected['selected']==str(i) and selected['description']!=start['description']
   if sector=='optics':assert selected['ring']!=start['ring']
@@ -53,9 +53,9 @@ def journey(p,sector,v,w,h,mode):
   assert restored['selected']=='0' and restored['description']==start['description'] and restored['ring']==start['ring']
   if sector=='repair':assert restored['fault']==''
   assert not any(q['overflow'] for q in [selected,confirmed,restored])
-  travel=sum(abs(a['scroll']-b['scroll']) for a,b in zip([dict(scroll=start['scroll'])]+steps,steps))
+  travel=sum(abs(a['scroll']-b['scroll']) for a,b in zip([dict(scroll=path_start)]+steps,steps))
   visible=all(x['fraction']>=.98 and x['unobscured'] and x['focus'] for x in steps)
-  row['paths'].append(dict(choice=i,steps=steps,travel=travel,visible=visible,selected=selected,confirmed=confirmed,restored=restored))
+  row['paths'].append(dict(choice=i,steps=steps,path_start=path_start,travel=travel,visible=visible,selected=selected,confirmed=confirmed,restored=restored))
  assert p.locator('[data-choice="3"]').is_disabled();p.locator('[data-choice="3"]').evaluate('(e)=>e.click()');assert get(p)['selected']=='0'
  assert not errors and not external,(errors,external)
  row['ok']=True;return row
@@ -64,7 +64,7 @@ def stress(p,sector,v,w,h,percent,lang):
  if lang=='de':p.evaluate("""()=>{document.querySelectorAll('.choice-main').forEach((e,i)=>e.textContent=['Beobachtungskonfiguration','Gemeinschaftsreparaturwerkstatt','Langstreckenbeobachtungsweg','Nicht verfügbar'][i]);document.querySelector('#save').textContent='Auswahlkonfiguration speichern';document.querySelector('#reset').textContent='Ursprüngliche Auswahl wiederherstellen'}""")
  p.evaluate('document.fonts.ready');obs=[];order=[]
  for _ in range(18):
-  p.keyboard.press('Tab')
+  p.keyboard.press('Tab');p.evaluate('new Promise(requestAnimationFrame)')
   item=p.evaluate("""()=>{let e=document.activeElement,r=e.getBoundingClientRect(),x=Math.max(0,r.x),y=Math.max(0,r.y),right=Math.min(innerWidth,r.right),bottom=Math.min(innerHeight,r.bottom),hit=right>x&&bottom>y?document.elementFromPoint((right+x)/2,(bottom+y)/2):null;return {id:e.id,choice:e.dataset.choice??null,tag:e.tagName,fraction:Math.max(0,right-x)*Math.max(0,bottom-y)/(r.width*r.height||1),outline:getComputedStyle(e).outlineStyle!=='none',unobscured:!!hit&&e.contains(hit)}}""")
   if item['tag']=='BODY':break
   obs.append(item)
@@ -95,6 +95,10 @@ try:
        finally:c.close()
   b.close()
 finally:server.shutdown()
-(out/'journeys.json').write_text(json.dumps(rows,indent=2));(out/'text-focus.json').write_text(json.dumps(seq,indent=2));(out/'failures.json').write_text(json.dumps(fail,indent=2))
+(out/'journeys.json').write_text(json.dumps(rows,indent=2));(out/'text-focus.json').write_text(json.dumps(seq,indent=2))
+for w,h in views:
+ pair=[x for x in rows if x['sector']=='optics' and x['viewport']==[w,h] and x['mode']=='pointer']
+ if len(pair)!=2 or abs(pair[0]['initial']['focal'][2]-pair[1]['initial']['focal'][2])>1:fail.append(['plot-footprint',w])
+(out/'failures.json').write_text(json.dumps(fail,indent=2))
 print('journeys',len(rows),'paths',sum(len(r['paths']) for r in rows),'stress',[(v,sum(x['ok'] for x in seq if x['version']==v)) for v in (24,25)],'failures',len(fail))
 if fail or len(rows)!=126 or len(seq)!=168:raise SystemExit(1)
