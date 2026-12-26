@@ -1,6 +1,5 @@
 """Additive editorial evidence and measured viewport diagnostics, never re-rank prior evidence."""
 import math
-from state_coherence import coherence_audit
 
 ROLES={"linked","essential","incidental","none"}
 
@@ -19,6 +18,7 @@ def editorial_gap(key,view,record,role):
     return None
 
 def editorial_audit(args,view,lane,records,media_role,editorial_role):
+    from state_coherence import coherence_audit
     previous=coherence_audit(args,view,lane,records,media_role)
     results=[]
     for record,rank in zip(records,previous["prior_metrics"]["ranks"],strict=True):
