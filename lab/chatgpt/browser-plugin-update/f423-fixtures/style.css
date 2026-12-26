@@ -39,7 +39,7 @@ main{--gap:clamp(20px,4vw,56px);--pad:clamp(18px,5vw,80px);min-height:calc(100vh
  .riso.v23 .choice-label{flex-direction:row;align-items:center;gap:8px}
  .riso.v23 .check{position:static}
  .riso.v23 .swatches i{width:18px;height:18px}
- .light.v23 .coast img{height:clamp(118px,31vw,192px);aspect-ratio:auto;object-position:70% 43%;border-radius:42px 42px 6px 6px}
+ .light.v23 .coast img{height:clamp(118px,31vw,192px);aspect-ratio:auto;object-position:70% 12%;border-radius:42px 42px 6px 6px}
  .light.v23 .coast figcaption{margin-top:5px}
  .tools.v23 .composition{grid-template-areas:"opening" "work"}
 }
