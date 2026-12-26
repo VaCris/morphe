@@ -195,6 +195,11 @@ jobs:
           cp "$temp/f424.zip" "$RUNNER_TEMP/f424-delivery/MORPHE-ChatGPT-v0.1.0-beta.3.24.zip"
           cp "$temp/f424-proximity.json" "$RUNNER_TEMP/f424-delivery/ATLAS-RESULTADOS.json"
           (cd "$RUNNER_TEMP/f424-delivery"; sha256sum *.zip *.json > SHA256SUMS; sha256sum -c SHA256SUMS)
+          python3 -B tests/test_f425_continuity.py "$temp/f424.zip" "$temp"
+          mkdir -p "$RUNNER_TEMP/f425-delivery"
+          cp "$temp/f425.zip" "$RUNNER_TEMP/f425-delivery/MORPHE-ChatGPT-v0.1.0-beta.3.25.zip"
+          cp "$temp/f425-continuity.json" "$RUNNER_TEMP/f425-delivery/ATLAS-RESULTADOS.json"
+          (cd "$RUNNER_TEMP/f425-delivery"; sha256sum *.zip *.json > SHA256SUMS; sha256sum -c SHA256SUMS)
           mkdir -p "$RUNNER_TEMP/f416-delivery"
           cp "$temp/f416.zip" "$RUNNER_TEMP/f416-delivery/MORPHE-ChatGPT-v0.1.0-beta.3.16.zip"
           cp "$temp/f416-discovery.json" "$RUNNER_TEMP/f416-delivery/ATLAS-RESULTADOS.json"
@@ -244,6 +249,14 @@ jobs:
         with:
           name: morphe-chatgpt-beta.3.17
           path: ${{ runner.temp }}/f417-delivery
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Retain tested beta.3.25 candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: morphe-chatgpt-beta.3.25
+          path: ${{ runner.temp }}/f425-delivery
           if-no-files-found: error
           retention-days: 14
 
@@ -347,6 +360,16 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/morphe-venv"
           "$RUNNER_TEMP/morphe-venv/bin/pip" install playwright==1.56.0 Pillow==11.3.0 beautifulsoup4==4.13.4
           "$RUNNER_TEMP/morphe-venv/bin/python" -m playwright install --with-deps chromium
+      - name: Check F4.25 end-to-end task and long-text stress
+        run: '"$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f425_trial.py "$RUNNER_TEMP/f425-trial"'
+      - name: Retain F4.25 journey evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: f425-task-continuity
+          path: ${{ runner.temp }}/f425-trial
+          if-no-files-found: warn
+          retention-days: 14
       - name: Check F4.24 matched state proximity, focal size and sequential keyboard
         run: '"$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f424_trial.py "$RUNNER_TEMP/f424-trial"'
       - name: Retain F4.24 state and focus evidence

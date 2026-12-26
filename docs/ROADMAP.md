@@ -76,3 +76,8 @@ F4.24: preserve previous evidence; qualify same-observation control/result and c
 evidence, compare state-specific proximity and actual focal footprint, exercise sequential
 keyboard and 200% root text-size stress. See [F4.24 task/media proximity](../lab/chatgpt/browser-plugin-update/TASK-MEDIA-PROXIMITY.md).
 No change to published beta.2; independent installed-model and human review remain pending.
+
+F4.25: additive journey evidence and actual interaction scroll, preserve focal aspect and
+editorial spacing, stress long labels and translated content; matched fixtures and deterministic
+beta.3.25 candidate. See [F4.25 task continuity](../lab/chatgpt/browser-plugin-update/TASK-CONTINUITY.md).
+No independent model or human approval implied.
