@@ -91,8 +91,8 @@ try:
        metrics["states"]=states
        # Initial, selected, restored comparison: at narrow/short views task scrolling is valid; record rather than conceal.
        if version==24 and sector=="acoustic":
-        initial_gaps=metrics["state_geometry"]["states"]["initial"]["gaps"]
-        assert "control-media-distance" not in initial_gaps and "control-focal-distance" not in initial_gaps,(w,h,metrics)
+        for state, observation in metrics["state_geometry"]["states"].items():
+         assert "control-media-distance" not in observation["gaps"] and "control-focal-distance" not in observation["gaps"],(w,h,state,metrics)
       if sector=="municipal":
        action('[data-choice="2"]');assert page.locator("#save").is_disabled() and "0 disponibles" in page.locator("#condition").inner_text()
        action("#reset");assert page.locator("#save").is_enabled()

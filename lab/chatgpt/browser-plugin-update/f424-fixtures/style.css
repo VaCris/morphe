@@ -44,3 +44,14 @@
  .v24.acoustic .work h2{margin-bottom:6px}
  .v24.acoustic .room figcaption{padding-block:4px}
 }
+@media(max-width:760px){
+ .v24.acoustic .room{display:flex;flex-direction:column}
+ .v24.acoustic .room figcaption{order:-1}
+ .v24.acoustic .wall{align-items:flex-end;padding-bottom:2px}
+ .v24.acoustic .floor{height:12px}
+ .v24.acoustic .floor i,.v24.acoustic .seat{height:9px}
+ .v24.acoustic .layout{gap:6px}
+ .v24.acoustic .work h2{margin-bottom:3px}
+ .v24.acoustic .options{gap:4px}
+ .v24.acoustic .option{padding-block:9px}
+}
