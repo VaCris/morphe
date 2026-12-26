@@ -1,0 +1,39 @@
+name: F4.25 holdout visual laboratory
+on:
+  pull_request:
+    branches: [develop]
+    paths:
+      - 'lab/f425-holdout-lab/**'
+      - '.github/workflows/f425-holdout-lab.yml'
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Fetch exact public PR merge commit
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          git init .
+          git fetch --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" "${GITHUB_SHA}"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Install pinned browser
+        run: |
+          python3 -m venv "$RUNNER_TEMP/lab"
+          "$RUNNER_TEMP/lab/bin/pip" install playwright==1.56.0
+          "$RUNNER_TEMP/lab/bin/python" -m playwright install --with-deps chromium
+      - name: Test matched responsive and interaction journeys
+        run: |
+          "$RUNNER_TEMP/lab/bin/python" -B lab/f425-holdout-lab/browser_test.py "$RUNNER_TEMP/visual-results"
+      - name: Retain browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: f425-holdout-browser-evidence
+          path: ${{ runner.temp }}/visual-results
+          if-no-files-found: warn
+          retention-days: 14
