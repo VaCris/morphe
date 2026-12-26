@@ -49,3 +49,12 @@ operator queries, strict state qualification, matched synthetic browser journeys
 and reproducible beta.3.20 skills-only package. See
 [F4.20 relevance research](../lab/chatgpt/browser-plugin-update/RELEVANCE-RESEARCH.md).
 No promotion or release implied; independent installed-model and human review pending.
+
+F4.21: qualify domain, object, purpose and audience separately, conservatively
+deduplicate source identity and reviewed mirrors, replace the last unresolved
+query with approved contextual facets, and compare matched synthetic controls
+across six sectors and seven viewport configurations. See
+[F4.21 contextual drift](../lab/chatgpt/browser-plugin-update/CONTEXT-DRIFT.md).
+The beta.3.21 package is a skills-only candidate; live installed-model and human
+review remain pending. Main and beta.2 remain protected.
+
