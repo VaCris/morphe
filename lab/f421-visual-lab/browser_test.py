@@ -29,7 +29,12 @@ try:
             page.on("request",lambda req: external.append(req.url) if not req.url.startswith(base+"/") else None)
             page.goto(f"{base}/index.html?sector={sector}&version={version}")
             page.evaluate("document.fonts.ready")
-            page.locator("h1").wait_for()
+            try:
+                page.locator("h1").wait_for(timeout=5000)
+            except Exception:
+                print("VISIBILITY",sector,version,w,h,mode,page.evaluate("""()=>[...document.querySelectorAll('main,.canvas,.opening,h1,.visual,.work')].map(e=>[e.className,e.getBoundingClientRect().toJSON(),getComputedStyle(e).gridTemplateColumns,getComputedStyle(e).gridTemplateAreas])"""),errors,flush=True)
+                page.screenshot(path=str(OUT/f"failure-{sector}-{version}-{w}-{mode}.png"),full_page=True)
+                raise
             assert page.locator(".option[aria-pressed=true]").count()==1
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),(sector,version,w,"overflow")
             assert page.evaluate("document.fonts.check('16px '+getComputedStyle(document.querySelector('h1')).fontFamily.split(',')[0])")
