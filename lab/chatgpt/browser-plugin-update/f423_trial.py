@@ -64,6 +64,7 @@ try:
         radio=x.locator("input[type=radio]")
         target=radio if radio.count() else x
         target.focus();assert target.evaluate("(e)=>e===document.activeElement")
+        page.evaluate("new Promise(resolve=>requestAnimationFrame(()=>resolve()))")
         focus=x.evaluate("""(e)=>{const r=e.getBoundingClientRect();const top=Math.max(r.top,0),bottom=Math.min(r.bottom,innerHeight),left=Math.max(r.left,0),right=Math.min(r.right,innerWidth);const hit=bottom>top&&right>left?document.elementFromPoint((left+right)/2,(top+bottom)/2):null;return {fraction:Math.max(0,bottom-top)*Math.max(0,right-left)/(r.width*r.height),notObscured:!!hit&&e.contains(hit)}}""")
         assert focus["notObscured"] and focus["fraction"]>0,(sector,version,w,h,selector,focus)
         if version==23:assert focus["fraction"]>=.999,(sector,version,w,h,selector,focus)

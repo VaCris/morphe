@@ -23,4 +23,4 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
 render();
 
 // Keep keyboard focus fully in view in the treatment, without sticky overlays.
-document.addEventListener("focusin",e=>{if(version!==23||!e.target.matches(":focus-visible")||!main.contains(e.target))return;const el=e.target.closest(".option")||e.target;const r=el.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)el.scrollIntoView({block:"nearest",inline:"nearest",behavior:"instant"});});
+document.addEventListener("focusin",e=>{if(version!==23||!e.target.matches(":focus-visible")||!main.contains(e.target))return;const el=e.target.closest(".option")||e.target;const reveal=()=>{if(document.activeElement!==e.target||!el.isConnected)return;const r=el.getBoundingClientRect();if(r.top<8||r.bottom>innerHeight-8)el.scrollIntoView({block:"center",inline:"nearest",behavior:"instant"});};reveal();requestAnimationFrame(reveal);});
