@@ -81,3 +81,9 @@ F4.25: additive journey evidence and actual interaction scroll, preserve focal a
 editorial spacing, stress long labels and translated content; matched fixtures and deterministic
 beta.3.25 candidate. See [F4.25 task continuity](../lab/chatgpt/browser-plugin-update/TASK-CONTINUITY.md).
 No independent model or human approval implied.
+
+F4.26: preserve prior journey evidence and separately protect the comparative meaningful
+footprint, multiple editorial subjects, full focus and error recovery; start travel
+at actual scroll offsets. Matched ORBITAL/ESTUARIO/REMIENDO fixtures and a deterministic
+skills-only beta.3.26 candidate. See [F4.26 visual integrity](../lab/chatgpt/browser-plugin-update/VISUAL-INTEGRITY.md).
+Independent installed-model and human review remain pending; no release implied.
