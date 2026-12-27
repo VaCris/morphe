@@ -1,0 +1,5048 @@
+{
+  "kind": "synthetic policy diagnostics; not observed external interface or independent runtime",
+  "contexts": 252,
+  "negative_checks": 8316,
+  "prior_preserved": true,
+  "rows": [
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "hero",
+        "compare-transmission",
+        "default",
+        "narrow",
+        "overview"
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "hero",
+        "compare-transmission",
+        "default",
+        "narrow",
+        "overview"
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "hero",
+        "compare-transmission",
+        "default",
+        "narrow",
+        "overview"
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "hero",
+        "compare-transmission",
+        "default",
+        "narrow",
+        "overview"
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "hero",
+        "compare-transmission",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        600,
+        960
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "hero",
+        "compare-transmission",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        600,
+        960
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "hero",
+        "compare-transmission",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        600,
+        960
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "hero",
+        "compare-transmission",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        600,
+        960
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "hero",
+        "compare-transmission",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        768,
+        1024
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "hero",
+        "compare-transmission",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        768,
+        1024
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "hero",
+        "compare-transmission",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        768,
+        1024
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "hero",
+        "compare-transmission",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        768,
+        1024
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "hero",
+        "compare-transmission",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        960,
+        600
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "hero",
+        "compare-transmission",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        960,
+        600
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "hero",
+        "compare-transmission",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        960,
+        600
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "hero",
+        "compare-transmission",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        960,
+        600
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "hero",
+        "compare-transmission",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        1023,
+        768
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "hero",
+        "compare-transmission",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        1023,
+        768
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "hero",
+        "compare-transmission",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        1023,
+        768
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "hero",
+        "compare-transmission",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        1023,
+        768
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "hero",
+        "compare-transmission",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        768,
+        768
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "hero",
+        "compare-transmission",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        768,
+        768
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "hero",
+        "compare-transmission",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        768,
+        768
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "hero",
+        "compare-transmission",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        768,
+        768
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "hero",
+        "compare-transmission",
+        "default",
+        "wide",
+        "overview"
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "hero",
+        "compare-transmission",
+        "default",
+        "wide",
+        "overview"
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "hero",
+        "compare-transmission",
+        "default",
+        "wide",
+        "overview"
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "hero",
+        "compare-transmission",
+        "default",
+        "wide",
+        "overview"
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "choice",
+        "compare-transmission",
+        "selected",
+        "narrow",
+        "angle-selector"
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "choice",
+        "compare-transmission",
+        "selected",
+        "narrow",
+        "angle-selector"
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "choice",
+        "compare-transmission",
+        "selected",
+        "narrow",
+        "angle-selector"
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "choice",
+        "compare-transmission",
+        "selected",
+        "narrow",
+        "angle-selector"
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "choice",
+        "compare-transmission",
+        "selected",
+        "tablet",
+        "angle-selector"
+      ],
+      "viewport": [
+        600,
+        960
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "choice",
+        "compare-transmission",
+        "selected",
+        "tablet",
+        "angle-selector"
+      ],
+      "viewport": [
+        600,
+        960
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "choice",
+        "compare-transmission",
+        "selected",
+        "tablet",
+        "angle-selector"
+      ],
+      "viewport": [
+        600,
+        960
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "choice",
+        "compare-transmission",
+        "selected",
+        "tablet",
+        "angle-selector"
+      ],
+      "viewport": [
+        600,
+        960
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "choice",
+        "compare-transmission",
+        "selected",
+        "tablet",
+        "angle-selector"
+      ],
+      "viewport": [
+        768,
+        1024
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "choice",
+        "compare-transmission",
+        "selected",
+        "tablet",
+        "angle-selector"
+      ],
+      "viewport": [
+        768,
+        1024
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "choice",
+        "compare-transmission",
+        "selected",
+        "tablet",
+        "angle-selector"
+      ],
+      "viewport": [
+        768,
+        1024
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "choice",
+        "compare-transmission",
+        "selected",
+        "tablet",
+        "angle-selector"
+      ],
+      "viewport": [
+        768,
+        1024
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "choice",
+        "compare-transmission",
+        "selected",
+        "tablet",
+        "angle-selector"
+      ],
+      "viewport": [
+        960,
+        600
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "choice",
+        "compare-transmission",
+        "selected",
+        "tablet",
+        "angle-selector"
+      ],
+      "viewport": [
+        960,
+        600
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "choice",
+        "compare-transmission",
+        "selected",
+        "tablet",
+        "angle-selector"
+      ],
+      "viewport": [
+        960,
+        600
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "choice",
+        "compare-transmission",
+        "selected",
+        "tablet",
+        "angle-selector"
+      ],
+      "viewport": [
+        960,
+        600
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "choice",
+        "compare-transmission",
+        "selected",
+        "tablet",
+        "angle-selector"
+      ],
+      "viewport": [
+        1023,
+        768
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "choice",
+        "compare-transmission",
+        "selected",
+        "tablet",
+        "angle-selector"
+      ],
+      "viewport": [
+        1023,
+        768
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "choice",
+        "compare-transmission",
+        "selected",
+        "tablet",
+        "angle-selector"
+      ],
+      "viewport": [
+        1023,
+        768
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "choice",
+        "compare-transmission",
+        "selected",
+        "tablet",
+        "angle-selector"
+      ],
+      "viewport": [
+        1023,
+        768
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "choice",
+        "compare-transmission",
+        "selected",
+        "tablet",
+        "angle-selector"
+      ],
+      "viewport": [
+        768,
+        768
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "choice",
+        "compare-transmission",
+        "selected",
+        "tablet",
+        "angle-selector"
+      ],
+      "viewport": [
+        768,
+        768
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "choice",
+        "compare-transmission",
+        "selected",
+        "tablet",
+        "angle-selector"
+      ],
+      "viewport": [
+        768,
+        768
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "choice",
+        "compare-transmission",
+        "selected",
+        "tablet",
+        "angle-selector"
+      ],
+      "viewport": [
+        768,
+        768
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "choice",
+        "compare-transmission",
+        "selected",
+        "wide",
+        "angle-selector"
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "choice",
+        "compare-transmission",
+        "selected",
+        "wide",
+        "angle-selector"
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "choice",
+        "compare-transmission",
+        "selected",
+        "wide",
+        "angle-selector"
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "choice",
+        "compare-transmission",
+        "selected",
+        "wide",
+        "angle-selector"
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "detail",
+        "compare-transmission",
+        "active",
+        "narrow",
+        "transmission-preview"
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "detail",
+        "compare-transmission",
+        "active",
+        "narrow",
+        "transmission-preview"
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "detail",
+        "compare-transmission",
+        "active",
+        "narrow",
+        "transmission-preview"
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "detail",
+        "compare-transmission",
+        "active",
+        "narrow",
+        "transmission-preview"
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "detail",
+        "compare-transmission",
+        "active",
+        "tablet",
+        "transmission-preview"
+      ],
+      "viewport": [
+        600,
+        960
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "detail",
+        "compare-transmission",
+        "active",
+        "tablet",
+        "transmission-preview"
+      ],
+      "viewport": [
+        600,
+        960
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "detail",
+        "compare-transmission",
+        "active",
+        "tablet",
+        "transmission-preview"
+      ],
+      "viewport": [
+        600,
+        960
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "detail",
+        "compare-transmission",
+        "active",
+        "tablet",
+        "transmission-preview"
+      ],
+      "viewport": [
+        600,
+        960
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "detail",
+        "compare-transmission",
+        "active",
+        "tablet",
+        "transmission-preview"
+      ],
+      "viewport": [
+        768,
+        1024
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "detail",
+        "compare-transmission",
+        "active",
+        "tablet",
+        "transmission-preview"
+      ],
+      "viewport": [
+        768,
+        1024
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "detail",
+        "compare-transmission",
+        "active",
+        "tablet",
+        "transmission-preview"
+      ],
+      "viewport": [
+        768,
+        1024
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "detail",
+        "compare-transmission",
+        "active",
+        "tablet",
+        "transmission-preview"
+      ],
+      "viewport": [
+        768,
+        1024
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "detail",
+        "compare-transmission",
+        "active",
+        "tablet",
+        "transmission-preview"
+      ],
+      "viewport": [
+        960,
+        600
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "detail",
+        "compare-transmission",
+        "active",
+        "tablet",
+        "transmission-preview"
+      ],
+      "viewport": [
+        960,
+        600
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "detail",
+        "compare-transmission",
+        "active",
+        "tablet",
+        "transmission-preview"
+      ],
+      "viewport": [
+        960,
+        600
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "detail",
+        "compare-transmission",
+        "active",
+        "tablet",
+        "transmission-preview"
+      ],
+      "viewport": [
+        960,
+        600
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "detail",
+        "compare-transmission",
+        "active",
+        "tablet",
+        "transmission-preview"
+      ],
+      "viewport": [
+        1023,
+        768
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "detail",
+        "compare-transmission",
+        "active",
+        "tablet",
+        "transmission-preview"
+      ],
+      "viewport": [
+        1023,
+        768
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "detail",
+        "compare-transmission",
+        "active",
+        "tablet",
+        "transmission-preview"
+      ],
+      "viewport": [
+        1023,
+        768
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "detail",
+        "compare-transmission",
+        "active",
+        "tablet",
+        "transmission-preview"
+      ],
+      "viewport": [
+        1023,
+        768
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "detail",
+        "compare-transmission",
+        "active",
+        "tablet",
+        "transmission-preview"
+      ],
+      "viewport": [
+        768,
+        768
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "detail",
+        "compare-transmission",
+        "active",
+        "tablet",
+        "transmission-preview"
+      ],
+      "viewport": [
+        768,
+        768
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "detail",
+        "compare-transmission",
+        "active",
+        "tablet",
+        "transmission-preview"
+      ],
+      "viewport": [
+        768,
+        768
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "detail",
+        "compare-transmission",
+        "active",
+        "tablet",
+        "transmission-preview"
+      ],
+      "viewport": [
+        768,
+        768
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "detail",
+        "compare-transmission",
+        "active",
+        "wide",
+        "transmission-preview"
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "detail",
+        "compare-transmission",
+        "active",
+        "wide",
+        "transmission-preview"
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "detail",
+        "compare-transmission",
+        "active",
+        "wide",
+        "transmission-preview"
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "optical-education",
+        "polarizer-demonstrator",
+        "compare-transmission",
+        "detail",
+        "compare-transmission",
+        "active",
+        "wide",
+        "transmission-preview"
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "hero",
+        "compare-dock-route",
+        "default",
+        "narrow",
+        "overview"
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "hero",
+        "compare-dock-route",
+        "default",
+        "narrow",
+        "overview"
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "hero",
+        "compare-dock-route",
+        "default",
+        "narrow",
+        "overview"
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "hero",
+        "compare-dock-route",
+        "default",
+        "narrow",
+        "overview"
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "hero",
+        "compare-dock-route",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        600,
+        960
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "hero",
+        "compare-dock-route",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        600,
+        960
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "hero",
+        "compare-dock-route",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        600,
+        960
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "hero",
+        "compare-dock-route",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        600,
+        960
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "hero",
+        "compare-dock-route",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        768,
+        1024
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "hero",
+        "compare-dock-route",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        768,
+        1024
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "hero",
+        "compare-dock-route",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        768,
+        1024
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "hero",
+        "compare-dock-route",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        768,
+        1024
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "hero",
+        "compare-dock-route",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        960,
+        600
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "hero",
+        "compare-dock-route",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        960,
+        600
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "hero",
+        "compare-dock-route",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        960,
+        600
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "hero",
+        "compare-dock-route",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        960,
+        600
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "hero",
+        "compare-dock-route",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        1023,
+        768
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "hero",
+        "compare-dock-route",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        1023,
+        768
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "hero",
+        "compare-dock-route",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        1023,
+        768
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "hero",
+        "compare-dock-route",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        1023,
+        768
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "hero",
+        "compare-dock-route",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        768,
+        768
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "hero",
+        "compare-dock-route",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        768,
+        768
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "hero",
+        "compare-dock-route",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        768,
+        768
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "hero",
+        "compare-dock-route",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        768,
+        768
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "hero",
+        "compare-dock-route",
+        "default",
+        "wide",
+        "overview"
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "hero",
+        "compare-dock-route",
+        "default",
+        "wide",
+        "overview"
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "hero",
+        "compare-dock-route",
+        "default",
+        "wide",
+        "overview"
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "hero",
+        "compare-dock-route",
+        "default",
+        "wide",
+        "overview"
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "choice",
+        "compare-dock-route",
+        "selected",
+        "narrow",
+        "route-selector"
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "choice",
+        "compare-dock-route",
+        "selected",
+        "narrow",
+        "route-selector"
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "choice",
+        "compare-dock-route",
+        "selected",
+        "narrow",
+        "route-selector"
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "choice",
+        "compare-dock-route",
+        "selected",
+        "narrow",
+        "route-selector"
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "choice",
+        "compare-dock-route",
+        "selected",
+        "tablet",
+        "route-selector"
+      ],
+      "viewport": [
+        600,
+        960
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "choice",
+        "compare-dock-route",
+        "selected",
+        "tablet",
+        "route-selector"
+      ],
+      "viewport": [
+        600,
+        960
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "choice",
+        "compare-dock-route",
+        "selected",
+        "tablet",
+        "route-selector"
+      ],
+      "viewport": [
+        600,
+        960
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "choice",
+        "compare-dock-route",
+        "selected",
+        "tablet",
+        "route-selector"
+      ],
+      "viewport": [
+        600,
+        960
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "choice",
+        "compare-dock-route",
+        "selected",
+        "tablet",
+        "route-selector"
+      ],
+      "viewport": [
+        768,
+        1024
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "choice",
+        "compare-dock-route",
+        "selected",
+        "tablet",
+        "route-selector"
+      ],
+      "viewport": [
+        768,
+        1024
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "choice",
+        "compare-dock-route",
+        "selected",
+        "tablet",
+        "route-selector"
+      ],
+      "viewport": [
+        768,
+        1024
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "choice",
+        "compare-dock-route",
+        "selected",
+        "tablet",
+        "route-selector"
+      ],
+      "viewport": [
+        768,
+        1024
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "choice",
+        "compare-dock-route",
+        "selected",
+        "tablet",
+        "route-selector"
+      ],
+      "viewport": [
+        960,
+        600
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "choice",
+        "compare-dock-route",
+        "selected",
+        "tablet",
+        "route-selector"
+      ],
+      "viewport": [
+        960,
+        600
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "choice",
+        "compare-dock-route",
+        "selected",
+        "tablet",
+        "route-selector"
+      ],
+      "viewport": [
+        960,
+        600
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "choice",
+        "compare-dock-route",
+        "selected",
+        "tablet",
+        "route-selector"
+      ],
+      "viewport": [
+        960,
+        600
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "choice",
+        "compare-dock-route",
+        "selected",
+        "tablet",
+        "route-selector"
+      ],
+      "viewport": [
+        1023,
+        768
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "choice",
+        "compare-dock-route",
+        "selected",
+        "tablet",
+        "route-selector"
+      ],
+      "viewport": [
+        1023,
+        768
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "choice",
+        "compare-dock-route",
+        "selected",
+        "tablet",
+        "route-selector"
+      ],
+      "viewport": [
+        1023,
+        768
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "choice",
+        "compare-dock-route",
+        "selected",
+        "tablet",
+        "route-selector"
+      ],
+      "viewport": [
+        1023,
+        768
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "choice",
+        "compare-dock-route",
+        "selected",
+        "tablet",
+        "route-selector"
+      ],
+      "viewport": [
+        768,
+        768
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "choice",
+        "compare-dock-route",
+        "selected",
+        "tablet",
+        "route-selector"
+      ],
+      "viewport": [
+        768,
+        768
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "choice",
+        "compare-dock-route",
+        "selected",
+        "tablet",
+        "route-selector"
+      ],
+      "viewport": [
+        768,
+        768
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "choice",
+        "compare-dock-route",
+        "selected",
+        "tablet",
+        "route-selector"
+      ],
+      "viewport": [
+        768,
+        768
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "choice",
+        "compare-dock-route",
+        "selected",
+        "wide",
+        "route-selector"
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "choice",
+        "compare-dock-route",
+        "selected",
+        "wide",
+        "route-selector"
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "choice",
+        "compare-dock-route",
+        "selected",
+        "wide",
+        "route-selector"
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "choice",
+        "compare-dock-route",
+        "selected",
+        "wide",
+        "route-selector"
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "detail",
+        "compare-dock-route",
+        "active",
+        "narrow",
+        "route-detail"
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "detail",
+        "compare-dock-route",
+        "active",
+        "narrow",
+        "route-detail"
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "detail",
+        "compare-dock-route",
+        "active",
+        "narrow",
+        "route-detail"
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "detail",
+        "compare-dock-route",
+        "active",
+        "narrow",
+        "route-detail"
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "detail",
+        "compare-dock-route",
+        "active",
+        "tablet",
+        "route-detail"
+      ],
+      "viewport": [
+        600,
+        960
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "detail",
+        "compare-dock-route",
+        "active",
+        "tablet",
+        "route-detail"
+      ],
+      "viewport": [
+        600,
+        960
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "detail",
+        "compare-dock-route",
+        "active",
+        "tablet",
+        "route-detail"
+      ],
+      "viewport": [
+        600,
+        960
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "detail",
+        "compare-dock-route",
+        "active",
+        "tablet",
+        "route-detail"
+      ],
+      "viewport": [
+        600,
+        960
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "detail",
+        "compare-dock-route",
+        "active",
+        "tablet",
+        "route-detail"
+      ],
+      "viewport": [
+        768,
+        1024
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "detail",
+        "compare-dock-route",
+        "active",
+        "tablet",
+        "route-detail"
+      ],
+      "viewport": [
+        768,
+        1024
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "detail",
+        "compare-dock-route",
+        "active",
+        "tablet",
+        "route-detail"
+      ],
+      "viewport": [
+        768,
+        1024
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "detail",
+        "compare-dock-route",
+        "active",
+        "tablet",
+        "route-detail"
+      ],
+      "viewport": [
+        768,
+        1024
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "detail",
+        "compare-dock-route",
+        "active",
+        "tablet",
+        "route-detail"
+      ],
+      "viewport": [
+        960,
+        600
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "detail",
+        "compare-dock-route",
+        "active",
+        "tablet",
+        "route-detail"
+      ],
+      "viewport": [
+        960,
+        600
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "detail",
+        "compare-dock-route",
+        "active",
+        "tablet",
+        "route-detail"
+      ],
+      "viewport": [
+        960,
+        600
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "detail",
+        "compare-dock-route",
+        "active",
+        "tablet",
+        "route-detail"
+      ],
+      "viewport": [
+        960,
+        600
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "detail",
+        "compare-dock-route",
+        "active",
+        "tablet",
+        "route-detail"
+      ],
+      "viewport": [
+        1023,
+        768
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "detail",
+        "compare-dock-route",
+        "active",
+        "tablet",
+        "route-detail"
+      ],
+      "viewport": [
+        1023,
+        768
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "detail",
+        "compare-dock-route",
+        "active",
+        "tablet",
+        "route-detail"
+      ],
+      "viewport": [
+        1023,
+        768
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "detail",
+        "compare-dock-route",
+        "active",
+        "tablet",
+        "route-detail"
+      ],
+      "viewport": [
+        1023,
+        768
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "detail",
+        "compare-dock-route",
+        "active",
+        "tablet",
+        "route-detail"
+      ],
+      "viewport": [
+        768,
+        768
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "detail",
+        "compare-dock-route",
+        "active",
+        "tablet",
+        "route-detail"
+      ],
+      "viewport": [
+        768,
+        768
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "detail",
+        "compare-dock-route",
+        "active",
+        "tablet",
+        "route-detail"
+      ],
+      "viewport": [
+        768,
+        768
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "detail",
+        "compare-dock-route",
+        "active",
+        "tablet",
+        "route-detail"
+      ],
+      "viewport": [
+        768,
+        768
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "detail",
+        "compare-dock-route",
+        "active",
+        "wide",
+        "route-detail"
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "detail",
+        "compare-dock-route",
+        "active",
+        "wide",
+        "route-detail"
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "detail",
+        "compare-dock-route",
+        "active",
+        "wide",
+        "route-detail"
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "maritime-heritage",
+        "dry-dock-visit-planner",
+        "compare-dock-route",
+        "detail",
+        "compare-dock-route",
+        "active",
+        "wide",
+        "route-detail"
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "hero",
+        "record-observation",
+        "default",
+        "narrow",
+        "overview"
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "hero",
+        "record-observation",
+        "default",
+        "narrow",
+        "overview"
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "hero",
+        "record-observation",
+        "default",
+        "narrow",
+        "overview"
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "hero",
+        "record-observation",
+        "default",
+        "narrow",
+        "overview"
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "hero",
+        "record-observation",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        600,
+        960
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "hero",
+        "record-observation",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        600,
+        960
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "hero",
+        "record-observation",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        600,
+        960
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "hero",
+        "record-observation",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        600,
+        960
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "hero",
+        "record-observation",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        768,
+        1024
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "hero",
+        "record-observation",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        768,
+        1024
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "hero",
+        "record-observation",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        768,
+        1024
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "hero",
+        "record-observation",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        768,
+        1024
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "hero",
+        "record-observation",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        960,
+        600
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "hero",
+        "record-observation",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        960,
+        600
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "hero",
+        "record-observation",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        960,
+        600
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "hero",
+        "record-observation",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        960,
+        600
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "hero",
+        "record-observation",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        1023,
+        768
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "hero",
+        "record-observation",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        1023,
+        768
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "hero",
+        "record-observation",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        1023,
+        768
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "hero",
+        "record-observation",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        1023,
+        768
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "hero",
+        "record-observation",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        768,
+        768
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "hero",
+        "record-observation",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        768,
+        768
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "hero",
+        "record-observation",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        768,
+        768
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "hero",
+        "record-observation",
+        "default",
+        "tablet",
+        "overview"
+      ],
+      "viewport": [
+        768,
+        768
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "hero",
+        "record-observation",
+        "default",
+        "wide",
+        "overview"
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "hero",
+        "record-observation",
+        "default",
+        "wide",
+        "overview"
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "hero",
+        "record-observation",
+        "default",
+        "wide",
+        "overview"
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "hero",
+        "record-observation",
+        "default",
+        "wide",
+        "overview"
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "choice",
+        "record-observation",
+        "selected",
+        "narrow",
+        "interval-selector"
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "choice",
+        "record-observation",
+        "selected",
+        "narrow",
+        "interval-selector"
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "choice",
+        "record-observation",
+        "selected",
+        "narrow",
+        "interval-selector"
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "choice",
+        "record-observation",
+        "selected",
+        "narrow",
+        "interval-selector"
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "choice",
+        "record-observation",
+        "selected",
+        "tablet",
+        "interval-selector"
+      ],
+      "viewport": [
+        600,
+        960
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "choice",
+        "record-observation",
+        "selected",
+        "tablet",
+        "interval-selector"
+      ],
+      "viewport": [
+        600,
+        960
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "choice",
+        "record-observation",
+        "selected",
+        "tablet",
+        "interval-selector"
+      ],
+      "viewport": [
+        600,
+        960
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "choice",
+        "record-observation",
+        "selected",
+        "tablet",
+        "interval-selector"
+      ],
+      "viewport": [
+        600,
+        960
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "choice",
+        "record-observation",
+        "selected",
+        "tablet",
+        "interval-selector"
+      ],
+      "viewport": [
+        768,
+        1024
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "choice",
+        "record-observation",
+        "selected",
+        "tablet",
+        "interval-selector"
+      ],
+      "viewport": [
+        768,
+        1024
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "choice",
+        "record-observation",
+        "selected",
+        "tablet",
+        "interval-selector"
+      ],
+      "viewport": [
+        768,
+        1024
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "choice",
+        "record-observation",
+        "selected",
+        "tablet",
+        "interval-selector"
+      ],
+      "viewport": [
+        768,
+        1024
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "choice",
+        "record-observation",
+        "selected",
+        "tablet",
+        "interval-selector"
+      ],
+      "viewport": [
+        960,
+        600
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "choice",
+        "record-observation",
+        "selected",
+        "tablet",
+        "interval-selector"
+      ],
+      "viewport": [
+        960,
+        600
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "choice",
+        "record-observation",
+        "selected",
+        "tablet",
+        "interval-selector"
+      ],
+      "viewport": [
+        960,
+        600
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "choice",
+        "record-observation",
+        "selected",
+        "tablet",
+        "interval-selector"
+      ],
+      "viewport": [
+        960,
+        600
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "choice",
+        "record-observation",
+        "selected",
+        "tablet",
+        "interval-selector"
+      ],
+      "viewport": [
+        1023,
+        768
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "choice",
+        "record-observation",
+        "selected",
+        "tablet",
+        "interval-selector"
+      ],
+      "viewport": [
+        1023,
+        768
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "choice",
+        "record-observation",
+        "selected",
+        "tablet",
+        "interval-selector"
+      ],
+      "viewport": [
+        1023,
+        768
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "choice",
+        "record-observation",
+        "selected",
+        "tablet",
+        "interval-selector"
+      ],
+      "viewport": [
+        1023,
+        768
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "choice",
+        "record-observation",
+        "selected",
+        "tablet",
+        "interval-selector"
+      ],
+      "viewport": [
+        768,
+        768
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "choice",
+        "record-observation",
+        "selected",
+        "tablet",
+        "interval-selector"
+      ],
+      "viewport": [
+        768,
+        768
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "choice",
+        "record-observation",
+        "selected",
+        "tablet",
+        "interval-selector"
+      ],
+      "viewport": [
+        768,
+        768
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "choice",
+        "record-observation",
+        "selected",
+        "tablet",
+        "interval-selector"
+      ],
+      "viewport": [
+        768,
+        768
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "choice",
+        "record-observation",
+        "selected",
+        "wide",
+        "interval-selector"
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "choice",
+        "record-observation",
+        "selected",
+        "wide",
+        "interval-selector"
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "choice",
+        "record-observation",
+        "selected",
+        "wide",
+        "interval-selector"
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "choice",
+        "record-observation",
+        "selected",
+        "wide",
+        "interval-selector"
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "detail",
+        "record-observation",
+        "active",
+        "narrow",
+        "core-description"
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "detail",
+        "record-observation",
+        "active",
+        "narrow",
+        "core-description"
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "detail",
+        "record-observation",
+        "active",
+        "narrow",
+        "core-description"
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "detail",
+        "record-observation",
+        "active",
+        "narrow",
+        "core-description"
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "detail",
+        "record-observation",
+        "active",
+        "tablet",
+        "core-description"
+      ],
+      "viewport": [
+        600,
+        960
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "detail",
+        "record-observation",
+        "active",
+        "tablet",
+        "core-description"
+      ],
+      "viewport": [
+        600,
+        960
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "detail",
+        "record-observation",
+        "active",
+        "tablet",
+        "core-description"
+      ],
+      "viewport": [
+        600,
+        960
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "detail",
+        "record-observation",
+        "active",
+        "tablet",
+        "core-description"
+      ],
+      "viewport": [
+        600,
+        960
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "detail",
+        "record-observation",
+        "active",
+        "tablet",
+        "core-description"
+      ],
+      "viewport": [
+        768,
+        1024
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "detail",
+        "record-observation",
+        "active",
+        "tablet",
+        "core-description"
+      ],
+      "viewport": [
+        768,
+        1024
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "detail",
+        "record-observation",
+        "active",
+        "tablet",
+        "core-description"
+      ],
+      "viewport": [
+        768,
+        1024
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "detail",
+        "record-observation",
+        "active",
+        "tablet",
+        "core-description"
+      ],
+      "viewport": [
+        768,
+        1024
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "detail",
+        "record-observation",
+        "active",
+        "tablet",
+        "core-description"
+      ],
+      "viewport": [
+        960,
+        600
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "detail",
+        "record-observation",
+        "active",
+        "tablet",
+        "core-description"
+      ],
+      "viewport": [
+        960,
+        600
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "detail",
+        "record-observation",
+        "active",
+        "tablet",
+        "core-description"
+      ],
+      "viewport": [
+        960,
+        600
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "detail",
+        "record-observation",
+        "active",
+        "tablet",
+        "core-description"
+      ],
+      "viewport": [
+        960,
+        600
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "detail",
+        "record-observation",
+        "active",
+        "tablet",
+        "core-description"
+      ],
+      "viewport": [
+        1023,
+        768
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "detail",
+        "record-observation",
+        "active",
+        "tablet",
+        "core-description"
+      ],
+      "viewport": [
+        1023,
+        768
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "detail",
+        "record-observation",
+        "active",
+        "tablet",
+        "core-description"
+      ],
+      "viewport": [
+        1023,
+        768
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "detail",
+        "record-observation",
+        "active",
+        "tablet",
+        "core-description"
+      ],
+      "viewport": [
+        1023,
+        768
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "detail",
+        "record-observation",
+        "active",
+        "tablet",
+        "core-description"
+      ],
+      "viewport": [
+        768,
+        768
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "detail",
+        "record-observation",
+        "active",
+        "tablet",
+        "core-description"
+      ],
+      "viewport": [
+        768,
+        768
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "detail",
+        "record-observation",
+        "active",
+        "tablet",
+        "core-description"
+      ],
+      "viewport": [
+        768,
+        768
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "detail",
+        "record-observation",
+        "active",
+        "tablet",
+        "core-description"
+      ],
+      "viewport": [
+        768,
+        768
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "detail",
+        "record-observation",
+        "active",
+        "wide",
+        "core-description"
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "role": "linked",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 39
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "detail",
+        "record-observation",
+        "active",
+        "wide",
+        "core-description"
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "role": "essential",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "detail",
+        "record-observation",
+        "active",
+        "wide",
+        "core-description"
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "role": "incidental",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    },
+    {
+      "key": [
+        "geological-collection",
+        "core-description-review",
+        "record-observation",
+        "detail",
+        "record-observation",
+        "active",
+        "wide",
+        "core-description"
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "role": "none",
+      "qualified": true,
+      "prior_preserved": true,
+      "rejected": 31
+    }
+  ]
+}
