@@ -1,5 +1,5 @@
 """Controlled browser comparison, not independent model generations."""
-import json,sys,threading,functools
+import json,sys,threading,functools,traceback
 from pathlib import Path
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
@@ -28,10 +28,11 @@ def run(p,s,v,w,h,mode,percent):
   if mode=='keyboard':e.focus();e.press('Space')
   elif mode=='touch':e.tap()
   else:e.click()
-  r=e.bounding_box();assert r and r['x']>=-1 and r['x']+r['width']<=w+1
-  assert e.evaluate('''e=>{const r=e.getBoundingClientRect();return r.top>=-1&&r.bottom<=innerHeight+1&&e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}''')
+  p.evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(r))))')
+  r=e.bounding_box();assert r and r['x']>=-1 and r['x']+r['width']<=w+1,(selector,r,w)
+  assert e.evaluate('''e=>{const r=e.getBoundingClientRect();return r.top>=-1&&r.bottom<=innerHeight+1&&e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}'''),(selector,r,h,p.evaluate('scrollY'))
  def record(state,expected):
-  a=snap(p,s,w);assert not a['overflow'] and a['selected']==expected and a['result']==expected
+  a=snap(p,s,w);assert not a['overflow'] and a['selected']==expected and a['result']==expected,(state,expected,a)
   a['state']=state;a['gap']=observation_gap(contract,a,expected) if s!='none' else None
   return a
  observations=[record('initial','a')]
@@ -50,7 +51,8 @@ def run(p,s,v,w,h,mode,percent):
    p.set_viewport_size({'width':nw,'height':nh});p.evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))')
    after=snap(p,s,nw);assert after['selected']==after['result']=='b' and not after['overflow'] and observation_gap(contract,after,'b') is None
    reflow=dict(before=before,after=after,viewport=[nw,nh])
- return dict(sector=s,version=v,viewport=[w,h],mode=mode,percent=percent,observations=observations,reflow=reflow)
+ audit=p.evaluate('window.settledActionFocus');assert all(e['active'] and (e['before']==e['after'] if e['decision']=='none' else abs(e['after']-e['before']-(e['top'] if e['top']<0 else max(0,e['bottom']-h)))<=2) for e in audit)
+ return dict(sector=s,version=v,viewport=[w,h],mode=mode,percent=percent,observations=observations,reflow=reflow,focus_audit=audit)
 with sync_playwright() as pw:
  browser=pw.chromium.launch()
  for s in ['axis','topology','none']:
@@ -59,7 +61,7 @@ with sync_playwright() as pw:
     for mode,percent in [('pointer',100),('keyboard',100),('touch',100),('keyboard',200)]:
      c=browser.new_context(viewport={'width':w,'height':h},has_touch=mode=='touch')
      try:rows.append(run(c.new_page(),s,v,w,h,mode,percent))
-     except Exception as e:failure.append(dict(sector=s,version=v,viewport=[w,h],mode=mode,percent=percent,error=str(e)))
+     except Exception as e:failure.append(dict(sector=s,version=v,viewport=[w,h],mode=mode,percent=percent,error=str(e),trace=traceback.format_exc()))
      finally:c.close()
  browser.close()
 (out/'journeys.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2));(out/'failures.json').write_text(json.dumps(failure,indent=2))
