@@ -94,3 +94,10 @@ segments separately while preserving meaningful focal footprint. See
 [F4.27 focus and proximity](../lab/chatgpt/browser-plugin-update/FOCUS-PROXIMITY.md).
 Matched CALCE/ORILLA/UMBRAL are diagnostic fixtures, not independent model evidence.
 The candidate is beta.3.27; no release or integration implied.
+
+F4.28: preserve semantic reference frames, metric axes and directed topology across
+responsive changes and selected/confirmed/restored states, including an explicit
+non-spatial lane. See [spatial semantics](../lab/chatgpt/browser-plugin-update/SPATIAL-SEMANTICS.md).
+Research notes distinguish document evidence, standards guidance and unobserved live states.
+Beta.3.28 is a deterministic skills-only candidate; matched synthetic/browser fixtures
+are not independent model generations. No release or integration implied.
