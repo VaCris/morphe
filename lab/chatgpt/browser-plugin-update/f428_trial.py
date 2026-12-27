@@ -17,7 +17,7 @@ def snap(p,sector,w):
   raw.update(direction='down' if w>=850 else 'right',direction_visible='creciente' in raw['direction_text'],unit='cm',bounds=[0,20,50,100])
  if sector=='topology':
   expected=['Acceso → Helechos','Acceso → Orquídeas']
-  raw.update(text_edges=raw['edges'] if raw['route_text']==expected else [],connections_reviewed=p.evaluate('''()=>{const paths=[...document.querySelectorAll('.map svg path')];return paths.length===2&&paths.every(path=>{const end=(id,len)=>{const pt=path.getPointAtLength(len).matrixTransform(path.getScreenCTM()),r=document.querySelector('[data-id=+id+]').getBoundingClientRect();return Math.abs(pt.x-r.x-r.width/2)<2&&Math.abs(pt.y-r.y-r.height/2)<2};return end(path.dataset.from,0)&&end(path.dataset.to,path.getTotalLength())})}'''))
+  raw.update(text_edges=raw['edges'] if raw['route_text']==expected else [],connections_reviewed=p.evaluate('''()=>{const paths=[...document.querySelectorAll('.map svg path')];return paths.length===2&&paths.every(path=>{const end=(id,len)=>{const pt=path.getPointAtLength(len).matrixTransform(path.getScreenCTM()),r=[...document.querySelectorAll('.node')].find(n=>n.dataset.id===id).getBoundingClientRect();return Math.abs(pt.x-r.x-r.width/2)<2&&Math.abs(pt.y-r.y-r.height/2)<2};return end(path.dataset.from,0)&&end(path.dataset.to,path.getTotalLength())})}'''))
  return raw
 def run(p,s,v,w,h,mode,percent):
  errs=[];p.on('pageerror',lambda e:errs.append(str(e)));p.goto(url+f'?sector={s}&v={v}');p.evaluate(f'document.documentElement.style.fontSize="{percent}%"');p.evaluate('document.fonts.ready');p.evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))')
