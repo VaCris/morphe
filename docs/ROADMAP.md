@@ -101,3 +101,11 @@ non-spatial lane. See [spatial semantics](../lab/chatgpt/browser-plugin-update/S
 Research notes distinguish document evidence, standards guidance and unobserved live states.
 Beta.3.28 is a deterministic skills-only candidate; matched synthetic/browser fixtures
 are not independent model generations. No release or integration implied.
+
+
+F4.29: qualify transformed point marks and broken axes, independently measured directed paths,
+scoped task-media ordering and font/expanded-text resilience. See
+[quantitative semantics](../lab/chatgpt/browser-plugin-update/QUANTITATIVE-SEMANTICS.md).
+Beta.3.29 is an experimental skills-only candidate; independent installed-model and human
+acceptance remain mandatory prior to promotion. No release or merge implied.
+

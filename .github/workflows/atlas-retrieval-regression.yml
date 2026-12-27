@@ -215,6 +215,11 @@ jobs:
           cp "$temp/f428.zip" "$RUNNER_TEMP/f428-delivery/MORPHE-ChatGPT-v0.1.0-beta.3.28.zip"
           cp "$temp/f428-spatial.json" "$RUNNER_TEMP/f428-delivery/ATLAS-RESULTADOS.json"
           (cd "$RUNNER_TEMP/f428-delivery"; sha256sum *.zip *.json > SHA256SUMS; sha256sum -c SHA256SUMS)
+          python3 -B tests/test_f429_quantitative.py "$temp/f428.zip" "$temp"
+          mkdir -p "$RUNNER_TEMP/f429-delivery"
+          cp "$temp/f429.zip" "$RUNNER_TEMP/f429-delivery/MORPHE-ChatGPT-v0.1.0-beta.3.29.zip"
+          cp "$temp/f429-quantitative.json" "$RUNNER_TEMP/f429-delivery/ATLAS-RESULTADOS.json"
+          (cd "$RUNNER_TEMP/f429-delivery"; sha256sum *.zip *.json > SHA256SUMS; sha256sum -c SHA256SUMS)
           mkdir -p "$RUNNER_TEMP/f416-delivery"
           cp "$temp/f416.zip" "$RUNNER_TEMP/f416-delivery/MORPHE-ChatGPT-v0.1.0-beta.3.16.zip"
           cp "$temp/f416-discovery.json" "$RUNNER_TEMP/f416-delivery/ATLAS-RESULTADOS.json"
@@ -264,6 +269,14 @@ jobs:
         with:
           name: morphe-chatgpt-beta.3.17
           path: ${{ runner.temp }}/f417-delivery
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Retain tested beta.3.29 candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: morphe-chatgpt-beta.3.29
+          path: ${{ runner.temp }}/f429-delivery
           if-no-files-found: error
           retention-days: 14
 
@@ -384,7 +397,7 @@ jobs:
   browser:
     name: Real-browser and chromatic regression
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - name: Fetch exact public commit without credentials
         shell: bash
@@ -399,6 +412,16 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/morphe-venv"
           "$RUNNER_TEMP/morphe-venv/bin/pip" install playwright==1.56.0 Pillow==11.3.0 beautifulsoup4==4.13.4
           "$RUNNER_TEMP/morphe-venv/bin/python" -m playwright install --with-deps chromium
+      - name: Check F4.29 quantitative points, directed paths, proximity and fallback
+        run: '"$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f429_trial.py "$RUNNER_TEMP/f429-trial"'
+      - name: Retain F4.29 quantitative evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: f429-quantitative-evidence
+          path: ${{ runner.temp }}/f429-trial
+          if-no-files-found: warn
+          retention-days: 14
       - name: Check F4.28 spatial semantics and state continuity
         run: '"$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f428_trial.py "$RUNNER_TEMP/f428-trial"'
       - name: Retain F4.28 spatial evidence
