@@ -64,3 +64,57 @@ explicit media role, restoration, narrow task access, and matched structural
 alternatives. See [F4.22 state coherence](../lab/chatgpt/browser-plugin-update/STATE-COHERENCE.md).
 Synthetic tests and deterministic skills-only beta.3.22 are technical gates;
 independent installed-model and human evaluation remain pending. No release implied.
+
+F4.23: separate editorial purpose and scoped source review from prior evidence;
+predeclare control/media visibility and proximity budgets, preserve meaningful
+context, compare equivalent functional structures and exercise rendered input,
+focus and text-size stress. See [F4.23 editorial balance](../lab/chatgpt/browser-plugin-update/EDITORIAL-BALANCE.md).
+The skills-only beta.3.23 candidate retains previous controls. Independent
+installed-model generation and human visual acceptance remain pending.
+
+F4.24: preserve previous evidence; qualify same-observation control/result and consequence
+evidence, compare state-specific proximity and actual focal footprint, exercise sequential
+keyboard and 200% root text-size stress. See [F4.24 task/media proximity](../lab/chatgpt/browser-plugin-update/TASK-MEDIA-PROXIMITY.md).
+No change to published beta.2; independent installed-model and human review remain pending.
+
+F4.25: additive journey evidence and actual interaction scroll, preserve focal aspect and
+editorial spacing, stress long labels and translated content; matched fixtures and deterministic
+beta.3.25 candidate. See [F4.25 task continuity](../lab/chatgpt/browser-plugin-update/TASK-CONTINUITY.md).
+No independent model or human approval implied.
+
+F4.26: preserve prior journey evidence and separately protect the comparative meaningful
+footprint, multiple editorial subjects, full focus and error recovery; start travel
+at actual scroll offsets. Matched ORBITAL/ESTUARIO/REMIENDO fixtures and a deterministic
+skills-only beta.3.26 candidate. See [F4.26 visual integrity](../lab/chatgpt/browser-plugin-update/VISUAL-INTEGRITY.md).
+Independent installed-model and human review remain pending; no release implied.
+
+F4.27: qualify settled sequential focus in both directions, avoid unsolicited scroll
+and preserve the editor value/caret. Compare matched selector/result/confirmation
+segments separately while preserving meaningful focal footprint. See
+[F4.27 focus and proximity](../lab/chatgpt/browser-plugin-update/FOCUS-PROXIMITY.md).
+Matched CALCE/ORILLA/UMBRAL are diagnostic fixtures, not independent model evidence.
+The candidate is beta.3.27; no release or integration implied.
+
+F4.28: preserve semantic reference frames, metric axes and directed topology across
+responsive changes and selected/confirmed/restored states, including an explicit
+non-spatial lane. See [spatial semantics](../lab/chatgpt/browser-plugin-update/SPATIAL-SEMANTICS.md).
+Research notes distinguish document evidence, standards guidance and unobserved live states.
+Beta.3.28 is a deterministic skills-only candidate; matched synthetic/browser fixtures
+are not independent model generations. No release or integration implied.
+
+
+F4.29: qualify transformed point marks and broken axes, independently measured directed paths,
+scoped task-media ordering and font/expanded-text resilience. See
+[quantitative semantics](../lab/chatgpt/browser-plugin-update/QUANTITATIVE-SEMANTICS.md).
+Beta.3.29 is an experimental skills-only candidate; independent installed-model and human
+acceptance remain mandatory prior to promotion. No release or merge implied.
+
+
+
+## F4.30 — Contextual linkage (beta.3.30 candidate)
+- F4.30.1: role-, region-, task- and state-scoped evidence review without re-ranking.
+- F4.30.2: locale-safe quantitative labels, explicit broken scales and equal-value marks.
+- F4.30.3: branch graph topology, preview and selected complete route.
+- F4.30.4: intrinsic photographic subject geometry and cue/state linkage.
+- F4.30.5: local action proximity, state restoration, reflow and failure handling.
+- F4.30.6: deterministic additive ZIP and cumulative CI; independent holdout and maintainer approval remain pending.
