@@ -109,3 +109,12 @@ scoped task-media ordering and font/expanded-text resilience. See
 Beta.3.29 is an experimental skills-only candidate; independent installed-model and human
 acceptance remain mandatory prior to promotion. No release or merge implied.
 
+
+
+## F4.30 — Contextual linkage (beta.3.30 candidate)
+- F4.30.1: role-, region-, task- and state-scoped evidence review without re-ranking.
+- F4.30.2: locale-safe quantitative labels, explicit broken scales and equal-value marks.
+- F4.30.3: branch graph topology, preview and selected complete route.
+- F4.30.4: intrinsic photographic subject geometry and cue/state linkage.
+- F4.30.5: local action proximity, state restoration, reflow and failure handling.
+- F4.30.6: deterministic additive ZIP and cumulative CI; independent holdout and maintainer approval remain pending.
