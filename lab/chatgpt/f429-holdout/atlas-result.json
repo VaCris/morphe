@@ -1,0 +1,2010 @@
+{
+  "archives": {
+    "28": {
+      "sha256": "89f8bffc621e4ed78777c4c07e165e29a7c6e4ab53f63e2587d4bd03b67d86c7",
+      "entries": 51,
+      "manifest": true,
+      "skill": true
+    },
+    "29": {
+      "sha256": "8f248aec0102b95c807bd2597e0dadd193cedbec5574c3dbb4999e867ae39c4c",
+      "entries": 52,
+      "manifest": true,
+      "skill": true
+    }
+  },
+  "diff": {
+    "ATLAS-CATALOG.md": {
+      "equal": true,
+      "sha256": "1d8d2a21e614c272f7fe020d0633f1ea6e41254f50b157ad79e06c994669c377"
+    },
+    "ATLAS-DISCOVERY.md": {
+      "equal": true,
+      "sha256": "90edbf352620da11f871ebf56d53c4018ddc1be074497e4c9a72cfe15162bf70"
+    },
+    "ATLAS-ROUTING.md": {
+      "equal": true,
+      "sha256": "e09f60eeb56c7e8e2351df7fe7a573da7aea00b06ff85c3cb3cc1a30ad415c88"
+    },
+    "ATLAS-SECTION-RESEARCH.md": {
+      "equal": true,
+      "sha256": "c325d74b0b95ebc29aec143b6c92088aa19b0f66c02c4ff3f77324f03002321d"
+    },
+    "ATLAS-TRANSFERS.md": {
+      "equal": true,
+      "sha256": "204662904936ea6599afba4dc4cfbd1db849466ee0d197d6821a4fcaa8f333e8"
+    }
+  },
+  "cases": {
+    "aeris": {
+      "sector": "aerobiology",
+      "page": "operations-dashboard",
+      "intent": "compare pollen readings",
+      "topics": [
+        "dashboard",
+        "table",
+        "component",
+        "typography"
+      ],
+      "cats": [
+        "ux-product",
+        "ui-components",
+        "typography"
+      ],
+      "sections": [
+        "metrics",
+        "choice",
+        "confirmation"
+      ],
+      "first_party": [
+        "https://education.aaaai.org/sites/default/files/Establish%20Sampling%20Station%20Handout-1.pdf#page=6",
+        "https://d3js.org/d3-scale/log"
+      ],
+      "queue": [
+        {
+          "id": "SRC-008",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "dashboard",
+              "priority": 1,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "table",
+              "priority": 1,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 1,
+              "position": 2
+            },
+            {
+              "tier": "whole-page",
+              "topic": "product-page",
+              "priority": 1,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "ux-product",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-003",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 1,
+              "position": 3
+            },
+            {
+              "tier": "category",
+              "category": "typography",
+              "position": 2
+            }
+          ]
+        },
+        {
+          "id": "SRC-004",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "dashboard",
+              "priority": 2,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "table",
+              "priority": 2,
+              "position": 1
+            },
+            {
+              "tier": "whole-page",
+              "topic": "product-page",
+              "priority": 2,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "ux-product",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-012",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "dashboard",
+              "priority": 3,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "table",
+              "priority": 3,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 2,
+              "position": 2
+            },
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 4,
+              "position": 3
+            },
+            {
+              "tier": "whole-page",
+              "topic": "product-page",
+              "priority": 3,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-028",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 2,
+              "position": 3
+            }
+          ]
+        },
+        {
+          "id": "SRC-016",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "dashboard",
+              "priority": 4,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "table",
+              "priority": 4,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 3,
+              "position": 2
+            },
+            {
+              "tier": "whole-page",
+              "topic": "product-page",
+              "priority": 4,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-026",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 3,
+              "position": 3
+            }
+          ]
+        },
+        {
+          "id": "SRC-005",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "dashboard",
+              "priority": 5,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 4,
+              "position": 2
+            },
+            {
+              "tier": "whole-page",
+              "topic": "product-page",
+              "priority": 5,
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-039",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "dashboard",
+              "priority": 6,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "table",
+              "priority": 5,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 9,
+              "position": 2
+            },
+            {
+              "tier": "whole-page",
+              "topic": "product-page",
+              "priority": 6,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-030",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 5,
+              "position": 2
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-007",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 5,
+              "position": 3
+            }
+          ]
+        },
+        {
+          "id": "SRC-040",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "dashboard",
+              "priority": 7,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "table",
+              "priority": 6,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 10,
+              "position": 2
+            },
+            {
+              "tier": "whole-page",
+              "topic": "product-page",
+              "priority": 7,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-021",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 6,
+              "position": 2
+            }
+          ]
+        },
+        {
+          "id": "SRC-029",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 6,
+              "position": 3
+            }
+          ]
+        },
+        {
+          "id": "SRC-041",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "dashboard",
+              "priority": 8,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "table",
+              "priority": 7,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 11,
+              "position": 2
+            },
+            {
+              "tier": "whole-page",
+              "topic": "product-page",
+              "priority": 8,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-015",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 7,
+              "position": 2
+            }
+          ]
+        },
+        {
+          "id": "SRC-033",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 7,
+              "position": 3
+            }
+          ]
+        },
+        {
+          "id": "SRC-046",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "dashboard",
+              "priority": 10,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "table",
+              "priority": 8,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 14,
+              "position": 2
+            },
+            {
+              "tier": "whole-page",
+              "topic": "product-page",
+              "priority": 11,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-038",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 8,
+              "position": 2
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-042",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 12,
+              "position": 2
+            },
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 8,
+              "position": 3
+            },
+            {
+              "tier": "whole-page",
+              "topic": "product-page",
+              "priority": 9,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-043",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "dashboard",
+              "priority": 9,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 13,
+              "position": 2
+            },
+            {
+              "tier": "whole-page",
+              "topic": "product-page",
+              "priority": 10,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-048",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 9,
+              "position": 3
+            },
+            {
+              "tier": "category",
+              "category": "typography",
+              "position": 2
+            }
+          ]
+        },
+        {
+          "id": "SRC-054",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 10,
+              "position": 3
+            }
+          ]
+        },
+        {
+          "id": "SRC-055",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 11,
+              "position": 3
+            }
+          ]
+        },
+        {
+          "id": "SRC-057",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 12,
+              "position": 3
+            }
+          ]
+        },
+        {
+          "id": "SRC-049",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 15,
+              "position": 2
+            }
+          ]
+        },
+        {
+          "id": "SRC-050",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 16,
+              "position": 2
+            }
+          ]
+        },
+        {
+          "id": "SRC-051",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 17,
+              "position": 2
+            }
+          ]
+        },
+        {
+          "id": "SRC-052",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 18,
+              "position": 2
+            }
+          ]
+        },
+        {
+          "id": "SRC-059",
+          "rank_reasons": [
+            {
+              "tier": "whole-page",
+              "topic": "product-page",
+              "priority": 12,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "ux-product",
+              "position": 0
+            }
+          ]
+        }
+      ],
+      "count": 30,
+      "top6": [
+        "SRC-008",
+        "SRC-003",
+        "SRC-004",
+        "SRC-012",
+        "SRC-028",
+        "SRC-016"
+      ],
+      "parity": true,
+      "exact_REF_VIS_PAT_qualified": 0,
+      "source_kind": "document/text only; exact interface not inspected"
+    },
+    "semilla": {
+      "sector": "seed genebank conservation",
+      "page": "product-detail",
+      "intent": "review accession provenance",
+      "topics": [
+        "flow",
+        "component",
+        "table",
+        "typography"
+      ],
+      "cats": [
+        "ux-product",
+        "ui-components",
+        "typography"
+      ],
+      "sections": [
+        "detail",
+        "choice",
+        "confirmation"
+      ],
+      "first_party": [
+        "https://ggce.genesys-pgr.org/docs/manual/accession/passport/"
+      ],
+      "queue": [
+        {
+          "id": "SRC-004",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "flow",
+              "priority": 1,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "table",
+              "priority": 2,
+              "position": 2
+            },
+            {
+              "tier": "whole-page",
+              "topic": "product-page",
+              "priority": 2,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "ux-product",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-008",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "flow",
+              "priority": 2,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 1,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "table",
+              "priority": 1,
+              "position": 2
+            },
+            {
+              "tier": "whole-page",
+              "topic": "product-page",
+              "priority": 1,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "ux-product",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-003",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 1,
+              "position": 3
+            },
+            {
+              "tier": "category",
+              "category": "typography",
+              "position": 2
+            }
+          ]
+        },
+        {
+          "id": "SRC-012",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "flow",
+              "priority": 3,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 2,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "table",
+              "priority": 3,
+              "position": 2
+            },
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 4,
+              "position": 3
+            },
+            {
+              "tier": "whole-page",
+              "topic": "product-page",
+              "priority": 3,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-028",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 2,
+              "position": 3
+            }
+          ]
+        },
+        {
+          "id": "SRC-016",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "flow",
+              "priority": 4,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 3,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "table",
+              "priority": 4,
+              "position": 2
+            },
+            {
+              "tier": "whole-page",
+              "topic": "product-page",
+              "priority": 4,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-026",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 3,
+              "position": 3
+            }
+          ]
+        },
+        {
+          "id": "SRC-005",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "flow",
+              "priority": 5,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 4,
+              "position": 1
+            },
+            {
+              "tier": "whole-page",
+              "topic": "product-page",
+              "priority": 5,
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-030",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 5,
+              "position": 1
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-039",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "flow",
+              "priority": 7,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 9,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "table",
+              "priority": 5,
+              "position": 2
+            },
+            {
+              "tier": "whole-page",
+              "topic": "product-page",
+              "priority": 6,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-007",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 5,
+              "position": 3
+            }
+          ]
+        },
+        {
+          "id": "SRC-036",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "flow",
+              "priority": 6,
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-021",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 6,
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-040",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 10,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "table",
+              "priority": 6,
+              "position": 2
+            },
+            {
+              "tier": "whole-page",
+              "topic": "product-page",
+              "priority": 7,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-029",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 6,
+              "position": 3
+            }
+          ]
+        },
+        {
+          "id": "SRC-015",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 7,
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-041",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 11,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "table",
+              "priority": 7,
+              "position": 2
+            },
+            {
+              "tier": "whole-page",
+              "topic": "product-page",
+              "priority": 8,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-033",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 7,
+              "position": 3
+            }
+          ]
+        },
+        {
+          "id": "SRC-059",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "flow",
+              "priority": 8,
+              "position": 0
+            },
+            {
+              "tier": "whole-page",
+              "topic": "product-page",
+              "priority": 12,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "ux-product",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-038",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 8,
+              "position": 1
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-046",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 14,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "table",
+              "priority": 8,
+              "position": 2
+            },
+            {
+              "tier": "whole-page",
+              "topic": "product-page",
+              "priority": 11,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-042",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 12,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 8,
+              "position": 3
+            },
+            {
+              "tier": "whole-page",
+              "topic": "product-page",
+              "priority": 9,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-048",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 9,
+              "position": 3
+            },
+            {
+              "tier": "category",
+              "category": "typography",
+              "position": 2
+            }
+          ]
+        },
+        {
+          "id": "SRC-054",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 10,
+              "position": 3
+            }
+          ]
+        },
+        {
+          "id": "SRC-055",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 11,
+              "position": 3
+            }
+          ]
+        },
+        {
+          "id": "SRC-057",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 12,
+              "position": 3
+            }
+          ]
+        },
+        {
+          "id": "SRC-043",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 13,
+              "position": 1
+            },
+            {
+              "tier": "whole-page",
+              "topic": "product-page",
+              "priority": 10,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-049",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 15,
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-050",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 16,
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-051",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 17,
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-052",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 18,
+              "position": 1
+            }
+          ]
+        }
+      ],
+      "count": 31,
+      "top6": [
+        "SRC-004",
+        "SRC-008",
+        "SRC-003",
+        "SRC-012",
+        "SRC-028",
+        "SRC-016"
+      ],
+      "parity": true,
+      "exact_REF_VIS_PAT_qualified": 0,
+      "source_kind": "document/text only; exact interface not inspected"
+    },
+    "caliza": {
+      "sector": "architectural surface materials",
+      "page": "product-listing",
+      "intent": "compare products",
+      "topics": [
+        "catalog",
+        "gallery",
+        "editorial",
+        "fonts"
+      ],
+      "cats": [
+        "inspiration-moodboards",
+        "ux-product",
+        "typography"
+      ],
+      "sections": [
+        "catalog",
+        "choice",
+        "confirmation"
+      ],
+      "first_party": [
+        "https://terrazzoltd.com/aggregate-series/",
+        "https://rossello.com.pe/wp-content/uploads/TERRAZO2025-flyer.pdf#page=7"
+      ],
+      "queue": [
+        {
+          "id": "SRC-008",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "catalog",
+              "priority": 1,
+              "position": 0
+            },
+            {
+              "tier": "intent",
+              "topic": "catalog",
+              "priority": 1,
+              "position": 0
+            },
+            {
+              "tier": "intent",
+              "topic": "table",
+              "priority": 1,
+              "position": 1
+            },
+            {
+              "tier": "category",
+              "category": "ux-product",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-026",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "catalog",
+              "priority": 4,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "gallery",
+              "priority": 1,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "editorial",
+              "priority": 2,
+              "position": 2
+            },
+            {
+              "tier": "intent",
+              "topic": "catalog",
+              "priority": 4,
+              "position": 0
+            },
+            {
+              "tier": "whole-page",
+              "topic": "sector",
+              "priority": 4,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-025",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "catalog",
+              "priority": 3,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "gallery",
+              "priority": 5,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "editorial",
+              "priority": 1,
+              "position": 2
+            },
+            {
+              "tier": "intent",
+              "topic": "catalog",
+              "priority": 3,
+              "position": 0
+            },
+            {
+              "tier": "whole-page",
+              "topic": "sector",
+              "priority": 5,
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-048",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "fonts",
+              "priority": 1,
+              "position": 3
+            },
+            {
+              "tier": "category",
+              "category": "typography",
+              "position": 2
+            }
+          ]
+        },
+        {
+          "id": "SRC-004",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "catalog",
+              "priority": 2,
+              "position": 0
+            },
+            {
+              "tier": "intent",
+              "topic": "catalog",
+              "priority": 2,
+              "position": 0
+            },
+            {
+              "tier": "intent",
+              "topic": "table",
+              "priority": 2,
+              "position": 1
+            },
+            {
+              "tier": "category",
+              "category": "ux-product",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-028",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "gallery",
+              "priority": 2,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "editorial",
+              "priority": 3,
+              "position": 2
+            },
+            {
+              "tier": "whole-page",
+              "topic": "sector",
+              "priority": 2,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-002",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "catalog",
+              "priority": 5,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "gallery",
+              "priority": 3,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "editorial",
+              "priority": 4,
+              "position": 2
+            },
+            {
+              "tier": "intent",
+              "topic": "catalog",
+              "priority": 5,
+              "position": 0
+            },
+            {
+              "tier": "whole-page",
+              "topic": "sector",
+              "priority": 3,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-020",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "gallery",
+              "priority": 4,
+              "position": 1
+            },
+            {
+              "tier": "whole-page",
+              "topic": "sector",
+              "priority": 1,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-031",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "editorial",
+              "priority": 5,
+              "position": 2
+            },
+            {
+              "tier": "whole-page",
+              "topic": "sector",
+              "priority": 9,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-012",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "catalog",
+              "priority": 6,
+              "position": 0
+            },
+            {
+              "tier": "intent",
+              "topic": "catalog",
+              "priority": 6,
+              "position": 0
+            },
+            {
+              "tier": "intent",
+              "topic": "table",
+              "priority": 3,
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-009",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "gallery",
+              "priority": 6,
+              "position": 1
+            },
+            {
+              "tier": "whole-page",
+              "topic": "sector",
+              "priority": 6,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-007",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "editorial",
+              "priority": 6,
+              "position": 2
+            },
+            {
+              "tier": "whole-page",
+              "topic": "sector",
+              "priority": 8,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-006",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "gallery",
+              "priority": 7,
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-029",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "editorial",
+              "priority": 7,
+              "position": 2
+            },
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-032",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "gallery",
+              "priority": 8,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "editorial",
+              "priority": 8,
+              "position": 2
+            },
+            {
+              "tier": "whole-page",
+              "topic": "sector",
+              "priority": 10,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-033",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "gallery",
+              "priority": 9,
+              "position": 1
+            },
+            {
+              "tier": "whole-page",
+              "topic": "sector",
+              "priority": 11,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-045",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "editorial",
+              "priority": 9,
+              "position": 2
+            }
+          ]
+        },
+        {
+          "id": "SRC-054",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "gallery",
+              "priority": 10,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "editorial",
+              "priority": 10,
+              "position": 2
+            },
+            {
+              "tier": "whole-page",
+              "topic": "sector",
+              "priority": 14,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-055",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "gallery",
+              "priority": 11,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "editorial",
+              "priority": 11,
+              "position": 2
+            },
+            {
+              "tier": "whole-page",
+              "topic": "sector",
+              "priority": 15,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-056",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "gallery",
+              "priority": 12,
+              "position": 1
+            },
+            {
+              "tier": "whole-page",
+              "topic": "sector",
+              "priority": 16,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-057",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "gallery",
+              "priority": 13,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "editorial",
+              "priority": 12,
+              "position": 2
+            },
+            {
+              "tier": "whole-page",
+              "topic": "sector",
+              "priority": 17,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-058",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "gallery",
+              "priority": 14,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "editorial",
+              "priority": 13,
+              "position": 2
+            },
+            {
+              "tier": "whole-page",
+              "topic": "sector",
+              "priority": 18,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-027",
+          "rank_reasons": [
+            {
+              "tier": "whole-page",
+              "topic": "sector",
+              "priority": 7,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-005",
+          "rank_reasons": [
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-021",
+          "rank_reasons": [
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-034",
+          "rank_reasons": [
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-059",
+          "rank_reasons": [
+            {
+              "tier": "category",
+              "category": "ux-product",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-003",
+          "rank_reasons": [
+            {
+              "tier": "category",
+              "category": "typography",
+              "position": 2
+            }
+          ]
+        },
+        {
+          "id": "SRC-016",
+          "rank_reasons": [
+            {
+              "tier": "intent",
+              "topic": "table",
+              "priority": 4,
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-039",
+          "rank_reasons": [
+            {
+              "tier": "intent",
+              "topic": "table",
+              "priority": 5,
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-040",
+          "rank_reasons": [
+            {
+              "tier": "intent",
+              "topic": "table",
+              "priority": 6,
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-041",
+          "rank_reasons": [
+            {
+              "tier": "intent",
+              "topic": "table",
+              "priority": 7,
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-046",
+          "rank_reasons": [
+            {
+              "tier": "intent",
+              "topic": "table",
+              "priority": 8,
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-044",
+          "rank_reasons": [
+            {
+              "tier": "whole-page",
+              "topic": "sector",
+              "priority": 12,
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-053",
+          "rank_reasons": [
+            {
+              "tier": "whole-page",
+              "topic": "sector",
+              "priority": 13,
+              "position": 0
+            }
+          ]
+        }
+      ],
+      "count": 35,
+      "top6": [
+        "SRC-008",
+        "SRC-026",
+        "SRC-025",
+        "SRC-048",
+        "SRC-004",
+        "SRC-028"
+      ],
+      "parity": true,
+      "exact_REF_VIS_PAT_qualified": 0,
+      "source_kind": "document/text only; exact interface not inspected"
+    }
+  }
+}

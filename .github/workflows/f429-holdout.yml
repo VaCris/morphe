@@ -1,0 +1,35 @@
+name: MORPHE F4.29 independent holdout
+on:
+  pull_request:
+    branches: [develop]
+    paths:
+      - 'lab/chatgpt/f429-holdout/**'
+      - '.github/workflows/f429-holdout.yml'
+permissions:
+  contents: read
+jobs:
+  holdout:
+    if: github.head_ref == 'lab/f429-holdout-20261228'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned browser harness
+        run: |
+          npm install --prefix /tmp/f429 --no-audit --no-fund playwright@1.56.0
+          /tmp/f429/node_modules/.bin/playwright install --with-deps chromium
+      - name: Test controlled holdout
+        env:
+          NODE_PATH: /tmp/f429/node_modules
+        run: node lab/chatgpt/f429-holdout/test.cjs evidence-f429
+      - name: Preserve observed states and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: f429-holdout-browser
+          path: evidence-f429/
+          if-no-files-found: error
+          retention-days: 7
