@@ -118,3 +118,12 @@ acceptance remain mandatory prior to promotion. No release or merge implied.
 - F4.30.4: intrinsic photographic subject geometry and cue/state linkage.
 - F4.30.5: local action proximity, state restoration, reflow and failure handling.
 - F4.30.6: deterministic additive ZIP and cumulative CI; independent holdout and maintainer approval remain pending.
+
+## F4.31 — Localized continuity (beta.3.31 candidate)
+- F4.31.1: explicitly profiled regional notation, raw/display preservation and strict separators.
+- F4.31.2: measured glyph-level fallback and unavailable fonts.
+- F4.31.3: compact directed graph and end-to-end control/visual/action continuity.
+- F4.31.4: photographed subject regions, painted-image projection and media failure.
+- F4.31.5: scope and query ID, evidence lanes and preserved original ranks.
+- F4.31.6: reproducible additive installer, cumulative CI and separate independent installed-model and human gates.
+See [localized continuity](../lab/chatgpt/browser-plugin-update/LOCALIZED-CONTINUITY.md) and [protocol](../lab/chatgpt/browser-plugin-update/F431-PROTOCOL.md). No promotion or merge implied.

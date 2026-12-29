@@ -225,6 +225,11 @@ jobs:
           cp "$temp/f430.zip" "$RUNNER_TEMP/f430-delivery/MORPHE-ChatGPT-v0.1.0-beta.3.30.zip"
           cp "$temp/f430-contextual.json" "$RUNNER_TEMP/f430-delivery/ATLAS-RESULTADOS.json"
           (cd "$RUNNER_TEMP/f430-delivery"; sha256sum *.zip *.json > SHA256SUMS; sha256sum -c SHA256SUMS)
+          python3 -B tests/test_f431_continuity.py "$temp/f430.zip" "$temp"
+          mkdir -p "$RUNNER_TEMP/f431-delivery"
+          cp "$temp/f431.zip" "$RUNNER_TEMP/f431-delivery/MORPHE-ChatGPT-v0.1.0-beta.3.31.zip"
+          cp "$temp/f431-contextual.json" "$RUNNER_TEMP/f431-delivery/ATLAS-RESULTADOS.json"
+          (cd "$RUNNER_TEMP/f431-delivery"; sha256sum *.zip *.json > SHA256SUMS; sha256sum -c SHA256SUMS)
           mkdir -p "$RUNNER_TEMP/f416-delivery"
           cp "$temp/f416.zip" "$RUNNER_TEMP/f416-delivery/MORPHE-ChatGPT-v0.1.0-beta.3.16.zip"
           cp "$temp/f416-discovery.json" "$RUNNER_TEMP/f416-delivery/ATLAS-RESULTADOS.json"
@@ -274,6 +279,14 @@ jobs:
         with:
           name: morphe-chatgpt-beta.3.17
           path: ${{ runner.temp }}/f417-delivery
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Retain tested beta.3.31 candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: morphe-chatgpt-beta.3.31
+          path: ${{ runner.temp }}/f431-delivery
           if-no-files-found: error
           retention-days: 14
 
@@ -425,6 +438,18 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/morphe-venv"
           "$RUNNER_TEMP/morphe-venv/bin/pip" install playwright==1.56.0 Pillow==11.3.0 beautifulsoup4==4.13.4
           "$RUNNER_TEMP/morphe-venv/bin/python" -m playwright install --with-deps chromium
+      - name: Check F4.31 localized continuity
+        run: |
+          npm install --prefix "$RUNNER_TEMP/f431-browser" --no-audit --no-fund playwright@1.56.0
+          NODE_PATH="$RUNNER_TEMP/f431-browser/node_modules" node lab/chatgpt/browser-plugin-update/f431-fixtures/test.cjs "$RUNNER_TEMP/f431-trial"
+      - name: Retain F4.31 localized continuity evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: f431-localized-evidence
+          path: ${{ runner.temp }}/f431-trial
+          if-no-files-found: warn
+          retention-days: 14
       - name: Check F4.30 contextual linkage
         run: '"$RUNNER_TEMP/morphe-venv/bin/python" -B lab/chatgpt/browser-plugin-update/f430_trial.py "$RUNNER_TEMP/f430-trial"'
       - name: Retain F4.30 contextual linkage evidence
