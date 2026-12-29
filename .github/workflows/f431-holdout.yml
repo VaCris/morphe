@@ -1,0 +1,37 @@
+name: MORPHE F4.31 holdout
+on:
+  pull_request:
+    branches: [develop]
+    paths:
+      - 'lab/chatgpt/f431-holdout/**'
+      - '.github/workflows/f431-holdout.yml'
+permissions:
+  contents: read
+jobs:
+  holdout:
+    if: github.head_ref == 'lab/f431-holdout-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned browser
+        run: |
+          npm install --prefix /tmp/f431 --no-audit --no-fund playwright@1.56.0
+          /tmp/f431/node_modules/.bin/playwright install --with-deps chromium
+      - name: Execute matched holdout
+        env:
+          NODE_PATH: /tmp/f431/node_modules
+        run: node lab/chatgpt/f431-holdout/test.cjs evidence-f431
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f431-holdout-browser
+          path: evidence-f431/
+          if-no-files-found: error
+          retention-days: 7

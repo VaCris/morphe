@@ -1,0 +1,4736 @@
+{
+  "archives": {
+    "30": {
+      "sha256": "32918d842f793ca5189bd6b56397687bd74c3f548fa9b3b6db519c95bede390f",
+      "entries": 53
+    },
+    "31": {
+      "sha256": "bf58c2c445a7dc0de781674eaec7ea54c29591cc2335a48bbd2f16117584f38a",
+      "entries": 54
+    }
+  },
+  "diff": {
+    "ATLAS-CATALOG.md": {
+      "equal": true,
+      "sha256": "1d8d2a21e614c272f7fe020d0633f1ea6e41254f50b157ad79e06c994669c377"
+    },
+    "ATLAS-DISCOVERY.md": {
+      "equal": true,
+      "sha256": "90edbf352620da11f871ebf56d53c4018ddc1be074497e4c9a72cfe15162bf70"
+    },
+    "ATLAS-ROUTING.md": {
+      "equal": true,
+      "sha256": "e09f60eeb56c7e8e2351df7fe7a573da7aea00b06ff85c3cb3cc1a30ad415c88"
+    },
+    "ATLAS-SECTION-RESEARCH.md": {
+      "equal": true,
+      "sha256": "c325d74b0b95ebc29aec143b6c92088aa19b0f66c02c4ff3f77324f03002321d"
+    },
+    "ATLAS-TRANSFERS.md": {
+      "equal": true,
+      "sha256": "204662904936ea6599afba4dc4cfbd1db849466ee0d197d6821a4fcaa8f333e8"
+    }
+  },
+  "cases": {
+    "metro": {
+      "sector": "laboratory metrology",
+      "page": "measurement-review",
+      "intent": "compare measurements",
+      "topics": [
+        "table",
+        "dashboard",
+        "typography"
+      ],
+      "cats": [
+        "ux-product",
+        "ui-components",
+        "typography"
+      ],
+      "queue": [
+        {
+          "id": "SRC-008",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "table",
+              "priority": 1,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "dashboard",
+              "priority": 1,
+              "position": 1
+            },
+            {
+              "tier": "category",
+              "category": "ux-product",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-003",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 1,
+              "position": 2
+            },
+            {
+              "tier": "category",
+              "category": "typography",
+              "position": 2
+            }
+          ]
+        },
+        {
+          "id": "SRC-004",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "table",
+              "priority": 2,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "dashboard",
+              "priority": 2,
+              "position": 1
+            },
+            {
+              "tier": "category",
+              "category": "ux-product",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-028",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 2,
+              "position": 2
+            }
+          ]
+        },
+        {
+          "id": "SRC-012",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "table",
+              "priority": 3,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "dashboard",
+              "priority": 3,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 4,
+              "position": 2
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-026",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 3,
+              "position": 2
+            }
+          ]
+        },
+        {
+          "id": "SRC-016",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "table",
+              "priority": 4,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "dashboard",
+              "priority": 4,
+              "position": 1
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-039",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "table",
+              "priority": 5,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "dashboard",
+              "priority": 6,
+              "position": 1
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-005",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "dashboard",
+              "priority": 5,
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-007",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 5,
+              "position": 2
+            }
+          ]
+        },
+        {
+          "id": "SRC-040",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "table",
+              "priority": 6,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "dashboard",
+              "priority": 7,
+              "position": 1
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-029",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 6,
+              "position": 2
+            }
+          ]
+        },
+        {
+          "id": "SRC-041",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "table",
+              "priority": 7,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "dashboard",
+              "priority": 8,
+              "position": 1
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-033",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 7,
+              "position": 2
+            }
+          ]
+        },
+        {
+          "id": "SRC-046",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "table",
+              "priority": 8,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "dashboard",
+              "priority": 10,
+              "position": 1
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-042",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 8,
+              "position": 2
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-043",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "dashboard",
+              "priority": 9,
+              "position": 1
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-048",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 9,
+              "position": 2
+            },
+            {
+              "tier": "category",
+              "category": "typography",
+              "position": 2
+            }
+          ]
+        },
+        {
+          "id": "SRC-054",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 10,
+              "position": 2
+            }
+          ]
+        },
+        {
+          "id": "SRC-055",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 11,
+              "position": 2
+            }
+          ]
+        },
+        {
+          "id": "SRC-057",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 12,
+              "position": 2
+            }
+          ]
+        },
+        {
+          "id": "SRC-059",
+          "rank_reasons": [
+            {
+              "tier": "category",
+              "category": "ux-product",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-030",
+          "rank_reasons": [
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-038",
+          "rank_reasons": [
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        }
+      ],
+      "count": 24,
+      "top6": [
+        "SRC-008",
+        "SRC-003",
+        "SRC-004",
+        "SRC-028",
+        "SRC-012",
+        "SRC-026"
+      ],
+      "parity": true,
+      "exact_REF_VIS_PAT_qualified": 0
+    },
+    "frame": {
+      "sector": "animation production",
+      "page": "shot-review",
+      "intent": "review dependencies",
+      "topics": [
+        "flow",
+        "component",
+        "table"
+      ],
+      "cats": [
+        "ux-product",
+        "ui-components"
+      ],
+      "queue": [
+        {
+          "id": "SRC-004",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "flow",
+              "priority": 1,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "table",
+              "priority": 2,
+              "position": 2
+            },
+            {
+              "tier": "category",
+              "category": "ux-product",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-008",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "flow",
+              "priority": 2,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 1,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "table",
+              "priority": 1,
+              "position": 2
+            },
+            {
+              "tier": "category",
+              "category": "ux-product",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-012",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "flow",
+              "priority": 3,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 2,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "table",
+              "priority": 3,
+              "position": 2
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-016",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "flow",
+              "priority": 4,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 3,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "table",
+              "priority": 4,
+              "position": 2
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-005",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "flow",
+              "priority": 5,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 4,
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-030",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 5,
+              "position": 1
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-039",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "flow",
+              "priority": 7,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 9,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "table",
+              "priority": 5,
+              "position": 2
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-036",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "flow",
+              "priority": 6,
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-021",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 6,
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-040",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 10,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "table",
+              "priority": 6,
+              "position": 2
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-015",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 7,
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-041",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 11,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "table",
+              "priority": 7,
+              "position": 2
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-059",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "flow",
+              "priority": 8,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "ux-product",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-038",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 8,
+              "position": 1
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-046",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 14,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "table",
+              "priority": 8,
+              "position": 2
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-042",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 12,
+              "position": 1
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-043",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 13,
+              "position": 1
+            },
+            {
+              "tier": "category",
+              "category": "ui-components",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-049",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 15,
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-050",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 16,
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-051",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 17,
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-052",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "component",
+              "priority": 18,
+              "position": 1
+            }
+          ]
+        }
+      ],
+      "count": 21,
+      "top6": [
+        "SRC-004",
+        "SRC-008",
+        "SRC-012",
+        "SRC-016",
+        "SRC-005",
+        "SRC-030"
+      ],
+      "parity": true,
+      "exact_REF_VIS_PAT_qualified": 0
+    },
+    "api": {
+      "sector": "beekeeping",
+      "page": "field-observation",
+      "intent": "identify region",
+      "topics": [
+        "gallery",
+        "editorial",
+        "typography"
+      ],
+      "cats": [
+        "inspiration-moodboards",
+        "ux-product",
+        "typography"
+      ],
+      "queue": [
+        {
+          "id": "SRC-026",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "gallery",
+              "priority": 1,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "editorial",
+              "priority": 2,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 3,
+              "position": 2
+            },
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-025",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "gallery",
+              "priority": 5,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "editorial",
+              "priority": 1,
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-003",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 1,
+              "position": 2
+            },
+            {
+              "tier": "category",
+              "category": "typography",
+              "position": 2
+            }
+          ]
+        },
+        {
+          "id": "SRC-028",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "gallery",
+              "priority": 2,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "editorial",
+              "priority": 3,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 2,
+              "position": 2
+            },
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-002",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "gallery",
+              "priority": 3,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "editorial",
+              "priority": 4,
+              "position": 1
+            },
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-020",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "gallery",
+              "priority": 4,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-012",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 4,
+              "position": 2
+            }
+          ]
+        },
+        {
+          "id": "SRC-031",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "editorial",
+              "priority": 5,
+              "position": 1
+            },
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-007",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "editorial",
+              "priority": 6,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 5,
+              "position": 2
+            },
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-009",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "gallery",
+              "priority": 6,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-029",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "editorial",
+              "priority": 7,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 6,
+              "position": 2
+            },
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-006",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "gallery",
+              "priority": 7,
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-033",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "gallery",
+              "priority": 9,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 7,
+              "position": 2
+            },
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-032",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "gallery",
+              "priority": 8,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "editorial",
+              "priority": 8,
+              "position": 1
+            },
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-042",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 8,
+              "position": 2
+            }
+          ]
+        },
+        {
+          "id": "SRC-045",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "editorial",
+              "priority": 9,
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-048",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 9,
+              "position": 2
+            },
+            {
+              "tier": "category",
+              "category": "typography",
+              "position": 2
+            }
+          ]
+        },
+        {
+          "id": "SRC-054",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "gallery",
+              "priority": 10,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "editorial",
+              "priority": 10,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 10,
+              "position": 2
+            },
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-055",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "gallery",
+              "priority": 11,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "editorial",
+              "priority": 11,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 11,
+              "position": 2
+            },
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-056",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "gallery",
+              "priority": 12,
+              "position": 0
+            },
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-057",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "gallery",
+              "priority": 13,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "editorial",
+              "priority": 12,
+              "position": 1
+            },
+            {
+              "tier": "explicit",
+              "topic": "typography",
+              "priority": 12,
+              "position": 2
+            },
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-058",
+          "rank_reasons": [
+            {
+              "tier": "explicit",
+              "topic": "gallery",
+              "priority": 14,
+              "position": 0
+            },
+            {
+              "tier": "explicit",
+              "topic": "editorial",
+              "priority": 13,
+              "position": 1
+            },
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-005",
+          "rank_reasons": [
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-021",
+          "rank_reasons": [
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-027",
+          "rank_reasons": [
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-034",
+          "rank_reasons": [
+            {
+              "tier": "category",
+              "category": "inspiration-moodboards",
+              "position": 0
+            }
+          ]
+        },
+        {
+          "id": "SRC-004",
+          "rank_reasons": [
+            {
+              "tier": "category",
+              "category": "ux-product",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-008",
+          "rank_reasons": [
+            {
+              "tier": "category",
+              "category": "ux-product",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "id": "SRC-059",
+          "rank_reasons": [
+            {
+              "tier": "category",
+              "category": "ux-product",
+              "position": 1
+            }
+          ]
+        }
+      ],
+      "count": 29,
+      "top6": [
+        "SRC-026",
+        "SRC-025",
+        "SRC-003",
+        "SRC-028",
+        "SRC-002",
+        "SRC-020"
+      ],
+      "parity": true,
+      "exact_REF_VIS_PAT_qualified": 0
+    }
+  },
+  "numbers": [
+    {
+      "label": "−12 500,50 µm",
+      "profile": {
+        "decimal": ",",
+        "group": " ",
+        "group_size": 3
+      },
+      "v30": null,
+      "v31": "-12500.50"
+    },
+    {
+      "label": "-12 500,50 µm",
+      "profile": {
+        "decimal": ",",
+        "group": " ",
+        "group_size": 3
+      },
+      "v30": null,
+      "v31": "-12500.50"
+    },
+    {
+      "label": "+12 500,50 µm",
+      "profile": {
+        "decimal": ",",
+        "group": " ",
+        "group_size": 3
+      },
+      "v30": null,
+      "v31": "12500.50"
+    },
+    {
+      "label": "12 500,50 µm",
+      "profile": {
+        "decimal": ",",
+        "group": " ",
+        "group_size": 3
+      },
+      "v30": null,
+      "v31": "12500.50"
+    },
+    {
+      "label": "12 50 µm",
+      "profile": {
+        "decimal": ",",
+        "group": " ",
+        "group_size": 3
+      },
+      "v30": null,
+      "v31": null,
+      "negative": true
+    },
+    {
+      "label": "−-1 µm",
+      "profile": {
+        "decimal": ",",
+        "group": " ",
+        "group_size": 3
+      },
+      "v30": null,
+      "v31": null,
+      "negative": true
+    },
+    {
+      "label": "1e2 µm",
+      "profile": {
+        "decimal": ",",
+        "group": " ",
+        "group_size": 3
+      },
+      "v30": null,
+      "v31": null,
+      "negative": true
+    },
+    {
+      "label": "1‮ µm",
+      "profile": {
+        "decimal": ",",
+        "group": " ",
+        "group_size": 3
+      },
+      "v30": null,
+      "v31": null,
+      "negative": true
+    },
+    {
+      "label": "1 cm",
+      "profile": {
+        "decimal": ",",
+        "group": " ",
+        "group_size": 3
+      },
+      "v30": null,
+      "v31": null,
+      "negative": true
+    },
+    {
+      "label": "−12 500,50 µm",
+      "profile": {
+        "decimal": ",",
+        "group": " ",
+        "group_size": 3
+      },
+      "v30": null,
+      "v31": "-12500.50"
+    },
+    {
+      "label": "-12 500,50 µm",
+      "profile": {
+        "decimal": ",",
+        "group": " ",
+        "group_size": 3
+      },
+      "v30": null,
+      "v31": "-12500.50"
+    },
+    {
+      "label": "+12 500,50 µm",
+      "profile": {
+        "decimal": ",",
+        "group": " ",
+        "group_size": 3
+      },
+      "v30": null,
+      "v31": "12500.50"
+    },
+    {
+      "label": "12 500,50 µm",
+      "profile": {
+        "decimal": ",",
+        "group": " ",
+        "group_size": 3
+      },
+      "v30": null,
+      "v31": "12500.50"
+    },
+    {
+      "label": "12 50 µm",
+      "profile": {
+        "decimal": ",",
+        "group": " ",
+        "group_size": 3
+      },
+      "v30": null,
+      "v31": null,
+      "negative": true
+    },
+    {
+      "label": "−-1 µm",
+      "profile": {
+        "decimal": ",",
+        "group": " ",
+        "group_size": 3
+      },
+      "v30": null,
+      "v31": null,
+      "negative": true
+    },
+    {
+      "label": "1e2 µm",
+      "profile": {
+        "decimal": ",",
+        "group": " ",
+        "group_size": 3
+      },
+      "v30": null,
+      "v31": null,
+      "negative": true
+    },
+    {
+      "label": "1‮ µm",
+      "profile": {
+        "decimal": ",",
+        "group": " ",
+        "group_size": 3
+      },
+      "v30": null,
+      "v31": null,
+      "negative": true
+    },
+    {
+      "label": "1 cm",
+      "profile": {
+        "decimal": ",",
+        "group": " ",
+        "group_size": 3
+      },
+      "v30": null,
+      "v31": null,
+      "negative": true
+    },
+    {
+      "label": "−12,500.50 µm",
+      "profile": {
+        "decimal": ".",
+        "group": ",",
+        "group_size": 3
+      },
+      "v30": null,
+      "v31": "-12500.50"
+    },
+    {
+      "label": "-12,500.50 µm",
+      "profile": {
+        "decimal": ".",
+        "group": ",",
+        "group_size": 3
+      },
+      "v30": "-12500.50",
+      "v31": "-12500.50"
+    },
+    {
+      "label": "+12,500.50 µm",
+      "profile": {
+        "decimal": ".",
+        "group": ",",
+        "group_size": 3
+      },
+      "v30": "12500.50",
+      "v31": "12500.50"
+    },
+    {
+      "label": "12,500.50 µm",
+      "profile": {
+        "decimal": ".",
+        "group": ",",
+        "group_size": 3
+      },
+      "v30": "12500.50",
+      "v31": "12500.50"
+    },
+    {
+      "label": "12,50 µm",
+      "profile": {
+        "decimal": ".",
+        "group": ",",
+        "group_size": 3
+      },
+      "v30": null,
+      "v31": null,
+      "negative": true
+    },
+    {
+      "label": "−-1 µm",
+      "profile": {
+        "decimal": ".",
+        "group": ",",
+        "group_size": 3
+      },
+      "v30": null,
+      "v31": null,
+      "negative": true
+    },
+    {
+      "label": "1e2 µm",
+      "profile": {
+        "decimal": ".",
+        "group": ",",
+        "group_size": 3
+      },
+      "v30": null,
+      "v31": null,
+      "negative": true
+    },
+    {
+      "label": "1‮ µm",
+      "profile": {
+        "decimal": ".",
+        "group": ",",
+        "group_size": 3
+      },
+      "v30": null,
+      "v31": null,
+      "negative": true
+    },
+    {
+      "label": "1 cm",
+      "profile": {
+        "decimal": ".",
+        "group": ",",
+        "group_size": 3
+      },
+      "v30": null,
+      "v31": null,
+      "negative": true
+    },
+    {
+      "label": "−12.500,50 µm",
+      "profile": {
+        "decimal": ",",
+        "group": ".",
+        "group_size": 3
+      },
+      "v30": null,
+      "v31": "-12500.50"
+    },
+    {
+      "label": "-12.500,50 µm",
+      "profile": {
+        "decimal": ",",
+        "group": ".",
+        "group_size": 3
+      },
+      "v30": "-12500.50",
+      "v31": "-12500.50"
+    },
+    {
+      "label": "+12.500,50 µm",
+      "profile": {
+        "decimal": ",",
+        "group": ".",
+        "group_size": 3
+      },
+      "v30": "12500.50",
+      "v31": "12500.50"
+    },
+    {
+      "label": "12.500,50 µm",
+      "profile": {
+        "decimal": ",",
+        "group": ".",
+        "group_size": 3
+      },
+      "v30": "12500.50",
+      "v31": "12500.50"
+    },
+    {
+      "label": "12.50 µm",
+      "profile": {
+        "decimal": ",",
+        "group": ".",
+        "group_size": 3
+      },
+      "v30": null,
+      "v31": null,
+      "negative": true
+    },
+    {
+      "label": "−-1 µm",
+      "profile": {
+        "decimal": ",",
+        "group": ".",
+        "group_size": 3
+      },
+      "v30": null,
+      "v31": null,
+      "negative": true
+    },
+    {
+      "label": "1e2 µm",
+      "profile": {
+        "decimal": ",",
+        "group": ".",
+        "group_size": 3
+      },
+      "v30": null,
+      "v31": null,
+      "negative": true
+    },
+    {
+      "label": "1‮ µm",
+      "profile": {
+        "decimal": ",",
+        "group": ".",
+        "group_size": 3
+      },
+      "v30": null,
+      "v31": null,
+      "negative": true
+    },
+    {
+      "label": "1 cm",
+      "profile": {
+        "decimal": ",",
+        "group": ".",
+        "group_size": 3
+      },
+      "v30": null,
+      "v31": null,
+      "negative": true
+    }
+  ],
+  "scope": [
+    {
+      "sector": "metro",
+      "lane": "fact",
+      "mutation": "query_id",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 2,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "metro",
+      "lane": "fact",
+      "mutation": "region",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "scope-mismatch"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "metro",
+      "lane": "fact",
+      "mutation": "object",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "scope-mismatch"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "metro",
+      "lane": "fact",
+      "mutation": "audience",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "scope-mismatch"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "metro",
+      "lane": "fact",
+      "mutation": "state",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "scope-mismatch"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "metro",
+      "lane": "fact",
+      "mutation": "evidence",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "wrong-evidence"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "lane",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "metro",
+      "lane": "visual",
+      "mutation": "query_id",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 2,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "metro",
+      "lane": "visual",
+      "mutation": "region",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "scope-mismatch"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "metro",
+      "lane": "visual",
+      "mutation": "object",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "scope-mismatch"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "metro",
+      "lane": "visual",
+      "mutation": "audience",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "scope-mismatch"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "metro",
+      "lane": "visual",
+      "mutation": "state",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "scope-mismatch"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "metro",
+      "lane": "visual",
+      "mutation": "evidence",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "unobserved-viewport"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "lane",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "metro",
+      "lane": "interaction",
+      "mutation": "query_id",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 2,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "metro",
+      "lane": "interaction",
+      "mutation": "region",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "scope-mismatch"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "metro",
+      "lane": "interaction",
+      "mutation": "object",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "scope-mismatch"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "metro",
+      "lane": "interaction",
+      "mutation": "audience",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "scope-mismatch"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "metro",
+      "lane": "interaction",
+      "mutation": "state",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "scope-mismatch"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "metro",
+      "lane": "interaction",
+      "mutation": "evidence",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "unobserved-viewport"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "lane",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "frame",
+      "lane": "fact",
+      "mutation": "query_id",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 2,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "frame",
+      "lane": "fact",
+      "mutation": "region",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "scope-mismatch"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "frame",
+      "lane": "fact",
+      "mutation": "object",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "scope-mismatch"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "frame",
+      "lane": "fact",
+      "mutation": "audience",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "scope-mismatch"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "frame",
+      "lane": "fact",
+      "mutation": "state",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "scope-mismatch"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "frame",
+      "lane": "fact",
+      "mutation": "evidence",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "wrong-evidence"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "lane",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "frame",
+      "lane": "visual",
+      "mutation": "query_id",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 2,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "frame",
+      "lane": "visual",
+      "mutation": "region",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "scope-mismatch"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "frame",
+      "lane": "visual",
+      "mutation": "object",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "scope-mismatch"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "frame",
+      "lane": "visual",
+      "mutation": "audience",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "scope-mismatch"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "frame",
+      "lane": "visual",
+      "mutation": "state",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "scope-mismatch"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "frame",
+      "lane": "visual",
+      "mutation": "evidence",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "unobserved-viewport"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "lane",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "frame",
+      "lane": "interaction",
+      "mutation": "query_id",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 2,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "frame",
+      "lane": "interaction",
+      "mutation": "region",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "scope-mismatch"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "frame",
+      "lane": "interaction",
+      "mutation": "object",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "scope-mismatch"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "frame",
+      "lane": "interaction",
+      "mutation": "audience",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "scope-mismatch"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "frame",
+      "lane": "interaction",
+      "mutation": "state",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "scope-mismatch"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "frame",
+      "lane": "interaction",
+      "mutation": "evidence",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "unobserved-viewport"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "lane",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "api",
+      "lane": "fact",
+      "mutation": "query_id",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 2,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "api",
+      "lane": "fact",
+      "mutation": "region",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "scope-mismatch"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "api",
+      "lane": "fact",
+      "mutation": "object",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "scope-mismatch"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "api",
+      "lane": "fact",
+      "mutation": "audience",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "scope-mismatch"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "api",
+      "lane": "fact",
+      "mutation": "state",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "scope-mismatch"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "api",
+      "lane": "fact",
+      "mutation": "evidence",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "wrong-evidence"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "lane",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "api",
+      "lane": "visual",
+      "mutation": "query_id",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 2,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "api",
+      "lane": "visual",
+      "mutation": "region",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "scope-mismatch"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "api",
+      "lane": "visual",
+      "mutation": "object",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "scope-mismatch"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "api",
+      "lane": "visual",
+      "mutation": "audience",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "scope-mismatch"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "api",
+      "lane": "visual",
+      "mutation": "state",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "scope-mismatch"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "api",
+      "lane": "visual",
+      "mutation": "evidence",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "unobserved-viewport"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "lane",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "api",
+      "lane": "interaction",
+      "mutation": "query_id",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 2,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "api",
+      "lane": "interaction",
+      "mutation": "region",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "scope-mismatch"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "api",
+      "lane": "interaction",
+      "mutation": "object",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "scope-mismatch"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "api",
+      "lane": "interaction",
+      "mutation": "audience",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "scope-mismatch"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "api",
+      "lane": "interaction",
+      "mutation": "state",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "scope-mismatch"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "scope",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    },
+    {
+      "sector": "api",
+      "lane": "interaction",
+      "mutation": "evidence",
+      "v30": {
+        "valid": true,
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reviewed": false,
+            "reason": "unobserved-viewport"
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reviewed": true,
+            "reason": "reviewed"
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second",
+            "reviewed": false,
+            "reason": "duplicate-source"
+          }
+        ],
+        "reviewed_at_3": 1,
+        "denominator": 3
+      },
+      "v31": {
+        "ranks": [
+          {
+            "rank": 1,
+            "url": "https://example.invalid/primary",
+            "reason": "lane",
+            "qualified": false
+          },
+          {
+            "rank": 2,
+            "url": "https://example.invalid/second",
+            "reason": "reviewed",
+            "qualified": true
+          },
+          {
+            "rank": 3,
+            "url": "https://example.invalid/second?utm_source=x",
+            "reason": "duplicate-source",
+            "qualified": false
+          }
+        ],
+        "denominator": 3,
+        "qualified": 1
+      }
+    }
+  ],
+  "live_research": [
+    {
+      "sector": "metro",
+      "query": "site:bipm.org SI brochure decimal marker space group digits numerical values metrology",
+      "top3": [
+        {
+          "url": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf/2d2b50bf-f2b4-9661-f402-5f9d66e4b507?version=7.0#page=35",
+          "reason": "indexed text only, not opened"
+        },
+        {
+          "url": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-concise-EN.pdf/2fda4656-e236-0fcb-3867-36ca74eea4e3?download=true&version=1.2#page=5",
+          "reason": "indexed text only"
+        },
+        {
+          "url": "https://www.bipm.org/documents/20126/41483022/si_brochure_8.pdf/632d85cd-cd9f-cfae-21d2-9ffcfc2bb198?download=true",
+          "reason": "older edition, indexed text only"
+        }
+      ],
+      "separate_fact": {
+        "url": "https://www.bipm.org/en/-/resolution-cgpm-22-10",
+        "scope": "numeric notation only",
+        "access": "direct text",
+        "lines": "23-25"
+      },
+      "visual": "unverified",
+      "interaction": "unverified"
+    },
+    {
+      "sector": "frame",
+      "query": "site:studio.blender.org review shot pipeline production animation feedback",
+      "top3": [
+        {
+          "url": "https://studio.blender.org/tools/pipeline/workflow",
+          "reason": "direct open failed; indexed text only"
+        },
+        {
+          "url": "https://studio.blender.org/tools/archive/pipeline-proposal-2019/task-companion-add-on",
+          "reason": "archived, indexed only"
+        },
+        {
+          "url": "https://studio.blender.org/tools/archive/pipeline-proposal-2019/attract-improvements",
+          "reason": "legacy archived, indexed only"
+        }
+      ],
+      "visual": "unverified",
+      "interaction": "unverified"
+    },
+    {
+      "sector": "api",
+      "query": "site:extension.umn.edu honey bee frame brood pollen capped honey photo inspection",
+      "top3": [
+        {
+          "url": "https://apps.extension.umn.edu/garden/diagnose/insect/indoor/flies/large/honey-bee.html",
+          "reason": "species ID, not frame selection"
+        },
+        {
+          "url": "https://apps.extension.umn.edu/environment/citizen-science/bee-atlas/resources/docs/bees-wasps-and-flies-explained.pdf",
+          "reason": "bee ID, not frame selection"
+        },
+        {
+          "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-insects/wasps-and-bees",
+          "reason": "opened text, general honeycomb context only; no frame observation workflow"
+        }
+      ],
+      "visual": "unverified",
+      "interaction": "unverified"
+    }
+  ],
+  "interpretation": "Manual routing parity and synthetic validation. No independent generation or live ATLAS ranking engine executed. Direct source facts distinct from visual/state evidence."
+}
