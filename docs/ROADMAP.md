@@ -127,3 +127,12 @@ acceptance remain mandatory prior to promotion. No release or merge implied.
 - F4.31.5: scope and query ID, evidence lanes and preserved original ranks.
 - F4.31.6: reproducible additive installer, cumulative CI and separate independent installed-model and human gates.
 See [localized continuity](../lab/chatgpt/browser-plugin-update/LOCALIZED-CONTINUITY.md) and [protocol](../lab/chatgpt/browser-plugin-update/F431-PROTOCOL.md). No promotion or merge implied.
+
+## F4.32 — Complex regional and dependency evidence (beta.3.32 candidate)
+- F4.32.1: primary/secondary grouping, separately declared fractional grouping, exact display/raw value and strict rejection.
+- F4.32.2: isolated per-role scientific glyph platform observations and fallback.
+- F4.32.3: reciprocal and cyclic graph paths with repeated route sequence and directed geometry.
+- F4.32.4: irregular manually annotated polygon, painted-image projection and restoration.
+- F4.32.5: exact claim/provenance and state-specific locators with previous rank order preserved.
+- F4.32.6: deterministic installer and cumulative CI; independent installed generation and human approval remain required.
+See [complex region evidence](../lab/chatgpt/browser-plugin-update/COMPLEX-REGION-EVIDENCE.md) and [protocol](../lab/chatgpt/browser-plugin-update/F432-PROTOCOL.md).
